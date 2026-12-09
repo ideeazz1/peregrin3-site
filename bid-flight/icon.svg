@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Bid Flight by peregrin3">
+  <rect width="320" height="320" rx="72" fill="#1F3A5F"/>
+  <g transform="translate(52 12) scale(0.92)">
+    <path d="M 40 160 C 100 130, 175 100, 170 55 C 166 20, 120 12, 96 34 C 78 50, 76 90, 78 130 C 80 165, 86 190, 104 210" fill="none" stroke="#3FCFDB" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="104" cy="210" r="22" fill="none" stroke="#FF5A45" stroke-width="10"/>
+  </g>
+</svg>

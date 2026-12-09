@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script defer src="/config/plausible.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bid Flight — Spot the bid. Lock on. Win the work.</title>
+<meta name="description" content="Bid Flight watches city, county and school district postings, spots the government bids that fit your small business, and helps you respond before the deadline.">
+<link rel="canonical" href="https://peregrin3.com/bid-flight/">
+<link rel="icon" type="image/svg+xml" href="/bid-flight/icon.svg">
+<meta name="theme-color" content="#CDEBFF">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bid Flight">
+<meta property="og:title" content="Bid Flight — Spot the bid. Lock on. Win the work.">
+<meta property="og:description" content="Local government bids for small businesses, found and tracked for you.">
+<meta property="og:url" content="https://peregrin3.com/bid-flight/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --sky:#CDEBFF; --ink:#1F3A5F; --teal:#1E8F99; --trail:#3FCFDB; --accent:#FF5A45; --paper:#FFFDF6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--sky); color: var(--ink); font-family: Inter, system-ui, sans-serif; overflow-x: hidden; }
+  a { color: var(--ink); }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; padding-bottom: 24px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-lockup { display: flex; flex-direction: column; line-height: 1; }
+  .brand-word { font-family: Fredoka, sans-serif; font-weight: 700; font-size: 28px; }
+  .brand-word span { color: var(--accent); }
+  .brand-by { font-size: 14px; font-weight: 500; margin-top: 4px; }
+  .nav-link { font-weight: 600; font-size: 17px; text-decoration: none; padding: 12px 4px; }
+  main.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 32px; padding-top: 16px; padding-bottom: 64px; }
+  .copy { position: relative; z-index: 1; flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .eyebrow { margin: 0; font-weight: 600; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  h1 { margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: clamp(48px, 5vw, 76px); line-height: .98; }
+  h1 .teal { color: var(--teal); }
+  .lede { margin: 0; font-size: 21px; line-height: 1.5; max-width: 34em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 10px; font-weight: 600; font-size: 18px; text-decoration: none; }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-primary:hover { background: #16304F; }
+  .btn-secondary { border: 2px solid var(--ink); background: var(--paper); }
+  .steps { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 16px; font-weight: 500; }
+  .steps b { font-family: Fredoka, sans-serif; color: var(--teal); }
+  .stage { flex: 1 1 520px; min-width: 0; }
+  .stage svg { width: 100%; height: auto; display: block; overflow: visible; }
+  main.hero { position: relative; }
+  section.next { position: relative; z-index: 2; background: var(--paper); border-top: 3px solid var(--ink); padding: 56px 0 64px; }
+  section.next h2 { margin: 0 0 12px; font-family: Fredoka, sans-serif; font-size: 40px; }
+  section.next p { margin: 0 0 8px; font-size: 19px; line-height: 1.55; max-width: 40em; }
+  footer { position: relative; z-index: 2; padding: 24px 0 40px; font-size: 15px; background: var(--paper); }
+  @keyframes bf-shake { 0%,100% { transform: translate(0,0) rotate(-9deg); } 25% { transform: translate(-3px,1px) rotate(-12deg); } 75% { transform: translate(3px,-1px) rotate(-6deg); } }
+  @keyframes bf-pulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+  .bf-prey { transform-box: fill-box; transform-origin: center; animation: bf-shake .5s ease-in-out infinite; }
+  .bf-ring { animation: bf-pulse 1.4s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .bf-prey, .bf-ring { animation: none; } }
+  @media (max-width: 480px) { .wrap { padding: 0 20px; } .lede { font-size: 18px; } }
+</style>
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="/bid-flight/">
+      <svg width="44" height="44" viewBox="0 0 220 230" aria-hidden="true">
+        <path d="M 40 160 C 100 130, 175 100, 170 55 C 166 20, 120 12, 96 34 C 78 50, 76 90, 78 130 C 80 165, 86 190, 104 210" fill="none" stroke="#3FCFDB" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+        <path d="M 40 160 C 100 130, 175 100, 170 55 C 166 20, 120 12, 96 34 C 78 50, 76 90, 78 130 C 80 165, 86 190, 104 210" fill="none" stroke="#1F3A5F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-lockup"><span class="brand-word">Bid Flight<span>.</span></span><span class="brand-by">by peregrin3</span></span>
+    </a>
+    <a class="nav-link" href="#how">How it works ↗</a>
+  </header>
+
+  <main class="wrap hero">
+    <section class="copy">
+      <p class="eyebrow"><span class="dot"></span>Local government bids for small businesses</p>
+      <h1>Spot the bid.<br><span class="teal">Lock on.</span><br>Win the work.</h1>
+      <p class="lede">Your city, county and school district post contracts every week. Bid Flight watches them for you, spots the bids that fit your business, and helps you get your response in before the deadline.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#get-started">Find my first bid ↗</a>
+        <a class="btn btn-secondary" href="#how">See it in action</a>
+      </div>
+      <div class="steps" id="how" aria-label="How Bid Flight works">
+        <span><b>01</b> Tell us what you do</span>
+        <span><b>02</b> We spot the bids</span>
+        <span><b>03</b> You lock on and bid</span>
+      </div>
+    </section>
+
+    <section class="stage" aria-label="Animation: a peregrine falcon flies a P-shaped path, climbing, looping over and diving at a startled bid document">
+      <svg viewBox="0 0 700 700" role="img" aria-label="A cartoon peregrine falcon flies a P-shaped path and dives at a little bid document inside a target ring">
+        <circle cx="620" cy="90" r="56" fill="#FFE27A"/>
+        <g fill="#FFFFFF">
+          <path d="M40 210 a30 30 0 0 1 52 -22 a40 40 0 0 1 74 14 a26 26 0 0 1 6 50 H50 a26 26 0 0 1 -10 -42 Z"/>
+          <path d="M590 330 a22 22 0 0 1 40 -16 a28 28 0 0 1 52 10 a20 20 0 0 1 4 36 H598 a20 20 0 0 1 -8 -30 Z" opacity="0.9"/>
+        </g>
+        <path d="M-2400 650 C -1200 640, -300 650, 0 640 C 160 610, 320 650, 460 618 C 560 596, 640 590, 700 598 C 1200 610, 2000 600, 3000 604 L3000 1600 L-2400 1600 Z" fill="#8FD3B6"/>
+        <path d="M-2400 690 C -1200 676, -300 684, 0 676 C 200 656, 420 684, 700 662 C 1200 668, 2000 660, 3000 666 L3000 1600 L-2400 1600 Z" fill="#6CC2A0"/>
+
+        <path d="M20 520 C110 500 190 410 248 342" fill="none" stroke="#1F3A5F" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.5 13" opacity="0.45"/>
+        <g transform="translate(160 -10) scale(2.2)">
+          <path d="M 40 160 C 100 130, 175 100, 170 55 C 166 20, 120 12, 96 34 C 78 50, 76 90, 78 130 C 80 165, 86 190, 104 210" fill="none" stroke="#3FCFDB" opacity="0.45" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 40 160 C 100 130, 175 100, 170 55 C 166 20, 120 12, 96 34 C 78 50, 76 90, 78 130 C 80 165, 86 190, 104 210" fill="none" stroke="#1F3A5F" stroke-width="2.4" stroke-dasharray="0.2 6" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+        </g>
+
+        <g class="bf-ring" stroke="#FF5A45" stroke-width="6" stroke-linecap="round" fill="none">
+          <circle cx="560" cy="560" r="96" stroke-dasharray="18 13">
+            <animateTransform attributeName="transform" type="rotate" from="0 560 560" to="360 560 560" dur="12s" repeatCount="indefinite"/>
+          </circle>
+          <path d="M560 452 v24 M560 644 v24 M668 560 h24"/>
+        </g>
+
+        <ellipse cx="562" cy="640" rx="48" ry="9" fill="#5AAE8E"/>
+        <g transform="translate(562 560) scale(0.6)">
+          <g class="bf-prey">
+            <g stroke="#141413" stroke-width="7" stroke-linecap="round">
+              <path d="M-28 98 L-48 142"/>
+              <path d="M28 98 L56 134"/>
+            </g>
+            <ellipse cx="-56" cy="145" rx="16" ry="8" fill="#141413"/>
+            <ellipse cx="64" cy="137" rx="16" ry="8" fill="#141413"/>
+            <path d="M-76 -100 L44 -100 L76 -68 L76 100 L-76 100 Z" fill="#FFFDF6" stroke="#141413" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M44 -100 L44 -68 L76 -68 Z" fill="#E9E2D0" stroke="#141413" stroke-width="6" stroke-linejoin="round"/>
+            <g fill="#1F3A5F">
+              <path d="M-24 -58 a24 24 0 0 1 48 0 Z"/>
+              <rect x="-2" y="-90" width="4" height="10"/>
+              <rect x="-34" y="-58" width="68" height="7" rx="2"/>
+              <rect x="-28" y="-49" width="6" height="22"/>
+              <rect x="-12" y="-49" width="6" height="22"/>
+              <rect x="6" y="-49" width="6" height="22"/>
+              <rect x="22" y="-49" width="6" height="22"/>
+              <rect x="-36" y="-27" width="72" height="6" rx="2"/>
+            </g>
+            <circle cx="-24" cy="4" r="15" fill="#FFFFFF" stroke="#141413" stroke-width="5"/>
+            <circle cx="24" cy="4" r="15" fill="#FFFFFF" stroke="#141413" stroke-width="5"/>
+            <circle cx="-30" cy="-3" r="6" fill="#141413"/>
+            <circle cx="18" cy="-3" r="6" fill="#141413"/>
+            <ellipse cx="0" cy="34" rx="8" ry="10" fill="#141413"/>
+            <g transform="rotate(-7 0 66)">
+              <rect x="-48" y="50" width="96" height="34" rx="6" fill="none" stroke="#FF5A45" stroke-width="5"/>
+              <text x="0" y="77" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="26" fill="#FF5A45">BID</text>
+            </g>
+            <path d="M92 -70 c-10 14 -10 24 0 26 c10 -2 10 -12 0 -26 Z" fill="#7CC7FF" stroke="#141413" stroke-width="3"/>
+          </g>
+        </g>
+
+        <g>
+          <animateMotion dur="6s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints="0;0.78;1;1" keyTimes="0;0.7;0.86;1" path="M20 520 C110 500 190 410 248 342 C380 276 545 210 534 111 C525 34 424 16 371 65 C332 100 327 188 332 276 C336 353 349 408 389 452 L470 542"/>
+          <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;1;1;1;0" keyTimes="0;0.06;0.86;0.95;1"/>
+          <g transform="scale(0.34)">
+            <g stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.9">
+              <path d="M-60 -86 H-230"/>
+              <path d="M-60 88 H-210"/>
+              <path d="M-260 0 H-380"/>
+            </g>
+            <path d="M70 18 C 0 56, -130 58, -300 40 C -170 26, -70 18, 20 8 Z" fill="#2B4563"/>
+            <path d="M-150 -10 L-236 -8 L-240 0 L-236 10 L-150 14 Z" fill="#2B4563"/>
+            <path d="M-180 0 C -120 -46, 40 -54, 110 -26 C 142 -10, 142 22, 110 34 C 40 58, -120 46, -180 0 Z" fill="#4A6A8F"/>
+            <path d="M-150 16 C -60 48, 50 52, 114 32 C 70 22, -40 14, -150 16 Z" fill="#F6EEDD"/>
+            <g stroke="#2B4563" stroke-width="4" stroke-linecap="round">
+              <path d="M-100 28 l6 8"/><path d="M-70 32 l6 8"/><path d="M-40 35 l6 8"/><path d="M-10 37 l6 8"/><path d="M20 37 l6 8"/><path d="M50 35 l6 7"/>
+            </g>
+            <g fill="#FFC93C" stroke="#141413" stroke-width="3">
+              <ellipse cx="44" cy="46" rx="13" ry="7"/>
+              <ellipse cx="70" cy="42" rx="11" ry="6"/>
+            </g>
+            <path d="M70 -30 C 0 -64, -130 -62, -310 -30 C -170 -20, -70 -8, 20 -2 Z" fill="#5B7EA6"/>
+            <circle cx="116" cy="-4" r="50" fill="#1B2B40"/>
+            <path d="M118 6 C 128 -6, 160 -4, 166 14 C 168 34, 150 50, 130 48 C 118 40, 112 20, 118 6 Z" fill="#FFFFFF"/>
+            <path d="M128 -6 C 134 10, 134 28, 126 44" stroke="#1B2B40" stroke-width="16" stroke-linecap="round" fill="none"/>
+            <circle cx="142" cy="-18" r="15" fill="#FFC93C"/>
+            <circle cx="144" cy="-18" r="11" fill="#141413"/>
+            <circle cx="148" cy="-22" r="3.5" fill="#FFFFFF"/>
+            <path d="M124 -42 L166 -30" stroke="#141413" stroke-width="7" stroke-linecap="round"/>
+            <path d="M156 -16 C 164 -18, 168 -12, 166 -4 C 162 0, 158 0, 154 -2 Z" fill="#FFC93C"/>
+            <path d="M164 -12 C 186 -10, 196 2, 190 18 C 184 8, 176 6, 164 6 Z" fill="#9AAFC4" stroke="#141413" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+        </g>
+      </svg>
+    </section>
+  </main>
+
+  <section class="next" id="get-started">
+    <div class="wrap">
+      <h2>Bid Flight is in early access.</h2>
+      <p>We are onboarding a small group of local businesses first. To get on the list, reply to the person who sent you this link with your business name, what you do, and the cities or counties you serve.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">Powered by <a href="https://peregrin3.com/">Peregrin3</a>.</div>
+  </footer>
+</body>
+</html>
