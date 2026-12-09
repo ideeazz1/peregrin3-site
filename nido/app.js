@@ -10,7 +10,22 @@ function list(){const keys=['basic',...['wages','business'].filter(id=>document.
 function translate(lang){language=lang;document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(el=>el.textContent=copy[lang][el.dataset.i]);document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===lang)));bird.setAttribute('aria-label',copy[lang].bird);list();try{localStorage.setItem('nido-language',lang)}catch{}}
 document.querySelectorAll('[data-lang]').forEach(el=>el.onclick=()=>translate(el.dataset.lang));
 document.querySelector('fieldset').onchange=list;translate(language);
-let frame=0;
-function hatch(){cancelAnimationFrame(frame);const start=performance.now();function tick(now){const t=motion.matches?8:Math.min(8,(now-start)/1000+.65);bird.innerHTML=drawNido(t);if(t<8)frame=requestAnimationFrame(tick)}tick(start)}
 function fade(){const p=Math.min(1,Math.max(0,scrollY/(scene.offsetHeight*.90)));hero.style.opacity=motion.matches?(p<.55?1:0):1-p;hero.style.visibility=p>=1?'hidden':'visible';hero.inert=p>.52}
-window.addEventListener('scroll',fade,{passive:true});window.addEventListener('resize',fade);motion.addEventListener('change',()=>{hatch();fade()});hatch();fade();
+const playback = document.querySelector('#playback');
+function updatePlaybackLabel(){
+  const labels = language === 'es' ? ['Reproducir','Pausar','Ver de nuevo'] : ['Play','Pause','Replay'];
+  playback.textContent = labels[bird.ended ? 2 : bird.paused ? 0 : 1];
+}
+function playMovie(){
+  if (bird.ended) bird.currentTime = 0;
+  bird.play().catch(updatePlaybackLabel);
+}
+playback.onclick = () => bird.paused ? playMovie() : bird.pause();
+['play','pause','ended'].forEach(event => bird.addEventListener(event, updatePlaybackLabel));
+document.querySelectorAll('[data-lang]').forEach(el=>el.addEventListener('click',updatePlaybackLabel));
+window.addEventListener('scroll',fade,{passive:true});
+window.addEventListener('resize',fade);
+motion.addEventListener('change',()=>{if(motion.matches) bird.pause(); else playMovie();fade()});
+updatePlaybackLabel();
+if (!motion.matches) playMovie();
+fade();
