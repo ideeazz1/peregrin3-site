@@ -2,9 +2,18 @@
 <link rel="canonical" href="https://peregrin3.com/nido/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css"><script src="hatch.js" defer></script><script src="app.js" defer></script></head>
+<link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="#top" aria-label="Nido Tax Services"><b>Nido<span>.</span></b><small>Tax Services<br>by Peregrin3</small></a><nav aria-label="Idioma / Language"><button data-lang="es" lang="es" aria-pressed="true">Español</button><button data-lang="en" lang="en" aria-pressed="false">English</button></nav></div></header>
-<main id="top"><div class="scene"><section id="hero"><div class="wrap hero-grid"><div class="copy"><p class="kicker" data-i="eyebrow">Preparación de impuestos</p><h1><span data-i="first">Tus impuestos.</span><br><em data-i="second">Tus planes.</em></h1><p class="lead" data-i="intro">¿Trabajas por tu cuenta o en familia? Te ayudamos a organizar tus documentos y preparar tu declaración.</p><a class="cta" href="#prep" data-i="start">Empezar mi preparación</a></div><div class="art" id="bird" role="img" aria-label="Un halcón peregrino sale del cascarón"></div></div><a class="scroll" href="#prep"><i aria-hidden="true"></i><span data-i="scroll">Desliza para empezar</span></a></section></div>
+<main id="top"><div class="scene"><section id="hero"><div class="movie-stage">
+  <video id="bird" muted playsinline preload="auto" poster="hatching.webp" aria-label="Un halcón peregrino sale del cascarón">
+    <source src="hatching.mp4" type="video/mp4">
+  </video>
+</div>
+<div class="wrap movie-copy"><div class="copy"><p class="kicker" data-i="eyebrow">Preparación de impuestos</p>
+<h1><span data-i="first">Tus impuestos.</span><br><em data-i="second">Tus planes.</em></h1>
+<a class="cta" href="#prep" data-i="start">Empezar mi preparación</a></div></div>
+<div class="movie-tools"><a href="#prep" class="movie-scroll" data-i="scroll">Desliza para empezar</a><button id="playback" type="button">Reproducir</button></div>
+</section></div>
 <section id="prep" tabindex="-1"><div class="wrap prep-grid"><div><p class="kicker">Nido Tax Services</p><h2 data-i="prepTitle">Prepara tu declaración.</h2><p class="lead" data-i="prepIntro">Elige lo que corresponde a tu situación para ver qué documentos reunir.</p></div><div class="listbox"><fieldset><legend data-i="income">¿Cómo recibes tus ingresos?</legend><label><input type="checkbox" id="wages" checked><span data-i="job">Tengo un empleo</span></label><label><input type="checkbox" id="business"><span data-i="self">Trabajo por mi cuenta</span></label></fieldset><h3 data-i="docs">Documentos para reunir</h3><ul id="docs" aria-live="polite"></ul></div></div></section></main>
 <footer><div class="wrap">Nido Tax Services <a href="https://peregrin3.com/">by Peregrin3</a></div></footer></body></html>
