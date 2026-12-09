@@ -18,6 +18,7 @@ No dedicated Peregrine homepage yet. Root `/` redirects to `https://ivanadiaz.co
 | `/pulse/` | Peregrine platform hypothesis page (concept archive, moved from `ivanadiaz.com/peregrin3/pulse/`) |
 | `/dmdickason/`, `/dmdickason2/`, `/dmdickason-observation/` | Client research/proposal pages for dmDickason Personnel Services — unlisted (`noindex`), open to anyone with the link, no login gate |
 | `/jobswoop/` | JobSwoop full-time and internship intake. Existing `database2-api` integration, fields, verification, and user data are preserved. |
+| `/nido/` | Bilingual Nido Tax Services landing page with a hatching falcon and interactive tax-preparation checklist. |
 | `/bid-flight/` | Bid Flight hero page (local government bids for small businesses). Animated peregrine flying the Peregrin3 P path. No intake form yet; CTA points to an early-access note. |
 | `/resume-recruiter/` | Legacy entry forwards to `/jobswoop/`, preserving query parameters and fragments. Legacy `thanks.html` forwards to the corresponding new confirmation page. |
 
