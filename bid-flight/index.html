@@ -64,7 +64,7 @@
   .bf-ring { animation: bf-pulse 1.4s ease-in-out infinite; }
   @media (prefers-reduced-motion: reduce) { .bf-prey, .bf-ring { animation: none; } }
   @media (max-width: 480px) { .wrap { padding: 0 20px; } .lede { font-size: 18px; } }
-</style>
+#bid-search{display:block;width:min(100%,36rem);box-sizing:border-box;padding:.8rem;margin:.5rem 0 1rem;font:inherit;border:2px solid var(--ink);border-radius:10px}#bid-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem}#bid-results article{border:2px solid var(--ink);padding:1rem;border-radius:14px;background:white}#bid-results h3{font-size:1.4rem;margin:.5rem 0}#bid-results article p{font-size:1rem}#opportunities label{display:block;margin-top:1.3rem}</style>
 </head>
 <body>
   <header class="wrap top">
@@ -84,7 +84,7 @@
       <h1>Spot the bid.<br><span class="teal">Lock on.</span><br>Win the work.</h1>
       <p class="lede">Your city, county and school district post contracts every week. Bid Flight watches them for you, spots the bids that fit your business, and helps you get your response in before the deadline.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#get-started">Find my first bid ↗</a>
+        <a class="btn btn-primary" href="#opportunities">Browse opportunities ↗</a>
         <a class="btn btn-secondary" href="#how">See it in action</a>
       </div>
       <div class="steps" id="how" aria-label="How Bid Flight works">
@@ -187,6 +187,92 @@
     </section>
   </main>
 
+<section class="next" id="opportunities"><div class="wrap"><h2>Find work your business does.</h2><p>Selected public contracts in Central Texas · Reviewed December 9, 2026</p><label for="bid-search">Search by service, buyer or location</label><input id="bid-search" type="search" placeholder="Try recycling, staffing or Austin"><p id="bid-count" role="status"></p><div id="bid-results"></div><noscript>Enable JavaScript to search these opportunities.</noscript></div></section>
+<script>
+const publicBids = [
+  {
+    "id": "3202700084",
+    "title": "Commercial recycling pickup",
+    "city": "Austin",
+    "close": "2026-12-18T10:00:00-06:00",
+    "description": "Collect recycling at three sites. The operator needs compatible carts, dock pickup and a recycling processor.",
+    "buyer": "Texas Workforce Commission",
+    "url": "https://www.txsmartbuy.gov/esbd/3202700084"
+  },
+  {
+    "id": "6100019896",
+    "title": "Alamodome event staffing",
+    "city": "San Antonio",
+    "close": "2027-01-15T11:00:00-06:00",
+    "description": "Supply guest attendants and unarmed security staff for events.",
+    "buyer": "City of San Antonio",
+    "url": "https://webapp1.sanantonio.gov/BidContractOpps/Content.aspx?id=6370&page=Default"
+  },
+  {
+    "id": "IFB 1500 MAS1014",
+    "title": "Truck wash equipment maintenance",
+    "city": "Austin",
+    "close": "2027-01-07T14:00:00-06:00",
+    "description": "Service truck wash equipment on site. Check parts authorization and emergency response requirements.",
+    "buyer": "City of Austin",
+    "url": "https://financeonline.austintexas.gov/afo/account_services/solicitation/solicitation_details.cfm?sid=144725"
+  },
+  {
+    "id": "28-102601AS",
+    "title": "Campus HVAC and roofing",
+    "city": "Hays CISD",
+    "close": "2027-01-08T11:00:00-06:00",
+    "description": "Confirm site visit eligibility and whether trades can bid separately.",
+    "buyer": "Hays CISD",
+    "url": "https://hayscisd.bonfirehub.com/opportunities/259077"
+  },
+  {
+    "id": "06-112602AS",
+    "title": "District internet service",
+    "city": "Hays CISD",
+    "close": "2027-01-06T11:00:00-06:00",
+    "description": "Supply internet access across the district. Check locations and capacity in the packet.",
+    "buyer": "Hays CISD",
+    "url": "https://hayscisd.bonfirehub.com/opportunities/262817"
+  },
+  {
+    "id": "06-112601AS",
+    "title": "District wide-area network",
+    "city": "Hays CISD",
+    "close": "2027-01-06T11:00:00-06:00",
+    "description": "Connect district sites. Check network coverage and service commitments.",
+    "buyer": "Hays CISD",
+    "url": "https://hayscisd.bonfirehub.com/opportunities/261146"
+  }
+];
+const search = document.querySelector('#bid-search');
+function showBids() {
+  const query = search.value.trim().toLowerCase();
+  const active = publicBids.filter(bid => Date.parse(bid.close) > Date.now());
+  const matches = active.filter(bid => query.split(/\s+/).every(word => [bid.title,bid.buyer,bid.city,bid.description,bid.id].join(' ').toLowerCase().includes(word)));
+  const results = document.querySelector('#bid-results');
+  results.replaceChildren();
+  document.querySelector('#bid-count').textContent = matches.length ? matches.length + ' opportunities' : 'No matching opportunities. Try another service or city.';
+  for (const bid of matches) {
+    const card = document.createElement('article');
+    function line(tag, value) {
+      const node = document.createElement(tag);
+      node.textContent = value;
+      card.append(node);
+      return node;
+    }
+    if (active.slice(0,2).includes(bid)) line('strong','Featured');
+    line('h3',bid.title);
+    line('p',bid.buyer + ' · ' + bid.city);
+    line('p',bid.description);
+    line('p','Due ' + new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',dateStyle:'medium',timeStyle:'short'}).format(new Date(bid.close)) + ' CT');
+    line('a','View official notice ↗').href = bid.url;
+    results.append(card);
+  }
+}
+search.addEventListener('input',showBids);
+showBids();
+</script>
   <section class="next" id="get-started">
     <div class="wrap">
       <h2>Bid Flight is in early access.</h2>
