@@ -155,7 +155,7 @@
 
   var CAPS = [
     [0, function (n) { return '<b>' + n + '</b>company career sites searched'; }],
-    [3.2, function (n) { return '<b>' + n + '</b>roles that fit you'; }],
+    [3.2, function (n) { return '<b>' + n + '</b>' + (n === '1' ? 'role that fits you' : 'roles that fit you'); }],
     [6, function () { return '<b>1</b>strong fit, locked in'; }],
     [8, function (n) { return '<b>' + n + ' of 6</b>pieces in your package'; }],
     [13, function () { return 'Delivered to your inbox, ready to review'; }],
