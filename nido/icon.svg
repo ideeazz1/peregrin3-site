@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Nido Tax Services — hatching peregrine">
+<rect width="320" height="320" rx="72" fill="#FDF7E1"/>
+<g transform="translate(-276 -154) scale(1.72)" stroke-linecap="round">
+<path d="M209 198 Q203 168 244 166 Q285 162 294 199 L295 242 Q257 268 210 243 Z" fill="#fffaf0" stroke="#1A2634" stroke-width="5.5" stroke-linejoin="round"/>
+<path d="M212 185 Q194 203 207 232 Q222 240 232 220 L228 192 Z M289 184 Q308 204 291 233 Q278 239 271 222 L276 190 Z" fill="#64748b" stroke="#1A2634" stroke-width="5.5" stroke-linejoin="round"/>
+<path d="M207 155 Q204 133 222 126 L216 112 Q230 112 235 122 Q256 115 280 124 Q302 134 299 159 Q295 188 265 193 Q232 196 216 174 Q210 166 207 155Z" fill="#475569" stroke="#1A2634" stroke-width="5.5" stroke-linejoin="round"/>
+<path d="M217 155 Q227 143 244 156 Q255 166 266 153 Q284 145 293 157 Q287 184 265 190 Q235 193 220 171 L227 167 Z" fill="#fffaf0"/>
+<path d="M224 153 Q232 147 236 153 L241 170 L232 175 L229 162 Z M277 152 Q283 147 289 154 L286 166 L279 173 L275 166 Z" fill="#475569"/>
+<path d="M245 163 Q254 156 264 162 Q271 168 261 176 L255 181 L250 174 Q243 171 245 163Z" fill="#EAB338" stroke="#1A2634" stroke-width="3.6" stroke-linejoin="round"/>
+<g transform="translate(0 -4)"><ellipse cx="234" cy="149" rx="8.4" ry="9.2" fill="#f2bd42" stroke="#1A2634" stroke-width="2"/><ellipse cx="276" cy="149" rx="8.4" ry="9.2" fill="#f2bd42" stroke="#1A2634" stroke-width="2"/><ellipse cx="235" cy="149" rx="4.6" ry="5.8" fill="#1A2634"/><ellipse cx="275" cy="149" rx="4.6" ry="5.8" fill="#1A2634"/><circle cx="236.7" cy="146.5" r="1.8" fill="#fffdf3"/><circle cx="276.7" cy="146.5" r="1.8" fill="#fffdf3"/></g>
+</g>
+<path d="M57 193 L91 169 L126 197 L160 169 L194 197 L229 169 L263 193 C263 249 222 285 160 285 C98 285 57 249 57 193 Z" fill="#fff9e7" stroke="#1A2634" stroke-width="10" stroke-linejoin="round"/>
+<path d="M81 222 Q91 253 116 263" fill="none" stroke="#EAB338" stroke-width="9" stroke-linecap="round"/>
+</svg>
