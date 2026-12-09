@@ -36,3 +36,11 @@ No dedicated Peregrine homepage yet. Root `/` redirects to `https://ivanadiaz.co
 - **Redirect limitation:** GitHub Pages serves the old HTML with HTTP 200. Its script uses `location.replace` to automatically forward visitors, preserving query strings and anchors. This is **not an HTTP 301**. A server/proxy rule is needed for the requested true 301; do not claim this requirement is complete. No DNS/hosting migration or new paid service was introduced.
 - Existing Pages automatically normalizes `/jobswoop` to `/jobswoop/`; that trailing-slash redirect is separate from the unresolved old-to-new HTTP 301.
 - Browser verification covers both tracks, required fields, upload size validation, payloads and confirmation routing, recoverable API errors, legacy query/anchor links, and 320px/390px mobile layouts. Submission responses are mocked to avoid creating applicant records or sending emails. Downstream job matching and delivery were not triggered by these checks.
+
+## JobSwoop hero film — 2026-12-09
+
+- `/jobswoop/` hero plays a one-time 19-second animation beside the headline (`hero-film.js`, `hero-film.css`): scan company sites → match → lock on → six-card application package → email → the bird flies the P path and lands as the existing hero mark.
+- The static `svg.hero-p-mark` stays in the HTML and is the final frame. Without JS, or with reduced motion, the page shows the static mark as before.
+- Below 900px the film plays after the buttons so the call to action stays on the first screen.
+- Company, role, people and counts in the film are illustrative sample content.
+- Debug: `heroFilm.seek(12)` in the console jumps to a moment.
