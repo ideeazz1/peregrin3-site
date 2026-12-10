@@ -40,11 +40,18 @@ def verify(browser, url):
             assert page.locator("main h1").count() == 1
             assert page.locator(".slide").first.locator("h2").is_visible()
             assert page.locator("[data-pause]").is_hidden()
-            assert page.locator("video").get_attribute("src") is None
+            assert page.locator(".hero video").get_attribute("src") is None
             if width in [390, 1440]:
                 page.emulate_media(reduced_motion="no-preference")
                 page.locator(".hero-copy").first.hover()
-                page.wait_for_timeout(1700)
+                page.wait_for_function("document.querySelector('.hero video').currentTime > 0")
+                page.locator(".hero video").evaluate("""async video => {
+                    video.pause();
+                    await new Promise(resolve => {
+                        video.addEventListener('seeked', resolve, { once: true });
+                        video.currentTime = 0.7;
+                    });
+                }""")
                 size = "mobile" if width == 390 else "desktop"
                 save_capture(page, f"{code}-{size}.webp")
                 save_capture(page, f"{code}-{size}-full.webp", True)
@@ -70,13 +77,21 @@ def verify(browser, url):
             assert page.locator(".slide").first.is_visible()
             page.locator("[data-prev]").click()
             assert page.locator(".slide").last.is_visible()
-            for i in range(6):
+            for link in page.locator(".audience-links a").all():
+                target = link.get_attribute("href")
+                link.click()
+                assert page.locator(target).is_visible()
+                if target == "#case-0":
+                    page.locator(".case-film summary").click()
+                    assert page.locator(".case-film video").is_visible()
+                    page.locator(".case-film summary").click()
+            for i in range(7):
                 page.locator(f'[data-case="{i}"]').click()
                 assert page.locator(f"#case-{i}").is_visible()
             for i in [1, 0]:
                 page.locator(f'[data-compare="{i}"]').click()
                 assert page.locator(f".view-{i}").is_visible()
-            for summary in page.locator("summary").all():
+            for summary in page.locator(".myths summary").all():
                 summary.click()
                 assert summary.locator("..").get_attribute("open") is not None
             assert page.locator(".mast .login").get_attribute("href") == "https://peregrin3.com/private/login.html"
@@ -94,13 +109,13 @@ def verify(browser, url):
     page.mouse.move(1, 1)
     page.wait_for_timeout(5250)
     assert page.locator(".slide").first.is_visible()
-    assert page.locator("video").evaluate("v => v.paused")
+    assert page.locator(".hero video").evaluate("v => v.paused")
     page.locator("[data-pause]").click()
     page.mouse.move(1, 1)
     page.wait_for_timeout(3000)
     assert page.locator(".slide").first.is_visible()
     page.locator(".slide").nth(1).wait_for(state="visible", timeout=2600)
-    assert page.locator("video").evaluate("v => v.paused")
+    assert page.locator(".hero video").evaluate("v => v.paused")
     page.emulate_media(reduced_motion="reduce")
     page.wait_for_timeout(5250)
     assert page.locator(".slide").nth(1).is_visible()

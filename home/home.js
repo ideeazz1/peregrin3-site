@@ -92,8 +92,24 @@
     buttons.forEach((button, i) => button.addEventListener('click', () => select(i)));
     select(0);
     group.hidden = false;
+    return select;
   }
-  switchPanels('.case-options', '[data-case]', '[data-case-panel]');
+  const selectCase = switchPanels('.case-options', '[data-case]', '[data-case-panel]');
+  const casePanels = Array.from(document.querySelectorAll('[data-case-panel]'));
+  function selectLinkedCase(hash) {
+    const index = casePanels.findIndex(panel => '#' + panel.id === hash);
+    if (index >= 0) selectCase(index);
+  }
+  document.querySelectorAll('a[href^="#case-"]').forEach(link => {
+    link.addEventListener('click', () => selectLinkedCase(link.hash));
+  });
+  function restoreCase() {
+    selectLinkedCase(location.hash);
+    const target = casePanels.find(panel => '#' + panel.id === location.hash);
+    if (target) target.scrollIntoView();
+  }
+  window.addEventListener('hashchange', restoreCase);
+  restoreCase();
   switchPanels('.switch', '[data-compare]', '[data-view]');
 
   if ('IntersectionObserver' in window) {

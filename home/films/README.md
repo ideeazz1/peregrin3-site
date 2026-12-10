@@ -1,8 +1,14 @@
 # Hero film direction
 
-The first film is a silent five-second motion study. It uses one original, AI-generated office illustration rendered in a photographic style. The camera cuts, copper connection and task slip are animated. Ana is a fictional business owner.
+Both films are silent, five-second motion studies, using original AI-generated scenes, animated camera moves and bilingual titles. The truck positions, load and tax client are illustrative.
 
-## Frame 1 · Beyond the transaction
+## Opening film · Why drive home empty?
+
+A dry van unloads in Waco and heads home to Dallas. A customer needs a 3 PM pickup going the same way. The dispatcher makes the call. The first shot establishes the empty trailer, the second shows the route in the context of a fictional 200-truck Texas fleet, and the last holds on the decision. The example represents a potential match to verify.
+
+Render both languages and static posters with `python -B home/films/render_dispatch.py`. It reuses the existing film renderer and the new illustrative yard scene. The bilingual Ana film remains available to play in the tax preparation example.
+
+## Tax preparation film · Beyond the transaction
 
 The retention hook is the truck visible through the office window before its significance is explained. The payoff is a specific next conversation for an existing client. The following frame answers a natural question: how did those two pieces of information get connected?
 
@@ -22,7 +28,7 @@ The checked-in media is ready to serve. To rerender locally, install Pillow, fon
 
 | Frame | Action to film | Reason to stay for the following frame | Evidence that could support a sale |
 | --- | --- | --- | --- |
-| Keep your software | Carry Ana’s name from the appointment book and the registration date from her vehicle file into one assigned follow-up. | Who else is due? | A walkthrough using the owner’s permitted tools and the time it takes today to assemble one complete file. |
+| Keep your software | Connect the Waco unload in the dispatch board to a 3 PM pickup in a shipper’s email. | Who else is due? | A walkthrough using the owner’s permitted tools and the time it takes today to assemble one complete file. |
 | Revenue intelligence | An owner with one call slot reviews a list and picks the client whose deadline is earliest. Show the date and service history behind the choice. | What would the first working version include? | Compare flagged needs with the owner’s judgment and track which eligible clients accept a service. |
 | First custom system | Follow one pending renewal through assignment, a missing-document exception and handoff to a trained colleague. Keep the offer terms legible beside the film. | Could Ivan build the idea I have in mind? | Let a second person complete a handoff. Record missing steps and repeat questions during a pilot. |
 | Idea accelerator | An owner sketches a quote builder with Ivan and changes one quantity on a working prototype. The total changes on screen. | What else in my business could work this way? | Show a real working interaction or clearly identified prototype. Agree on the next implementation step. |

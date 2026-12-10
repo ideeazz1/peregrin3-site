@@ -279,3 +279,15 @@ details[open] summary:after {content:"−"}
  .mast nav a {font-size:.78rem;padding:7px 2px;min-height:34px}
 }
 @media(prefers-reduced-motion:reduce) { .hero-visual.film video {display:none} }
+
+.audience-links {display:flex;flex-wrap:wrap;gap:6px 9px;margin:0 0 clamp(18px,2vw,30px)}
+.audience-links a {display:inline-flex;align-items:center;min-height:38px;padding:5px 13px;border:1px solid #77736e;border-radius:99px;color:var(--mist);font-size:.84rem;font-weight:500}
+.audience-links a:hover {border-color:var(--copper);color:var(--copper)}
+.case-film {margin-top:12px;border-color:var(--light-rule)}
+.case-film video {width:100%;max-width:420px;display:block;height:auto;border-radius:12px;margin:8px 0 15px}
+.case-film summary:after {color:#794626}
+.case-panel {scroll-margin-block:16px}
+@media(max-width:450px) {
+ .audience-links {gap:5px;margin-bottom:17px}
+ .audience-links a {padding:5px 9px;font-size:.77rem}
+}

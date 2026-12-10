@@ -1,6 +1,6 @@
 # Homepage handoff
 
-The first story introduces the offer in one screen. Peregrin3 builds systems around the tools a small business already uses. Ana, the delivery business and the truck are fictional examples used throughout the page.
+The first story introduces the offer in one screen. Peregrin3 builds systems around the tools a small business already uses. The opening follows a fictional Texas dispatcher finding a possible return load from Waco to Dallas. The audience links also open the tax-preparation and residential-remodeling examples.
 
 The first story now plays a silent five-second film in the selected language. Each carousel frame previews the question answered by the following story. See the [film source and production brief](films/README.md).
 
@@ -19,7 +19,7 @@ Edit the bilingual copy and shared HTML in `home/build.py`. Run `python home/bui
 
 The carousel advances every five seconds. Hovering suspends the timer. Keyboard focus and manual story selection stop rotation until the visitor presses Play. Reduced motion disables autoplay and animation. Tabs in the background and offscreen heroes suspend the timer. The four capability icons light up in sequence once, when the section enters the viewport.
 
-For local review, run `python -m http.server 8000` in the repo root. For the optional browser checks, install Python Playwright and Pillow, use an installed Google Chrome and run `python home/verify.py`. The script starts its own loopback server, exercises both languages at four widths, and regenerates the review images. It checks the carousel, motion preferences, links, no-JavaScript reading, six industry choices, seven expandable explanations, and both comparison states.
+For local review, run `python -m http.server 8000` in the repo root. For the optional browser checks, install Python Playwright and Pillow, use an installed Google Chrome and run `python home/verify.py`. The script starts its own loopback server, exercises both languages at four widths, and regenerates the review images. It checks the carousel, motion preferences, links, no-JavaScript reading, seven industry choices, seven expandable explanations, and both comparison states.
 
 The homepage preserves the existing contact mailbox, legacy section anchors and production Plausible loader. Plausible loads only on the production domain. Product links and the login go to the canonical live destinations, including when opened from a review copy. The homepage makes no API requests for client information.
 
@@ -37,7 +37,7 @@ The optimized WebP files, locally served fonts and font licenses are in `home/as
 
 | Story | Photograph |
 | --- | --- |
-| Beyond the transaction | Original illustrative office scene, with camera moves and animated type. See [film direction](films/README.md). |
+| Empty return trip | Original illustrative truck-yard scene, a schematic Texas map with 200 sample truck markers and a Waco-to-Dallas return load. See [film direction](films/README.md). |
 | The intelligence layer | [Pexels photo 3184306](https://www.pexels.com/photo/3184306/) |
 | Revenue intelligence | [Pexels photo 7821702](https://www.pexels.com/photo/7821702/) |
 | Featured promotion | [Pexels photo 7681091](https://www.pexels.com/photo/7681091/) |

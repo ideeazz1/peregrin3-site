@@ -13,7 +13,7 @@ The small-business homepage is available in English at `/` and Spanish at `/es/`
 
 | Path | Content |
 |---|---|
-| `/`, `/es/` | English and Spanish homepage with five business stories, four connected capabilities, six industry examples, a Client Room concept and live product links. |
+| `/`, `/es/` | English and Spanish homepage with five business stories, four connected capabilities, seven industry examples, a Client Room concept and live product links. |
 | `/process/` | Peregrine method / five-stage process page (concept archive, moved from `ivanadiaz.com/peregrin3/process/`) |
 | `/pulse/` | Peregrine platform hypothesis page (concept archive, moved from `ivanadiaz.com/peregrin3/pulse/`) |
 | `/dmdickason/`, `/dmdickason2/`, `/dmdickason-observation/` | Client research/proposal pages for dmDickason Personnel Services — unlisted (`noindex`), open to anyone with the link, no login gate |

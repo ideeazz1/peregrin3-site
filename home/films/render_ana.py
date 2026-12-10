@@ -46,13 +46,13 @@ def ease(value):
     return value * value * (3 - 2 * value)
 
 
-def shot(zoom, center_x, center_y):
+def shot(zoom, center_x, center_y, source=SOURCE):
     """Reframe the same scene around Ana, her truck or the desk."""
-    width = SOURCE.width / zoom
+    width = source.width / zoom
     height = width * H / W
-    x = max(0, min(SOURCE.width - width, SOURCE.width * center_x - width / 2))
-    y = max(0, min(SOURCE.height - height, SOURCE.height * center_y - height / 2))
-    return SOURCE.resize((W, H), Image.Resampling.BICUBIC, box=(x, y, x + width, y + height))
+    x = max(0, min(source.width - width, source.width * center_x - width / 2))
+    y = max(0, min(source.height - height, source.height * center_y - height / 2))
+    return source.resize((W, H), Image.Resampling.BICUBIC, box=(x, y, x + width, y + height))
 
 
 def shadow(image):
@@ -96,9 +96,8 @@ def draw_frame(time, words):
     return image
 
 
-def render(language, words):
-    name = f"ana-{language}"
-    frame = draw_frame(4.9, words)
+def render(name, words, painter=draw_frame):
+    frame = painter(4.9, words)
     frame.save(ASSETS / f"{name}.webp", quality=90, method=6)
     target = ASSETS / f"{name}.mp4"
     args = [imageio_ffmpeg.get_ffmpeg_exe(), "-hide_banner", "-loglevel", "error",
@@ -107,7 +106,7 @@ def render(language, words):
             "-preset", "slow", "-movflags", "+faststart", str(target)]
     with subprocess.Popen(args, stdin=subprocess.PIPE) as process:
         for number in range(FPS * 5):
-            process.stdin.write(draw_frame(number / FPS, words).tobytes())
+            process.stdin.write(painter(number / FPS, words).tobytes())
         process.stdin.close()
         if process.wait():
             raise RuntimeError(f"Could not encode {target}")
@@ -116,4 +115,4 @@ def render(language, words):
 
 if __name__ == "__main__":
     for language, words in COPY.items():
-        render(language, words)
+        render(f"ana-{language}", words)

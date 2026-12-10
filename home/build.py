@@ -7,20 +7,18 @@ LIVE = "https://peregrin3.com"
 EMAIL = "mailto:ivan@ivanadiaz.com?subject="
 # The two columns form complete, independently authored versions of each story.
 stories = [
-    ("relationships", ("Beyond the transaction", "Más allá de la transacción"),
-     ("Your clients are", "Tus clientes son"), ("more than transactions.", "más que transacciones."),
-     ("Our custom systems connect your records so one tax visit can reveal the next service your client needs.",
-      "Creamos sistemas a medida que conectan tus datos para descubrir qué más necesita un cliente después de su cita fiscal."),
-     ("See how it works", "Descubre cómo funciona"), "#build",
-     ("One client, three connections", "Un cliente, tres conexiones"),
-     [("Ana", "Ana"), ("Her business", "Su negocio"), ("Her truck", "Su camión"), ("Renewal due", "Renovación pendiente")]),
+    ("dispatch", ("Texas dispatch · A working example", "Despacho en Texas · Un ejemplo"),
+     ("Why drive", "¿Por qué regresar"), ("home empty?", "con la caja vacía?"),
+     ("We build custom systems that connect truck schedules with customer loads. See who needs a pickup on a route you’re already running.",
+      "Conectamos los horarios de tus camiones con las cargas de tus clientes. Descubre quién necesita una recogida en una ruta que ya haces."),
+     ("See the Waco example", "Ver el ejemplo de Waco"), "#case-6", ("", ""), []),
     ("software", ("The intelligence layer", "Herramientas conectadas"),
      ("Keep your software.", "Conserva tu software."), ("Make it smarter.", "Dale más alcance."),
-     ("Your calendar has the date. Your client file has the name. Together, they tell your team whom to call.",
-      "La fecha está en el calendario. El nombre, en el expediente. Al conectarlos, tu equipo sabe a quién llamar."),
-     ("Explore the connections", "Explora las conexiones"), "#compare",
-     ("A shared view of one client", "Una sola vista del cliente"),
-     [("Calendar", "Calendario"), ("Books", "Contabilidad"), ("Client file", "Expediente"), ("One renewal to review", "Una renovación por revisar")]),
+     ("Your dispatch board shows an empty truck in Waco. A customer email asks for a 3 PM pickup to Dallas. Bring them together before the truck heads home.",
+      "Tu tablero muestra un camión vacío en Waco. Un cliente pide por correo una recogida a las tres rumbo a Dallas. Cruza los datos antes del regreso."),
+     ("Explore the connections", "Explora las conexiones"), "#case-6",
+     ("One return trip to check", "Un viaje de regreso por revisar"),
+     [("Waco unload", "Descarga en Waco"), ("Dry van", "Caja seca"), ("3 PM pickup", "Recogida a las 3"), ("Confirm the load with the shipper", "Confirma la carga con el cliente")]),
     ("opportunities", ("Revenue intelligence", "Oportunidades en tu cartera"),
      ("Find opportunities", "Encuentra oportunidades"), ("within your own business.", "en tu propio negocio."),
      ("See which clients need a renewal, a check-in or another service you already offer.",
@@ -44,11 +42,11 @@ stories = [
      [("Sketch", "Boceto"), ("Blueprint", "Plano"), ("Prototype", "Prototipo")])
 ]
 next_questions = [
-    ("How did the renewal turn up?", "¿Cómo salió a la luz el vencimiento?"),
+    ("How did dispatch find that load?", "¿Cómo encontró esa carga el equipo?"),
     ("Who else needs a call?", "¿A quién más conviene llamar?"),
     ("What would we build first?", "¿Qué crearíamos primero?"),
     ("What could you build with Ivan?", "¿Qué podrías crear con Ivan?"),
-    ("What can one tax visit reveal?", "¿Qué puedes descubrir en una cita fiscal?")
+    ("Which truck could take the load?", "¿Qué camión podría llevar la carga?")
 ]
 pillars = [
     (("Database architecture", "Arquitectura de datos"), ("Give each client, household, company, asset and transaction a place in the same story.", "Reúne a cada cliente, familia, empresa y activo con las operaciones que les corresponden."), ("Link the truck to its owner", "Vincula el camión con su dueña")),
@@ -58,8 +56,8 @@ pillars = [
 ]
 cases = [
     (("Tax & multiservice", "Impuestos y multiservicios"), ("One tax return. A much bigger picture.", "Una declaración cuenta solo parte de la historia."),
-     ("Ana files her taxes with you. She also owns a delivery business and a truck. With her permission, your team can connect her tax file, bookkeeping and registration history before the next conversation.", "Ana prepara sus impuestos contigo. También tiene un negocio de reparto y un camión. Con su permiso, tu equipo puede vincular su expediente fiscal, su contabilidad y el historial del vehículo antes de la próxima cita."),
-     [("Tax return filed", "Declaración presentada"), ("Delivery business identified", "Negocio de reparto identificado"), ("Ask about registration renewal", "Consultar la renovación del registro")]),
+     ("At her tax appointment, Ana mentions starting a delivery business. With her permission, link the business to her client file and ask whether she needs monthly bookkeeping. Her truck registration is another reason to follow up.", "En su cita de impuestos, Ana cuenta que abrió un negocio de reparto. Con su permiso, vincula la empresa a su expediente y pregúntale si necesita contabilidad mensual. El registro de su camión también da pie a otra conversación."),
+     [("Tax return filed", "Declaración presentada"), ("Delivery business identified", "Negocio de reparto identificado"), ("Offer monthly bookkeeping", "Ofrecer contabilidad mensual")]),
     (("Insurance", "Seguros"), ("A renewal worth a conversation.", "Una renovación que merece una llamada."),
      ("A contractor adds a vehicle during the policy year. Link the change to the account and renewal date so the agent can review coverage with the owner.", "Un contratista incorpora un vehículo durante la vigencia de su póliza. Vincula el cambio con la cuenta y la fecha de renovación para revisar la cobertura con el dueño."),
      [("Vehicle added", "Vehículo añadido"), ("Policy linked", "Póliza vinculada"), ("Review coverage", "Revisar cobertura")]),
@@ -67,15 +65,21 @@ cases = [
      ("A borrower asked to revisit a renovation after closing. Connect the permission to follow up, the loan milestone and the original question so the advisor can call with context.", "Un cliente pidió hablar de una remodelación después del cierre. Vincula su permiso de contacto, la fecha de cierre y la consulta original para retomar el tema."),
      [("Request recorded", "Solicitud registrada"), ("Closing confirmed", "Cierre confirmado"), ("Schedule a check-in", "Agendar una llamada")]),
     (("Contractors", "Contratistas"), ("Catch a change before the final invoice.", "Detecta el cambio antes de facturar."),
-     ("A homeowner approves extra work on site. Tie the approval and labor estimate to the job so the project manager can check scope and margin before billing.", "Un propietario aprueba trabajo adicional en la obra. Conecta la autorización y el costo de mano de obra con el proyecto para revisar el alcance y el margen antes de facturar."),
-     [("Change requested", "Cambio solicitado"), ("Approval linked", "Aprobación vinculada"), ("Review job margin", "Revisar el margen")]),
+     ("A homeowner approves extra tile in the kitchen. Connect that approval, the materials and the labor to the job so the office can include the change on the final invoice.", "Un propietario aprueba colocar más azulejo en la cocina. Vincula la autorización, el material y la mano de obra al proyecto para que la oficina incluya el cambio en la factura final."),
+     [("Change requested", "Cambio solicitado"), ("Approval linked", "Aprobación vinculada"), ("Include the approved change on the invoice", "Incluir el cambio aprobado en la factura")]),
     (("Property management", "Administración de inmuebles"), ("One repair can reveal a recurring issue.", "Una reparación puede revelar un problema recurrente."),
      ("Link work orders to the unit, equipment and service warranty. A manager can see repeat repairs and decide whether to call the vendor before approving another bill.", "Vincula las órdenes de trabajo con la unidad, el equipo y la garantía. Así se pueden detectar reparaciones repetidas y consultar al proveedor antes de autorizar otro gasto."),
      [("Repair logged", "Reparación registrada"), ("Warranty found", "Garantía localizada"), ("Review vendor options", "Evaluar opciones de servicio")]),
     (("Professional services", "Servicios profesionales"), ("Know when a project has outgrown its scope.", "Reconoce cuándo cambió el alcance."),
      ("Connect a signed agreement, time records and new client requests. The partner can decide which work is covered and what needs a new proposal.", "Reúne el contrato, las horas trabajadas y las nuevas solicitudes. La persona responsable puede decidir qué cubre el acuerdo y qué requiere otra propuesta."),
-     [("Request received", "Solicitud recibida"), ("Agreement matched", "Contrato localizado"), ("Prepare a scope review", "Revisar el alcance")])
+     [("Request received", "Solicitud recibida"), ("Agreement matched", "Contrato localizado"), ("Prepare a scope review", "Revisar el alcance")]),
+    (("Truck dispatch", "Despacho de camiones"), ("A return load before the truck heads home.", "Una carga antes de volver a casa."),
+     ("One of 200 trucks across Texas has unloaded in Waco. Its dry van is headed home to Dallas. A regular shipper needs that trailer type for a 3 PM Waco pickup going the same way. Dispatch can check the rate, timing and driver availability before accepting.",
+      "Uno de los 200 camiones que recorren Texas acaba de descargar en Waco. La caja seca vuelve a Dallas. Un cliente habitual necesita ese tipo de remolque para recoger carga a las tres con el mismo destino. El equipo puede revisar la tarifa, el horario y la disponibilidad del conductor antes de aceptar."),
+     [("Empty in Waco", "Vacío en Waco"), ("Customer freight to Dallas", "Carga de un cliente para Dallas"), ("Call to confirm the load", "Llamar para confirmar la carga")])
 ]
+# Preserve the original numeric deep links while putting the three target audiences first.
+case_order = (6, 0, 3, 1, 2, 4, 5)
 myths = [
     (("A CRM tells me everything about a client.", "Mi CRM ya me dice todo del cliente."), ("A contact card holds a name. Linking the company, assets and service history explains why a call matters.", "Una ficha guarda un nombre. La empresa, sus activos y su historial explican por qué conviene llamar.")),
     (("Automation and intelligence do the same job.", "Automatización e inteligencia hacen lo mismo."), ("A rule sends the reminder. Connected records help you decide whether the reminder still makes sense.", "Una regla envía el recordatorio. Los datos conectados te ayudan a decidir si todavía tiene sentido enviarlo.")),
@@ -109,10 +113,10 @@ def render(spanish):
         key, tag, title, accent, desc, button, href, caption, chips = story
         href = {"starter-mail":mail(("Starter system inquiry", "Consulta sobre el sistema inicial")), "build-mail":mail(("Idea accelerator session", "Sesión para desarrollar mi idea"))}.get(href,href)
         notes = "".join(f'<span class="node"><i aria-hidden="true"></i>{local(item)}</span>' for item in chips)
-        if key == "relationships":
-            description = t("Ana comes in for taxes. Her delivery truck registration is due in June. Linking the records gives her advisor a reason to ask about renewing.", "Ana viene por sus impuestos. El registro de su camión vence en junio. Al vincular los expedientes, su asesora puede preguntarle si quiere renovarlo.")
-            visual = f'''<div class="hero-visual film"><img src="{a}ana-{lang}.webp" alt="{description}" width="960" height="720" fetchpriority="high">
-              <video data-src="{a}ana-{lang}.mp4" muted playsinline preload="none" aria-hidden="true" hidden></video></div>'''
+        if key == "dispatch":
+            description = t("An empty truck in Waco is heading to Dallas. A Waco shipper has a 3 PM pickup to Dallas. Dispatch can call to confirm the match.", "Un camión vacío en Waco vuelve a Dallas. Un cliente tiene carga para Dallas a las tres. El equipo puede llamar para confirmar.")
+            visual = f'''<div class="hero-visual film"><img src="{a}dispatch-{lang}.webp" alt="{description}" width="960" height="720" fetchpriority="high">
+              <video data-src="{a}dispatch-{lang}.mp4" muted playsinline preload="none" aria-hidden="true" hidden></video></div>'''
         else:
             visual = f'''<div class="hero-visual"><img src="{a}{key}.webp" alt="" width="900" height="680" loading="lazy">
               <div class="story-note"><div class="note-title">{local(caption)}</div><div class="diagram">{notes}</div></div></div>'''
@@ -126,6 +130,7 @@ def render(spanish):
         context = ""
         if i == 0:
             context = '<p class="case-context">' + t("The same office may handle business formation, notary work or insurance. Compare staff time spent rebuilding a file and renewals reviewed before their deadlines to assess the value of connecting these services.", "La misma oficina puede ofrecer trámites para abrir empresas, servicios notariales o seguros. Para evaluar el valor de conectar estos servicios, compara cuánto tarda el equipo en reunir un expediente y cuántas renovaciones revisa a tiempo.") + '</p>'
+            context += f'''<details class="case-film"><summary>{t("Watch Ana’s truck renewal example", "Ver el ejemplo de renovación de Ana")}</summary><video controls playsinline preload="none" poster="{a}ana-{lang}.webp" src="{a}ana-{lang}.mp4" aria-label="{t("Ana’s tax visit and truck renewal", "La cita de Ana y la renovación de su registro")}"></video></details>'''
         return f'''<article class="case-panel" id="case-{i}" data-case-panel><div><h3>{local(title)}</h3><p>{local(desc)}</p>{context}</div>
         <ol class="case-path">{''.join('<li>'+local(step)+'</li>' for step in steps)}</ol></article>'''
     def comparison(connected):
@@ -142,7 +147,7 @@ def render(spanish):
 <title>{title}</title><meta name="description" content="{desc}"><meta name="theme-color" content="#23272B">
 <link rel="canonical" href="{LIVE}/{t('','es/')}"><link rel="alternate" hreflang="en" href="{LIVE}/"><link rel="alternate" hreflang="es" href="{LIVE}/es/">
 <link rel="icon" href="{prefix}favicon.png"><link rel="apple-touch-icon" href="{prefix}preview-card.png">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{LIVE}/{t('','es/')}"><meta property="og:image" content="{LIVE}/home/assets/ana-office.webp"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{LIVE}/{t('','es/')}"><meta property="og:image" content="{LIVE}/home/assets/dispatch-yard.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{a}fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{prefix}home/home.css"><script defer src="{prefix}home/home.js"></script>
 <noscript><style>.hero .slide[hidden]{{display:grid!important;margin-top:3rem}}.hero{{padding-bottom:2rem}}</style></noscript>
@@ -151,14 +156,15 @@ def render(spanish):
 <header><div class="wrap mast"><a class="brand" href="#top">{brand}</a><nav aria-label="{t('Main navigation','Navegación principal')}"><a href="#build">{t('How it works','Cómo funciona')}</a><a href="#industries">{t('Industries','Sectores')}</a><a href="#fleet">{t('Our work','Proyectos')}</a></nav>
 <div class="head-actions"><a class="language" lang="{t('es','en')}" hreflang="{t('es','en')}" href="{t('es/index.html','../index.html')}">{t('Español','English')}</a><a class="login" href="{login}">{t('Client Login','Acceso clientes')} <span aria-hidden="true">↗</span></a></div></div></header>
 <main id="main"><h1 class="sr">{t("Custom systems for small businesses","Sistemas a medida para pequeños negocios")}</h1><div class="hero-wrap"><section class="hero wrap" aria-label="{t('Business stories','Historias de negocios')}">
+<nav class="audience-links" aria-label="{t('Choose your business','Elige tu actividad')}"><a href="#case-6">{t('I dispatch trucks','Coordino camiones')}</a><a href="#case-0">{t('I prepare taxes','Preparo impuestos')}</a><a href="#case-3">{t('I build and remodel','Construyo y remodelo')}</a></nav>
 {''.join(slide(i,s) for i,s in enumerate(stories))}
 <div class="story-controls" hidden><div class="story-count"><strong data-count>01</strong><span>/ 05</span></div><div class="story-tabs">{''.join(f'<button type="button" data-go="{i}" data-question="{local(next_questions[i])}" aria-label="{local(s[1])}" aria-current="{str(i==0).lower()}"><span></span></button>' for i,s in enumerate(stories))}</div><button class="next-story" data-next-question><b>{t("Up next","A continuación")}</b> <span>{local(next_questions[0])}</span></button><div class="players">
 <button data-prev aria-label="{t('Previous story','Historia anterior')}">←</button><button data-pause aria-label="{t('Pause rotation','Pausar rotación')}" data-play-label="{t('Play rotation','Reproducir historias')}" data-pause-label="{t('Pause rotation','Pausar rotación')}">Ⅱ</button><button data-next aria-label="{t('Next story','Historia siguiente')}">→</button></div></div><span class="sr" data-announce role="status"></span></section></div>
 <section class="section wrap" id="build"><div class="section-head"><div>{label(t('Four connected capabilities','Cuatro capacidades conectadas'))}<h2>{t('How the pieces fit together.','Así encajan las piezas.')}</h2></div><p>{t('Follow one truck renewal from a client record to a decision your team can act on.','Sigue la renovación de un camión desde el expediente del cliente hasta la decisión que toma tu equipo.')}</p></div>
 <ol class="pillars">{''.join(f'<li><span class="pillar-icon icon-{i}" aria-hidden="true"><b></b></span><h3>{local(p[0])}</h3><p>{local(p[1])}</p><small>{local(p[2])}</small></li>' for i,p in enumerate(pillars))}</ol></section>
 <section class="sand-section" id="industries"><div class="wrap section">{label(t('Industry stories','Historias por sector'))}<h2>{t('What could this look like in your business?','¿Cómo se vería en tu negocio?')}</h2>
-<div class="case-options" hidden>{''.join(f'<button data-case="{i}" aria-controls="case-{i}">{local(c[0])}</button>' for i,c in enumerate(cases))}</div>
-<div class="cases">{''.join(case_panel(i,c) for i,c in enumerate(cases))}</div>
+<div class="case-options" hidden>{''.join(f'<button data-case="{i}" aria-controls="case-{i}">{local(cases[i][0])}</button>' for i in case_order)}</div>
+<div class="cases">{''.join(case_panel(i,cases[i]) for i in case_order)}</div>
 <p class="fine">{t('Illustrative scenarios. What can be connected depends on data access, client consent and applicable rules. Your team decides when to act.', 'Ejemplos ilustrativos. Las conexiones dependen del acceso a los datos, del consentimiento del cliente y de las normas aplicables. Tu equipo decide cuándo actuar.')}</p></div></section>
 <section class="section wrap compare-section" id="compare"><div>{label(t('A closer look','En la práctica'))}<h2>{t("More software isn't always the answer.","Más software no siempre es la respuesta.")}</h2><div class="myths">{''.join(f'<details><summary>{local(m[0])}</summary><p>{local(m[1])}</p></details>' for m in myths)}</div></div>
 <div class="compare-card"><div class="paper-label">{t("One client's file","El expediente de un cliente")}</div><div class="switch" hidden><button data-compare="0">{t('Before','Antes')}</button><button data-compare="1">{t('After','Después')}</button></div>
