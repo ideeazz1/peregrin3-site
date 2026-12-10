@@ -151,9 +151,9 @@
   };
   let feed=null, failed=false, selected=null;
   const spanish=()=>document.documentElement.lang==='es', w=()=>words[spanish()?'es':'en'];
-  const localDate=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const localDate=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return [p.year,p.month,p.day].join('-')};
   const fmt=(value,time=false)=>new Intl.DateTimeFormat(spanish()?'es-US':'en-US',{timeZone:'America/Chicago',dateStyle:'medium',...(time?{timeStyle:'short'}:{})}).format(new Date(value));
-  const valid=b=>b&&typeof b.key==='string'&&typeof b.title==='string'&&typeof b.category==='string'&&typeof b.id==='string'&&typeof b.url==='string'&&b.url.startsWith('https://')&&Number.isFinite(Date.parse(b.close))&&Number.isFinite(Date.parse(b.verifiedAt));
+  const valid=b=>b&&typeof b.key==='string'&&typeof b.title==='string'&&typeof b.category==='string'&&typeof b.categoryEs==='string'&&typeof b.firstSeen==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(b.firstSeen)&&typeof b.id==='string'&&typeof b.url==='string'&&b.url.startsWith('https://')&&Number.isFinite(Date.parse(b.close))&&Number.isFinite(Date.parse(b.verifiedAt));
   const deep=()=>new URLSearchParams(location.search).get('bid');
   const link=b=>{const u=new URL(location.pathname,location.origin);u.searchParams.set('bid',b.key);u.hash='opportunities';return u.href};
   const normal=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
