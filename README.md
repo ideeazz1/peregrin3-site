@@ -7,13 +7,13 @@ domain, separate from Ivan's personal site (`ivanadiaz.com`, repo
 
 ## Status (2026-09-02)
 
-Root `/` is the Peregrine signature landing page (2026-12-10). Source copy also lives in `ideeazz1/ivanAdiaz` → `peregrin3/index.html`; this repo is the live one.
+The small-business homepage is available in English at `/` and Spanish at `/es/`. Edit the bilingual source in this repository. See the [homepage handoff](home/README.md) for regeneration, screenshots, and the Client Room audit.
 
 ## Live paths
 
 | Path | Content |
 |---|---|
-| `/` | Peregrine signature landing page: hero, four-layer build stack, The Aerie (client intelligence room), product fleet linking `/jobswoop/`, `/bid-flight/`, `/nido/`, method, architect, contact |
+| `/`, `/es/` | English and Spanish homepage with five business stories, four connected capabilities, six industry examples, a Client Room concept and live product links. |
 | `/process/` | Peregrine method / five-stage process page (concept archive, moved from `ivanadiaz.com/peregrin3/process/`) |
 | `/pulse/` | Peregrine platform hypothesis page (concept archive, moved from `ivanadiaz.com/peregrin3/pulse/`) |
 | `/dmdickason/`, `/dmdickason2/`, `/dmdickason-observation/` | Client research/proposal pages for dmDickason Personnel Services — unlisted (`noindex`), open to anyone with the link, no login gate |
