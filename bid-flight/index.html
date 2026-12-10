@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5HBT4J94');</script>
-<!-- End Google Tag Manager -->
+
 
 <meta charset="UTF-8">
-<script defer src="/config/plausible.js"></script>
-<script defer src="/config/clarity.js"></script>
+<meta name="referrer" content="no-referrer">
+<script defer src="/config/proposal-api-config.js"></script>
+<script defer src="interest.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bid Flight — Bids are live. Spot the bid. Lock on. Win the work.</title>
 <meta name="description" content="Bid Flight watches city, county and school district postings, spots the government bids that fit your small business, and helps you respond before the deadline.">
@@ -81,7 +80,7 @@
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5HBT4J94" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) -->
+
   <header class="wrap top">
     <a class="brand" href="/bid-flight/">
       <svg width="44" height="44" viewBox="0 0 220 230" aria-hidden="true">
@@ -122,20 +121,20 @@
   <noscript>Enable JavaScript to search these opportunities. / Activa JavaScript para buscar estas oportunidades.</noscript>
   <section id="bid-interest" hidden data-clarity-mask="true" data-private>
     <h3 data-i="interestTitle">Let's explore this opportunity.</h3><p id="interest-bid"></p>
-    <p data-i="previewNotice">Intake preview only. Nothing is submitted; do not enter real information yet.</p>
+    <p id="interest-status" role="status"></p>
     <form id="interest-form" autocomplete="off">
       <div id="interest-step1">
         <p data-i="stepOne">Step 1 of 2 — Your details</p>
-        <label for="interest-name" data-i="fullName">Full name</label><input id="interest-name" required maxlength="100">
+        <label for="interest-name" data-i="fullName">Full name</label><input id="interest-name" required maxlength="70">
         <label for="interest-business" data-i="businessName">Business name</label><input id="interest-business" required maxlength="150">
-        <label for="interest-email" data-i="businessEmail">Business email</label><input id="interest-email" type="email" required maxlength="254">
+        <label for="interest-email" data-i="businessEmail">Business email</label><input id="interest-email" type="email" required maxlength="200">
         <button class="btn btn-primary" type="submit" data-i="continue">Continue</button>
       </div>
       <div id="interest-step2" hidden>
         <p data-i="stepTwo">Step 2 of 2 — Confirm</p><p id="interest-summary"></p>
-        <p data-i="roomNotice">When connected, we will verify your email and open your private Cloud Room with this opportunity attached.</p>
+        <p data-i="roomNotice">Verify your email to open your private room for this opportunity.</p>
         <button class="btn btn-secondary" id="interest-back" type="button" data-i="back">Back</button>
-        <button class="btn btn-primary" type="button" disabled data-i="send">Send &amp; Start Conversation</button>
+        <button class="btn btn-primary" type="button" id="interest-send" disabled data-i="send">Send &amp; Start Conversation</button>
       </div>
       <button class="btn btn-secondary" id="interest-cancel" type="button" data-i="cancel">Cancel</button>
     </form>
@@ -162,8 +161,9 @@
   function showBids(){
     const t=w();results.replaceChildren();
     if(!feed){byId('bid-count').textContent=failed?t.error:t.loading;return}
+    const partial=feed.coverage==='partial'?(spanish()?' · Cobertura parcial':' · Partial coverage'):'';
     const age=feed.snapshotDate===localDate()?'':' · '+t.stale;
-    byId('bid-freshness').textContent=t.snapshot+': '+feed.snapshotDate+(feed.mode==='seed'?' · '+t.seed:'')+age;
+    byId('bid-freshness').textContent=t.snapshot+': '+fmt(feed.refreshedAt,true)+' CT'+partial+age;
     const active=feed.opportunities.filter(b=>Date.parse(b.close)>Date.now()).sort((a,b)=>b.firstSeen.localeCompare(a.firstSeen)||Date.parse(a.close)-Date.parse(b.close));
     const previous=category.value;
     category.replaceChildren(new Option(t.all,''));
@@ -173,7 +173,7 @@
     const key=deep(), query=normal(search.value).trim().split(/\s+/).filter(Boolean);
     clear.hidden=!key;
     const matches=active.filter(b=>(!key||b.key===key)&&(!category.value||b.category===category.value)&&query.every(q=>normal([b.title,b.titleEs,b.buyer,b.city,b.description,b.descriptionEs,b.category,b.categoryEs,b.id].join(' ')).includes(q)));
-    byId('bid-count').textContent=matches.length?t.count(matches.length):key&&!active.some(b=>b.key===key)?t.missing:t.none;
+    byId('bid-count').textContent=matches.length?t.count(matches.length):key&&!active.some(b=>b.key===key)?t.missing:feed.coverage==='partial'&&!active.length?(spanish()?'No se confirmaron avisos en las fuentes revisadas.':'No open notices confirmed in the sources checked.'):t.none;
     for(const b of matches){
       const card=document.createElement('article');
       if(b.firstSeen===localDate())add(card,'strong',t.new);
@@ -188,6 +188,7 @@
       const notice=add(actions,'a',t.notice);notice.href=b.url;notice.target='_blank';notice.rel='noopener noreferrer';
       const share=add(actions,'a',t.share);share.href=link(b);
       share.addEventListener('click',async e=>{
+        window.bidFlightInterest?.share();
         if(!navigator.share&&!navigator.clipboard)return;
         e.preventDefault();
         try{if(navigator.share){await navigator.share({title:title(b),url:share.href})}else{await navigator.clipboard.writeText(share.href);share.textContent=t.copied}}
@@ -198,16 +199,16 @@
     if(selected)byId('interest-bid').textContent=title(selected)+' — '+selected.buyer;
   }
   window.showBids=showBids;
-  function closeInterest(){selected=null;form.reset();interest.hidden=true;byId('interest-summary').textContent='';byId('interest-step1').hidden=false;byId('interest-step2').hidden=true}
-  function openInterest(b){closeInterest();selected=b;interest.hidden=false;byId('interest-bid').textContent=title(b)+' — '+b.buyer;interest.scrollIntoView({block:'start',behavior:'smooth'});byId('interest-name').focus({preventScroll:true})}
-  form.addEventListener('submit',e=>{e.preventDefault();if(!selected||Date.parse(selected.close)<=Date.now()||!form.reportValidity())return;byId('interest-summary').textContent=byId('interest-name').value+' · '+byId('interest-business').value+' · '+byId('interest-email').value;byId('interest-step1').hidden=true;byId('interest-step2').hidden=false});
+  function closeInterest(){delete form.dataset.bid;window.bidFlightInterest?.reset();selected=null;form.reset();interest.hidden=true;byId('interest-summary').textContent='';byId('interest-step1').hidden=false;byId('interest-step2').hidden=true}
+  function openInterest(b){closeInterest();selected=b;form.dataset.bid=b.key;interest.hidden=false;byId('interest-bid').textContent=title(b)+' — '+b.buyer;interest.scrollIntoView({block:'start',behavior:'smooth'});byId('interest-name').focus({preventScroll:true})}
+  form.addEventListener('submit',e=>{e.preventDefault();if(!byId('interest-step2').hidden){byId('interest-send').click();return}if(!selected||Date.parse(selected.close)<=Date.now()||!form.reportValidity())return;byId('interest-summary').textContent=byId('interest-name').value+' · '+byId('interest-business').value+' · '+byId('interest-email').value;byId('interest-step1').hidden=true;byId('interest-step2').hidden=false});
   byId('interest-back').addEventListener('click',()=>{byId('interest-step1').hidden=false;byId('interest-step2').hidden=true});
   byId('interest-cancel').addEventListener('click',closeInterest);
   clear.addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.delete('bid');history.replaceState(null,'',u.href);search.value='';category.value='';closeInterest();showBids()});
   search.addEventListener('input',showBids);category.addEventListener('change',showBids);window.addEventListener('popstate',()=>{closeInterest();showBids()});
   showBids();
   fetch('opportunities.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('feed');return r.json()}).then(data=>{
-    if(data.schemaVersion!==1||!/^\d{4}-\d{2}-\d{2}$/.test(data.snapshotDate)||!Array.isArray(data.opportunities)||!data.opportunities.every(valid)||new Set(data.opportunities.map(b=>b.key)).size!==data.opportunities.length)throw Error('schema');
+    if(data.schemaVersion!==1||data.mode!=='daily'||!['complete','partial'].includes(data.coverage)||!Number.isFinite(Date.parse(data.refreshedAt))||!/^\d{4}-\d{2}-\d{2}$/.test(data.snapshotDate)||!Array.isArray(data.opportunities)||!data.opportunities.every(valid)||new Set(data.opportunities.map(b=>b.key)).size!==data.opportunities.length)throw Error('schema');
     feed=data;showBids()
   }).catch(()=>{failed=true;showBids()});
 })();
@@ -215,7 +216,7 @@
   <section class="next" id="get-started">
     <div class="wrap">
       <h2 data-i="earlyT">Bid Flight is in early access.</h2>
-      <p data-i="earlyP">Browse and share opportunities above. The private conversation feature is in preview.</p>
+      <p data-i="earlyP">Browse and share opportunities above. Check intake availability on each opportunity.</p>
     </div>
   </section>
 
