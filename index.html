@@ -1,21 +1,703 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script defer src="/config/plausible.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="refresh" content="0; url=https://ivanadiaz.com/">
-<link rel="canonical" href="https://ivanadiaz.com/">
-<meta name="robots" content="noindex, follow">
-<title>Peregrine Consultants</title>
-<script>window.location.replace('https://ivanadiaz.com/');</script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/preview-card.png">
+<meta name="theme-color" content="#0A0908">
+<link rel="canonical" href="https://peregrin3.com/">
+<meta property="og:title" content="Peregrine — Decide at dive speed">
+<meta property="og:description" content="Database architecture, workflow automation, consoles and registries for small businesses.">
+<meta property="og:url" content="https://peregrin3.com/">
+<meta property="og:image" content="https://peregrin3.com/preview-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Peregrine — Data architecture for decisions at dive speed</title>
+<meta name="description" content="Peregrine builds the databases, workflow automations, consoles and registries that let small businesses decide faster than the market moves.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  body { font-family: system-ui, -apple-system, sans-serif; background: #faf6ec; color: #1f1d18; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
-  a { color: #6b3326; }
+  /* ───────────── Palettes (pick one; switcher bottom-right) ───────────── */
+  :root {
+    --bg: #090807; --bg-2: #100D0B; --panel: #16120F; --line: #2B231D;
+    --ink: #F6EFE4; --ink-2: #BCAE9F; --ink-3: #7E7062;
+    --hot: #F2541B; --hot-2: #FFB26B; --cool: #EFE4D4;
+    --glow: rgba(242, 84, 27, .38);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font: 17px/1.6 'Space Grotesk', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    transition: background .4s, color .4s;
+  }
+  a { color: inherit; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  @media (max-width: 640px) { .wrap { padding: 0 20px; } }
+
+  /* blueprint grid */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px; opacity: .35;
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 75%);
+  }
+  main, header, footer { position: relative; z-index: 1; }
+
+  /* Ambient glow: very light drifting orange haze */
+  .ambient { position: fixed; inset: -20%; z-index: 0; pointer-events: none; filter: blur(40px); }
+  .ambient i { position: absolute; border-radius: 50%; background: radial-gradient(circle, var(--hot) 0%, transparent 65%); opacity: .07; animation: drift 38s ease-in-out infinite alternate; }
+  .ambient i:nth-child(1) { width: 60vw; height: 60vw; left: 55%; top: 5%; }
+  .ambient i:nth-child(2) { width: 50vw; height: 50vw; left: 5%; top: 55%; opacity: .05; animation-duration: 46s; animation-delay: -12s; }
+  .ambient i:nth-child(3) { width: 40vw; height: 40vw; left: 35%; top: 35%; opacity: .035; animation-duration: 54s; animation-delay: -25s; }
+  @keyframes drift { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(-6vw, 4vh) scale(1.12); } 100% { transform: translate(4vw, -5vh) scale(.94); } }
+
+  /* Cursor trail canvas */
+  #trail { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 60; pointer-events: none; mix-blend-mode: screen; }
+
+  .tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font: 500 12px/1 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--hot);
+  }
+  .tag::before { content: ""; width: 8px; height: 8px; background: var(--hot); box-shadow: 0 0 12px var(--glow); }
+
+  /* ───────────── Nav ───────────── */
+  .nav {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 700; letter-spacing: .02em; }
+  .brand svg { width: 30px; height: 30px; }
+  .brand b { color: var(--hot); }
+  .nav ul { display: flex; gap: 30px; list-style: none; font: 500 13px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
+  .nav ul a { text-decoration: none; color: var(--ink-2); transition: color .2s; }
+  .nav ul a:hover { color: var(--ink); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+    font: 600 14px 'JetBrains Mono', monospace; letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
+    padding: 14px 22px; border: 1px solid var(--hot); background: var(--hot); color: var(--bg);
+    transition: transform .2s, box-shadow .2s, background .2s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px var(--glow); }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn.ghost:hover { border-color: var(--ink-2); box-shadow: none; }
+  .btn.sm { padding: 10px 16px; font-size: 12px; }
+  @media (max-width: 900px) { .nav ul { display: none; } }
+
+  /* ───────────── Hero ───────────── */
+  .hero { position: relative; min-height: calc(100vh - 68px); display: flex; align-items: center; overflow: hidden; border-bottom: 1px solid var(--line); }
+  #stoop { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero .wrap { position: relative; padding-top: 80px; padding-bottom: 110px; }
+  .hero h1 {
+    font-size: clamp(48px, 8.4vw, 124px); line-height: .92; letter-spacing: -.04em; font-weight: 700;
+    margin: 26px 0 30px; max-width: 13ch;
+  }
+  .hero h1 .hl { color: var(--hot); text-shadow: 0 0 40px var(--glow); }
+  .hero h1 .strike { position: relative; color: var(--ink-3); }
+  .hero h1 .strike::after { content: ""; position: absolute; left: -2%; right: -2%; top: 52%; height: .09em; background: var(--hot); transform: scaleX(0); transform-origin: left; animation: strike 1s 1.2s cubic-bezier(.7,0,.2,1) forwards; }
+  @keyframes strike { to { transform: scaleX(1); } }
+  .hero p.lede { font-size: clamp(18px, 1.6vw, 22px); color: var(--ink-2); max-width: 46ch; margin-bottom: 40px; }
+  .hero p.lede strong { color: var(--ink); font-weight: 600; }
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .hud {
+    position: absolute; right: 32px; bottom: 34px; left: 32px;
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 20px;
+    font: 500 12px 'JetBrains Mono', monospace; color: var(--ink-3); text-transform: uppercase; letter-spacing: .1em;
+  }
+  .hud .readout { display: grid; grid-template-columns: repeat(3, auto); gap: 6px 34px; }
+  .hud .readout span { display: block; }
+  .hud .readout em { font-style: normal; color: var(--ink); font-size: 15px; letter-spacing: .04em; }
+  .hud .readout em.live { color: var(--hot); }
+  @media (max-width: 760px) { .hud .readout { grid-template-columns: repeat(2, auto); } .hud .scroll { display: none; } }
+
+  /* ───────────── Ticker ───────────── */
+  .ticker { border-bottom: 1px solid var(--line); background: var(--bg-2); overflow: hidden; white-space: nowrap; }
+  .ticker .track { display: inline-flex; gap: 48px; padding: 18px 0; animation: tick 40s linear infinite; font: 500 14px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-2); }
+  .ticker .track span::before { content: "▲ "; color: var(--hot); }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  /* ───────────── Sections ───────────── */
+  section { padding: 130px 0; border-bottom: 1px solid var(--line); }
+  @media (max-width: 640px) { section { padding: 90px 0; } }
+  .sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; margin-bottom: 70px; }
+  .sec-head h2 { font-size: clamp(36px, 5vw, 68px); line-height: 1; letter-spacing: -.035em; font-weight: 700; margin-top: 20px; }
+  .sec-head h2 em { font-style: normal; color: var(--hot); }
+  .sec-head p { color: var(--ink-2); font-size: 19px; max-width: 48ch; }
+  @media (max-width: 860px) { .sec-head { grid-template-columns: 1fr; gap: 24px; } }
+
+  /* Urgency band */
+  .urgency { background: var(--bg-2); }
+  .gap-grid { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); }
+  .gap-grid > div { padding: 44px; }
+  .gap-grid > div + div { border-left: 1px solid var(--line); background: color-mix(in srgb, var(--hot) 6%, transparent); }
+  .gap-grid h3 { font: 600 13px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .12em; color: var(--ink-3); margin-bottom: 26px; }
+  .gap-grid > div + div h3 { color: var(--hot); }
+  .gap-grid ul { list-style: none; display: grid; gap: 16px; }
+  .gap-grid li { display: flex; gap: 14px; font-size: 18px; }
+  .gap-grid li::before { content: "—"; color: var(--ink-3); flex: none; }
+  .gap-grid > div + div li::before { content: "→"; color: var(--hot); }
+  @media (max-width: 760px) { .gap-grid { grid-template-columns: 1fr; } .gap-grid > div + div { border-left: 0; border-top: 1px solid var(--line); } .gap-grid > div { padding: 30px; } }
+
+  /* Stack */
+  .stack { display: grid; gap: 14px; perspective: 1400px; }
+  .layer {
+    display: grid; grid-template-columns: 90px 1.1fr 1.4fr 1fr; gap: 30px; align-items: center;
+    padding: 34px 36px; background: var(--panel); border: 1px solid var(--line);
+    position: relative; overflow: hidden; transition: border-color .3s, transform .3s;
+  }
+  .layer::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--hot); transform: scaleY(0); transform-origin: bottom; transition: transform .4s; }
+  .layer:hover { border-color: color-mix(in srgb, var(--hot) 50%, var(--line)); transform: translateX(6px); }
+  .layer:hover::before { transform: scaleY(1); }
+  .layer .num { font: 700 44px 'JetBrains Mono', monospace; color: var(--ink-3); letter-spacing: -.04em; }
+  .layer:hover .num { color: var(--hot); }
+  .layer h3 { font-size: 26px; letter-spacing: -.02em; line-height: 1.1; }
+  .layer h3 small { display: block; font: 500 12px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .12em; color: var(--ink-3); margin-bottom: 8px; }
+  .layer p { color: var(--ink-2); font-size: 16px; }
+  .layer .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  .chip { font: 500 11px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .08em; padding: 6px 10px; border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap; }
+  @media (max-width: 960px) { .layer { grid-template-columns: 60px 1fr; } .layer p, .layer .chips { grid-column: 2; } .layer .chips { justify-content: flex-start; } }
+
+  .principle { margin-top: 60px; display: flex; gap: 22px; align-items: flex-start; padding: 30px 34px; border: 1px dashed var(--line); color: var(--ink-2); font-size: 18px; }
+  .principle b { color: var(--ink); }
+  .principle .mono { color: var(--hot); flex: none; font-size: 13px; padding-top: 4px; }
+
+  /* Aerie */
+  .aerie { background: radial-gradient(ellipse at 80% 20%, color-mix(in srgb, var(--hot) 14%, transparent), transparent 55%), var(--bg-2); }
+  .aerie-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 60px; align-items: start; }
+  @media (max-width: 980px) { .aerie-grid { grid-template-columns: 1fr; } }
+  .walkout { list-style: none; counter-reset: w; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .walkout li { counter-increment: w; display: grid; grid-template-columns: 54px 1fr; gap: 6px 10px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .walkout li::before { content: counter(w, decimal-leading-zero); font: 700 14px 'JetBrains Mono', monospace; color: var(--hot); grid-row: span 2; padding-top: 5px; }
+  .walkout b { font-size: 21px; letter-spacing: -.01em; }
+  .walkout span { color: var(--ink-2); font-size: 16px; }
+
+  /* console mock */
+  .console { background: var(--bg); border: 1px solid var(--line); box-shadow: 0 40px 100px rgba(0,0,0,.5), 0 0 0 1px color-mix(in srgb, var(--hot) 18%, transparent); position: sticky; top: 100px; }
+  .console .bar { display: flex; align-items: center; gap: 8px; padding: 13px 16px; border-bottom: 1px solid var(--line); font: 500 12px 'JetBrains Mono', monospace; color: var(--ink-3); }
+  .console .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .console .bar i:first-child { background: var(--hot); }
+  .console .bar .t { margin-left: 10px; letter-spacing: .08em; text-transform: uppercase; }
+  .console .bar .live { margin-left: auto; color: var(--hot); display: flex; align-items: center; gap: 6px; }
+  .console .bar .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--hot); animation: pulse 1.4s infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+  .console .body { padding: 22px; display: grid; gap: 18px; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .kpi { border: 1px solid var(--line); padding: 14px; background: var(--panel); }
+  .kpi small { font: 500 10px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-3); }
+  .kpi div { font: 700 26px 'JetBrains Mono', monospace; margin-top: 6px; letter-spacing: -.03em; }
+  .kpi div.up { color: var(--hot); }
+  .reg { border: 1px solid var(--line); font: 13px 'JetBrains Mono', monospace; }
+  .reg .row { display: grid; grid-template-columns: 1.4fr 1fr .8fr; padding: 11px 14px; border-bottom: 1px solid var(--line); gap: 10px; align-items: center; }
+  .reg .row:last-child { border-bottom: 0; }
+  .reg .row.h { color: var(--ink-3); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; background: var(--panel); }
+  .reg .st { justify-self: start; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; padding: 3px 8px; border: 1px solid currentColor; }
+  .reg .st.go { color: var(--hot); }
+  .reg .st.watch { color: var(--hot-2); }
+  .reg .st.idle { color: var(--ink-3); }
+  .decision { border: 1px solid color-mix(in srgb, var(--hot) 45%, var(--line)); background: color-mix(in srgb, var(--hot) 8%, transparent); padding: 16px 18px; font: 13px/1.6 'JetBrains Mono', monospace; color: var(--ink-2); }
+  .decision b { color: var(--hot); font-weight: 700; display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
+  .decision .cursor { display: inline-block; width: 8px; height: 15px; background: var(--hot); vertical-align: -2px; animation: pulse 1s steps(1) infinite; }
+
+  /* Products */
+  .fleet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 980px) { .fleet { grid-template-columns: 1fr; } }
+  .craft {
+    position: relative; display: flex; flex-direction: column; min-height: 440px; padding: 34px;
+    background: var(--panel); border: 1px solid var(--line); text-decoration: none; overflow: hidden;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s;
+  }
+  .craft:hover { transform: translateY(-8px); border-color: var(--hot); }
+  .craft .code { font: 500 12px 'JetBrains Mono', monospace; color: var(--ink-3); letter-spacing: .1em; display: flex; justify-content: space-between; }
+  .craft .glyph { width: 74px; height: 74px; margin: 46px 0 34px; color: var(--hot); }
+  .craft h3 { font-size: 40px; letter-spacing: -.035em; line-height: 1; margin-bottom: 14px; }
+  .craft p { color: var(--ink-2); font-size: 16px; }
+  .craft .go { margin-top: auto; padding-top: 30px; font: 600 13px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .1em; color: var(--hot); display: flex; align-items: center; gap: 10px; }
+  .craft .go::after { content: "→"; transition: transform .3s; }
+  .craft:hover .go::after { transform: translateX(8px); }
+  .craft::after { content: ""; position: absolute; right: -80px; top: -80px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, var(--glow), transparent 70%); opacity: 0; transition: opacity .4s; }
+  .craft:hover::after { opacity: 1; }
+
+  /* Method */
+  .method { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); }
+  .method > div { padding: 40px 34px; position: relative; }
+  .method > div + div { border-left: 1px solid var(--line); }
+  .method .step { font: 500 12px 'JetBrains Mono', monospace; color: var(--hot); letter-spacing: .14em; text-transform: uppercase; }
+  .method h3 { font-size: 34px; letter-spacing: -.03em; margin: 14px 0 12px; }
+  .method p { color: var(--ink-2); font-size: 16px; }
+  .method .alt { margin-top: 22px; font: 500 12px 'JetBrains Mono', monospace; color: var(--ink-3); text-transform: uppercase; letter-spacing: .08em; }
+  @media (max-width: 860px) { .method { grid-template-columns: 1fr; } .method > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+
+  /* Architect */
+  .arch { display: grid; grid-template-columns: 1.1fr 1fr; gap: 70px; align-items: center; }
+  @media (max-width: 900px) { .arch { grid-template-columns: 1fr; gap: 40px; } }
+  .arch blockquote { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.15; letter-spacing: -.025em; font-weight: 600; }
+  .arch blockquote em { font-style: normal; color: var(--hot); }
+  .arch .sig { margin-top: 30px; font: 500 13px 'JetBrains Mono', monospace; color: var(--ink-3); text-transform: uppercase; letter-spacing: .12em; }
+  .arch .sig b { color: var(--ink); }
+  .schema { background: var(--panel); border: 1px solid var(--line); padding: 26px; font: 13px/1.75 'JetBrains Mono', monospace; color: var(--ink-2); overflow-x: auto; }
+  .schema .k { color: var(--hot); }
+  .schema .c { color: var(--ink-3); }
+  .schema .s { color: var(--hot-2); }
+  .for { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+
+  /* CTA */
+  .final { text-align: center; padding: 160px 0; background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--hot) 20%, transparent), transparent 60%); }
+  .final h2 { font-size: clamp(44px, 7.5vw, 112px); line-height: .95; letter-spacing: -.045em; margin: 26px auto 26px; max-width: 14ch; }
+  .final h2 em { font-style: normal; color: var(--hot); }
+  .final p { color: var(--ink-2); font-size: 20px; max-width: 52ch; margin: 0 auto 44px; }
+  .final .cta-row { justify-content: center; }
+
+  footer { padding: 40px 0; font: 500 12px 'JetBrains Mono', monospace; color: var(--ink-3); text-transform: uppercase; letter-spacing: .1em; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+
+
+  /* reveal */
+  .rv { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .rv { opacity: 1; transform: none; }
+    .hero h1 .strike::after { transform: scaleX(1); }
+  }
+  /* Serif display type (placed last so it wins) */
+  h1, h2, .craft h3,
+  .method h3, .arch blockquote {
+    font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -.02em;
+  }
+  .hero h1, .sec-head h2, .final h2, .craft h3, .method h3 { letter-spacing: -.01em; line-height: .95; font-weight: 400; }
+  .hero h1 { font-size: clamp(54px, 9.4vw, 140px); }
+  h1 .hl, h2 em, blockquote em { font-style: italic; }
+
 </style>
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/svg+xml" href="/icon.svg">
 </head>
 <body>
-  <p>Redirecting to <a href="https://ivanadiaz.com/">ivanadiaz.com</a>&hellip;</p>
+
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="trail" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Peregrine home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 6 L29 6 L17 15 L22 27 L12 17 Z" fill="currentColor" opacity=".15"/><path d="M3 6 L29 6 L17 15 L22 27 L12 17 Z" stroke="var(--hot)" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span>PEREGRIN<b>3</b></span>
+    </a>
+    <ul>
+      <li><a href="#build">What we build</a></li>
+      <li><a href="#aerie">The Aerie</a></li>
+      <li><a href="#fleet">Products</a></li>
+      <li><a href="#architect">Architect</a></li>
+    </ul>
+    <a class="btn sm" href="#contact">Book the Aerie</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ───────────── HERO ───────────── -->
+  <section class="hero" style="padding:0">
+    <canvas id="stoop" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="tag">Peregrine · Data architecture &amp; decision systems</span>
+      <h1>The market just <span class="hl">dove.</span><br>You're still <span class="strike">deciding</span>.</h1>
+      <p class="lede">A peregrine hits <strong>240&nbsp;mph</strong> in a dive. The tools reshaping business move almost that fast. The small businesses that wire their data <strong>this year</strong> will set the terms for the next ten. The rest will compete on guesswork.</p>
+      <div class="cta-row">
+        <a class="btn" href="#aerie">See what you walk out with</a>
+        <a class="btn ghost" href="#build">How it works</a>
+      </div>
+    </div>
+    <div class="hud" aria-hidden="true">
+      <div class="readout">
+        <span>Dive speed<br><em>240 mph</em></span>
+        <span>Time on page<br><em class="live" id="clock">00:00</em></span>
+        <span>Decisions made on gut<br><em id="gut">—</em></span>
+      </div>
+      <div class="scroll">Scroll ↓ to lock on</div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="track">
+      <span>Database architecture</span><span>Workflow automation</span><span>Consoles</span><span>Registries</span><span>Decision intelligence</span><span>Data hygiene</span><span>Single source of truth</span><span>Integrations</span>
+      <span>Database architecture</span><span>Workflow automation</span><span>Consoles</span><span>Registries</span><span>Decision intelligence</span><span>Data hygiene</span><span>Single source of truth</span><span>Integrations</span>
+    </div>
+  </div>
+
+  <!-- ───────────── URGENCY ───────────── -->
+  <section class="urgency">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <span class="tag">The gap is widening</span>
+          <h2>New tools arrive weekly.<br><em>Clean data</em> decides who wins with them.</h2>
+        </div>
+        <p>Every new capability on the market plugs into one thing: your data. If it's scattered across spreadsheets, inboxes and someone's memory, the new tools have nothing to work with. We fix the foundation so every advance lands on solid ground.</p>
+      </div>
+      <div class="gap-grid rv">
+        <div>
+          <h3>// Today, for most small businesses</h3>
+          <ul>
+            <li>Five tools, five versions of the truth</li>
+            <li>Reports built by hand, out of date on arrival</li>
+            <li>Decisions made on instinct and last week's numbers</li>
+            <li>Every new tool is another silo to babysit</li>
+          </ul>
+        </div>
+        <div>
+          <h3>// After Peregrine</h3>
+          <ul>
+            <li>One governed database every tool reads from</li>
+            <li>Workflows that move data while you sleep</li>
+            <li>A live console that tells you what to do next</li>
+            <li>New technology plugs in, instead of piling up</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── WHAT WE BUILD ───────────── -->
+  <section id="build">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <span class="tag">What we build</span>
+          <h2>Four layers.<br>One <em>decision engine.</em></h2>
+        </div>
+        <p>We don't sell software subscriptions. We architect the system underneath your business, layer by layer, so intelligence has somewhere to land and something to act on.</p>
+      </div>
+
+      <div class="stack">
+        <div class="layer rv">
+          <div class="num">01</div>
+          <h3><small>Foundation</small>Database architecture</h3>
+          <p>Schemas designed around how your business actually works. Clean keys, real relationships, one source of truth that every other tool trusts.</p>
+          <div class="chips"><span class="chip">Data modeling</span><span class="chip">Migration</span><span class="chip">Hygiene</span></div>
+        </div>
+        <div class="layer rv">
+          <div class="num">02</div>
+          <h3><small>Motion</small>Workflow automation</h3>
+          <p>The repetitive work moves itself: intake, follow-up, handoffs, reporting. Your people stop copy-pasting and start deciding.</p>
+          <div class="chips"><span class="chip">Pipelines</span><span class="chip">Integrations</span><span class="chip">Alerts</span></div>
+        </div>
+        <div class="layer rv">
+          <div class="num">03</div>
+          <h3><small>Control</small>Consoles &amp; registries</h3>
+          <p>Registries catalog every entity, rule and source so nothing drifts. Consoles put the whole operation on one screen, governed and current.</p>
+          <div class="chips"><span class="chip">Registries</span><span class="chip">Consoles</span><span class="chip">Governance</span></div>
+        </div>
+        <div class="layer rv">
+          <div class="num">04</div>
+          <h3><small>Altitude</small>Decision intelligence</h3>
+          <p>With the foundation set, we harness intelligence on top: scoring, signals and recommendations that turn your data into the next right move.</p>
+          <div class="chips"><span class="chip">Scoring</span><span class="chip">Signals</span><span class="chip">Briefs</span></div>
+        </div>
+      </div>
+
+      <div class="principle rv">
+        <span class="mono">// PRINCIPLE</span>
+        <div>The technology changes every quarter. <b>Architecture is what lasts.</b> We use the newest tools where they earn their place, but what we deliver is a system you own: structured, documented and ready for whatever comes next.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── THE AERIE ───────────── -->
+  <section id="aerie" class="aerie">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <span class="tag">Client intelligence room</span>
+          <h2>The <em>Aerie.</em></h2>
+        </div>
+        <p>A peregrine's aerie sits on the highest ledge, where it sees everything before it moves. Ours is a working session where we map your data, your workflows and your decisions, then hand you the high ground.</p>
+      </div>
+
+      <div class="aerie-grid">
+        <div class="rv">
+          <h3 class="mono" style="font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:18px">What you walk out with</h3>
+          <ol class="walkout">
+            <li><b>Data map</b><span>Every system, spreadsheet and source you run on, and where the truth breaks.</span></li>
+            <li><b>Schema blueprint</b><span>The target database design for your business, entity by entity.</span></li>
+            <li><b>Automation hit list</b><span>The workflows costing you the most hours, ranked by return.</span></li>
+            <li><b>Console concept</b><span>The one screen your team should run the business from.</span></li>
+            <li><b>Decision brief</b><span>Your top three decisions, the data each one needs, and the build order to get there.</span></li>
+          </ol>
+          <div class="cta-row" style="margin-top:36px">
+            <a class="btn" href="#contact">Reserve a seat in the Aerie</a>
+          </div>
+        </div>
+
+        <div class="console rv" aria-label="Example Aerie console">
+          <div class="bar"><i></i><i></i><i></i><span class="t">aerie://console · sample</span><span class="live">Live</span></div>
+          <div class="body">
+            <div class="kpis">
+              <div class="kpi"><small>Sources unified</small><div data-count="14">0</div></div>
+              <div class="kpi"><small>Hours automated / wk</small><div class="up" data-count="31">0</div></div>
+              <div class="kpi"><small>Open decisions</small><div data-count="3">0</div></div>
+            </div>
+            <div class="reg">
+              <div class="row h"><span>Registry · entity</span><span>Source</span><span>Status</span></div>
+              <div class="row"><span>customers</span><span>crm + billing</span><span class="st go">Governed</span></div>
+              <div class="row"><span>jobs_pipeline</span><span>forms + email</span><span class="st go">Automated</span></div>
+              <div class="row"><span>vendor_bids</span><span>spreadsheet</span><span class="st watch">Migrating</span></div>
+              <div class="row"><span>field_notes</span><span>shared drive</span><span class="st idle">Mapped</span></div>
+            </div>
+            <div class="decision"><b>▲ Next best move</b><span id="typed"></span><span class="cursor"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── PRODUCTS ───────────── -->
+  <section id="fleet">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <span class="tag">The fleet</span>
+          <h2>Built here.<br><em>Flying now.</em></h2>
+        </div>
+        <p>Proof that the method works: products we architected end to end on the same foundation we build for clients.</p>
+      </div>
+
+      <div class="fleet">
+        <a class="craft rv" href="/jobswoop/" data-product="jobswoop">
+          <div class="code"><span>P3-01</span><span>ACTIVE</span></div>
+          <svg class="glyph" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M6 12 L58 12 L36 30 L46 54 L26 34 Z"/><circle cx="46" cy="54" r="4" fill="currentColor"/></svg>
+          <h3>JobSwoop</h3>
+          <p>Spot it. Swoop in. Get hired. Finds roles that fit and gets candidates ready to apply, from a first internship to the next career move.</p>
+          <span class="go">Visit JobSwoop</span>
+        </a>
+        <a class="craft rv" href="/bid-flight/" data-product="bidflight">
+          <div class="code"><span>P3-02</span><span>ACTIVE</span></div>
+          <svg class="glyph" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M6 50 L22 34 L32 42 L58 14"/><path d="M44 14 L58 14 L58 28"/><path d="M6 58 H58" opacity=".4"/></svg>
+          <h3>Bid Flight</h3>
+          <p>Watches city, county and school district postings, spots the government bids that fit a small business, and helps it respond before the deadline.</p>
+          <span class="go">Visit Bid Flight</span>
+        </a>
+        <a class="craft rv" href="/nido/" data-product="nido">
+          <div class="code"><span>P3-03</span><span>ACTIVE</span></div>
+          <svg class="glyph" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M8 34 C8 48 20 56 32 56 C44 56 56 48 56 34"/><path d="M4 34 H60"/><path d="M14 42 H50" opacity=".5"/><circle cx="32" cy="22" r="8"/></svg>
+          <h3>Nido</h3>
+          <p>Nido Tax Services. Bilingual tax preparation, Spanish first, for people with a job or working for themselves.</p>
+          <span class="go">Visit Nido</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── METHOD ───────────── -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <span class="tag">The method</span>
+          <h2>Scan. Lock. <em>Stoop.</em></h2>
+        </div>
+        <p>How a peregrine hunts is how we build: see the whole field, commit to the target, then move fast and precisely.</p>
+      </div>
+      <div class="method rv">
+        <div>
+          <span class="step">Phase 01</span>
+          <h3>Scan</h3>
+          <p>The Aerie session. We map your data, workflows and decisions from altitude, and find where time and truth are leaking.</p>
+          <div class="alt">Output · data map + decision brief</div>
+        </div>
+        <div>
+          <span class="step">Phase 02</span>
+          <h3>Lock</h3>
+          <p>We design the schema, the registry and the automation plan, and agree on the decisions the system must serve.</p>
+          <div class="alt">Output · blueprint + build order</div>
+        </div>
+        <div>
+          <span class="step">Phase 03</span>
+          <h3>Stoop</h3>
+          <p>Fast, focused build. Database first, then workflows, then the console and the intelligence on top. Live in weeks, not quarters.</p>
+          <div class="alt">Output · a system you own</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── ARCHITECT ───────────── -->
+  <section id="architect">
+    <div class="wrap arch">
+      <div class="rv">
+        <span class="tag">The architect</span>
+        <blockquote style="margin-top:26px">"Everyone wants the intelligence. Almost nobody has the <em>database</em> to feed it. That's where I start."</blockquote>
+        <div class="sig"><b>Ivan Diaz</b> · Founder · Database architect</div>
+        <div class="for">
+          <span class="chip">Business owners</span><span class="chip">Operators</span><span class="chip">Recruiters</span><span class="chip">Partners</span>
+        </div>
+      </div>
+      <pre class="schema rv"><span class="c">-- how Peregrine thinks about your business</span>
+<span class="k">CREATE TABLE</span> decisions (
+  id          <span class="k">UUID PRIMARY KEY</span>,
+  question    <span class="k">TEXT NOT NULL</span>,
+  owner       <span class="k">REFERENCES</span> people(id),
+  evidence    <span class="k">REFERENCES</span> registry(id),
+  made_on     <span class="k">TEXT CHECK</span> (made_on <span class="k">IN</span> (<span class="s">'data'</span>)),
+  decided_at  <span class="k">TIMESTAMPTZ DEFAULT</span> now()
+);
+
+<span class="c">-- gut feel is not a valid value.</span></pre>
+    </div>
+  </section>
+
+  <!-- ───────────── FINAL CTA ───────────── -->
+  <section id="contact" class="final">
+    <div class="wrap">
+      <span class="tag">Your move</span>
+      <h2>Don't watch the dive.<br><em>Make it.</em></h2>
+      <p>One conversation is enough to know whether your data is ready for what's coming. Book a seat in the Aerie, or just say hello.</p>
+      <div class="cta-row">
+        <a class="btn" href="mailto:ivan@ivanadiaz.com?subject=Peregrine%20%E2%80%94%20Aerie%20session">Book the Aerie</a>
+        <a class="btn ghost" href="mailto:ivan@ivanadiaz.com?subject=Peregrine%20%E2%80%94%20Hello">Start a conversation</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Peregrine · peregrin3.com</span>
+    <span>Database architecture · Workflow automation · Decision intelligence</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const css = n => getComputedStyle(root).getPropertyValue(n).trim();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // HUD clock + gut counter (illustrative: one gut call every ~4s)
+  const t0 = Date.now(), clock = document.getElementById('clock'), gut = document.getElementById('gut');
+  setInterval(() => {
+    const s = Math.floor((Date.now() - t0) / 1000);
+    clock.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    gut.textContent = Math.floor(s / 4) || '—';
+  }, 1000);
+
+  // Hero canvas: data-node field + periodic stoop streak
+  const cv = document.getElementById('stoop'), cx = cv.getContext('2d');
+  let W, H, nodes = [], streaks = [];
+  const resize = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(W * H / 16000);
+    nodes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: Math.random() < .12 ? 3 : 1.4 }));
+  };
+  const hexA = (hex, a) => { const h = hex.replace('#', ''); const v = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16); return `rgba(${v >> 16 & 255},${v >> 8 & 255},${v & 255},${a})`; };
+  const spawn = () => streaks.push({ x: W * (.45 + Math.random() * .5), y: -40, vx: -(5 + Math.random() * 3), vy: 11 + Math.random() * 5, trail: [] });
+  let last = 0;
+  const frame = t => {
+    const hot = css('--hot'), ink = css('--ink-3');
+    cx.clearRect(0, 0, W, H);
+    for (const p of nodes) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 130) { cx.strokeStyle = hexA(ink, (1 - d / 130) * .35); cx.lineWidth = 1; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
+    }
+    for (const p of nodes) { cx.fillStyle = p.r > 2 ? hot : hexA(ink, .8); cx.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); }
+    if (t - last > 2600) { spawn(); last = t; }
+    streaks = streaks.filter(s => s.y < H + 200);
+    for (const s of streaks) {
+      s.x += s.vx; s.y += s.vy; s.trail.push([s.x, s.y]); if (s.trail.length > 26) s.trail.shift();
+      for (let k = 1; k < s.trail.length; k++) {
+        cx.strokeStyle = hexA(hot, k / s.trail.length); cx.lineWidth = 2.5 * k / s.trail.length;
+        cx.beginPath(); cx.moveTo(...s.trail[k - 1]); cx.lineTo(...s.trail[k]); cx.stroke();
+      }
+      for (const p of nodes) if (Math.hypot(p.x - s.x, p.y - s.y) < 60) { cx.strokeStyle = hexA(hot, .6); cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(s.x, s.y); cx.stroke(); }
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  };
+  resize(); addEventListener('resize', resize); requestAnimationFrame(frame);
+
+  // Reveal + counters + typed decision
+  const typed = document.getElementById('typed');
+  const msg = 'Move vendor_bids off the spreadsheet first. It feeds 2 of your 3 open decisions and costs ~9 hrs/wk in manual reconciling.';
+  let typedStarted = false;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(el => {
+      const end = +el.dataset.count, st = performance.now();
+      const step = n => { const k = Math.min((n - st) / 1200, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+    if (e.target.classList.contains('console') && !typedStarted) {
+      typedStarted = true; let i = 0;
+      const ty = () => { typed.textContent = msg.slice(0, ++i); if (i < msg.length) setTimeout(ty, reduce ? 0 : 22); };
+      setTimeout(ty, 700);
+    }
+    io.unobserve(e.target);
+  }), { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // Cursor wake: an object cutting through air. Two faint wingtip lines
+  // spread into a V behind the cursor and curl as they dissipate.
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const tc = document.getElementById('trail'), tx = tc.getContext('2d');
+    let tw, th, mx = null, my = null, bx = 0, by = 0;
+    const wake = [];
+    const fit = () => { const d = Math.min(devicePixelRatio || 1, 2); tw = innerWidth; th = innerHeight; tc.width = tw * d; tc.height = th * d; tx.setTransform(d, 0, 0, d, 0, 0); };
+    fit(); addEventListener('resize', fit);
+    addEventListener('pointermove', e => {
+      if (mx === null || Math.hypot(e.clientX - mx, e.clientY - my) > 240) { bx = e.clientX; by = e.clientY; wake.length = 0; }
+      mx = e.clientX; my = e.clientY;
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => { mx = null; });
+    const draw = () => {
+      tx.clearRect(0, 0, tw, th);
+      if (mx !== null) {
+        // the "body" follows the cursor with a little inertia
+        const px = bx, py = by;
+        bx += (mx - bx) * .22; by += (my - by) * .22;
+        const vx = bx - px, vy = by - py, sp = Math.hypot(vx, vy);
+        if (sp > .6) wake.push({ x: bx, y: by, nx: -vy / sp, ny: vx / sp, sp: Math.min(sp, 30), age: 0 });
+      }
+      for (const w of wake) w.age += 1;
+      while (wake.length && wake[0].age > 46) wake.shift();
+      if (wake.length > 2) {
+        const hot = css('--hot'), ink = css('--ink');
+        tx.lineWidth = 1; tx.lineCap = 'round';
+        for (const side of [-1, 1]) {
+          for (let i = 1; i < wake.length; i++) {
+            const pt = (w) => {
+              const t = w.age / 46;
+              const spread = 3 + t * (10 + w.sp * .9);               // V widens with age and speed
+              const curl = Math.sin(w.age * .32 + side) * t * t * 4; // vortex curl as it decays
+              return [w.x + w.nx * (spread * side + curl), w.y + w.ny * (spread * side + curl)];
+            };
+            const a = wake[i - 1], b = wake[i], t = b.age / 46;
+            const alpha = (1 - t) * (1 - t) * Math.min(b.sp / 8, 1) * .32;
+            if (alpha < .01) continue;
+            tx.strokeStyle = hexA(i > wake.length - 6 ? ink : hot, alpha);
+            const [x1, y1] = pt(a), [x2, y2] = pt(b);
+            tx.beginPath(); tx.moveTo(x1, y1); tx.lineTo(x2, y2); tx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  }
+})();
+</script>
 </body>
 </html>
