@@ -19,7 +19,7 @@ No dedicated Peregrine homepage yet. Root `/` redirects to `https://ivanadiaz.co
 | `/dmdickason/`, `/dmdickason2/`, `/dmdickason-observation/` | Client research/proposal pages for dmDickason Personnel Services — unlisted (`noindex`), open to anyone with the link, no login gate |
 | `/jobswoop/` | JobSwoop full-time and internship intake. Existing `database2-api` integration, fields, verification, and user data are preserved. |
 | `/nido/` | Bilingual Nido Tax Services landing page (Spanish first). Signature hero: "Es tiempo." with a rotating second line, beside an SVG film (`film.js`) where tax papers become a nest, three golden eggs appear and a falcon takes flight. Five-situation document checklist below. |
-| `/bid-flight/` | Bid Flight hero page (local government bids for small businesses). Animated peregrine flying the Peregrin3 P path. No intake form yet; CTA points to an early-access note. |
+| `/bid-flight/` | Bid Flight (local government bids for small businesses), English and Spanish. Signature hero: "Bids are live. / Hay contratos." with a rotating second line, beside an SVG film (`film.js`): the falcon spots a bid over city hall, a school and the county building, locks on, flies the P path and wins the contract. Language follows the browser, with a toggle (`app.js`). |
 | `/resume-recruiter/` | Legacy entry forwards to `/jobswoop/`, preserving query parameters and fragments. Legacy `thanks.html` forwards to the corresponding new confirmation page. |
 
 ## Notes for future edits
