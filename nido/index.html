@@ -1,21 +1,36 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#FDF7E1"><title>Nido Tax Services by Peregrin3</title><meta name="description" content="Nido Tax Services by Peregrin3. Preparación de impuestos en español e inglés para empleados y trabajadores por cuenta propia.">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#FDF7E1">
+<script defer src="/config/plausible.js"></script>
+<title>Nido Tax Services by Peregrin3 · Es tiempo. Arma tu nido.</title>
+<meta name="description" content="Nido Tax Services by Peregrin3. Preparación de impuestos en español e inglés para quienes tienen un empleo o trabajan por su cuenta.">
 <link rel="canonical" href="https://peregrin3.com/nido/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Nido Tax Services"><meta property="og:locale" content="es_US"><meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Nido — Es tiempo. Arma tu nido.">
+<meta property="og:description" content="Preparación de impuestos en español y en inglés. Prepara tus documentos, arma tu nido y echa a volar.">
+<meta property="og:url" content="https://peregrin3.com/nido/"><meta property="og:image" content="https://peregrin3.com/nido/social.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Nido. Es tiempo. Arma tu nido. Un halcón vuela sobre un nido con huevos dorados.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css"><script src="app.js" defer></script><link rel="icon" type="image/png" sizes="32x32" href="/nido/favicon-32.png">
-<link rel="icon" type="image/svg+xml" href="/nido/icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="icon" type="image/png" sizes="32x32" href="/nido/favicon-32.png"><link rel="icon" type="image/svg+xml" href="/nido/icon.svg">
+<link rel="stylesheet" href="style.css"><script src="film.js" defer></script><script src="app.js" defer></script>
 </head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="#top" aria-label="Nido Tax Services"><b>Nido<span>.</span></b><small>Tax Services<br>by Peregrin3</small></a><nav aria-label="Idioma / Language"><button data-lang="es" lang="es" aria-pressed="true">Español</button><button data-lang="en" lang="en" aria-pressed="false">English</button></nav></div></header>
-<main id="top"><div class="scene"><section id="hero"><div class="movie-stage">
-  <video id="bird" muted playsinline preload="auto" poster="hatching.webp" aria-label="Un halcón peregrino sale del cascarón">
-    <source src="hatching.mp4" type="video/mp4">
-  </video>
-</div>
-<div class="wrap movie-copy"><div class="copy"><p class="kicker" data-i="eyebrow">Preparación de impuestos</p>
-<h1><span data-i="first">Tus impuestos.</span><br><em data-i="second">Tus planes.</em></h1>
-<a class="cta" href="#prep" data-i="start">Empezar mi preparación</a></div></div>
-<div class="movie-tools"><a href="#prep" class="movie-scroll" data-i="scroll">Desliza para empezar</a><button id="playback" type="button">Reproducir</button></div>
-</section></div>
-<section id="prep" tabindex="-1"><div class="wrap prep-grid"><div><p class="kicker">Nido Tax Services</p><h2 data-i="prepTitle">Prepara tu declaración.</h2><p class="lead" data-i="prepIntro">Elige lo que corresponde a tu situación para ver qué documentos reunir.</p></div><div class="listbox"><fieldset><legend data-i="income">¿Cómo recibes tus ingresos?</legend><label><input type="checkbox" id="wages" checked><span data-i="job">Tengo un empleo</span></label><label><input type="checkbox" id="business"><span data-i="self">Trabajo por mi cuenta</span></label></fieldset><h3 data-i="docs">Documentos para reunir</h3><ul id="docs" aria-live="polite"></ul></div></div></section></main>
+<main id="top">
+<section class="hero"><div class="wrap hero-grid">
+ <p class="kicker" data-i="eyebrow">Impuestos en español y en inglés</p>
+ <h1><span class="sig" data-i="signal">Es tiempo.</span><span class="rot"><span id="l1" data-i="beat1">Prepara tus documentos.</span><span id="l2" data-i="beat2">Arma tu nido.</span><span id="l3" data-i="beat3">Echa a volar.</span></span></h1>
+ <div class="stage"><svg id="film" viewBox="0 0 720 720" role="img" aria-label="Papeles que se convierten en un nido; un halcón sale del huevo y echa a volar"></svg></div>
+ <p class="lead" data-i="intro">Ya sea que tengas un empleo o trabajes por tu cuenta, te ayudamos a organizar tus documentos y a preparar tu declaración, en el idioma que prefieras.</p>
+ <div class="ctas"><a class="btn primary" href="#prep" data-i="start">Empezar mi preparación</a><button class="btn ghost" id="replay" type="button" data-i="replay">Ver de nuevo</button></div>
+ <ol class="steps"><li id="s1"><b>01</b><span data-i="beat1s">Prepara tus documentos</span></li><li id="s2"><b>02</b><span data-i="beat2s">Arma tu nido</span></li><li id="s3"><b>03</b><span data-i="beat3s">Echa a volar</span></li></ol>
+</div></section>
+<section id="prep" tabindex="-1"><div class="wrap prep-grid"><div><p class="kicker">Nido Tax Services</p><h2 data-i="prepTitle">Prepara tus documentos.</h2><p class="lead" data-i="prepIntro">Elige lo que corresponde a tu situación para ver qué documentos reunir.</p></div>
+<div class="listbox"><fieldset><legend data-i="income">¿Qué aplica a tu situación?</legend>
+<label><input type="checkbox" id="wages" checked><span data-i="job">Tengo un empleo</span></label>
+<label><input type="checkbox" id="business"><span data-i="self">Trabajo por mi cuenta</span></label>
+<label><input type="checkbox" id="family"><span data-i="kids">Tengo hijos u otros dependientes</span></label>
+<label><input type="checkbox" id="home"><span data-i="house">Tengo casa propia</span></label>
+<label><input type="checkbox" id="health"><span data-i="market">Tengo seguro médico del Marketplace</span></label>
+</fieldset><h3 data-i="docs">Documentos para reunir</h3><ul id="docs" aria-live="polite"></ul></div></div></section></main>
 <footer><div class="wrap">Nido Tax Services <a href="https://peregrin3.com/">by Peregrin3</a></div></footer></body></html>
