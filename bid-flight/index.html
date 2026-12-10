@@ -9,7 +9,7 @@
 <script defer src="/config/plausible.js"></script>
 <script defer src="/config/clarity.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bid Flight — Spot the bid. Lock on. Win the work.</title>
+<title>Bid Flight — Bids are live. Spot the bid. Lock on. Win the work.</title>
 <meta name="description" content="Bid Flight watches city, county and school district postings, spots the government bids that fit your small business, and helps you respond before the deadline.">
 <link rel="canonical" href="https://peregrin3.com/bid-flight/">
 <link rel="icon" type="image/png" sizes="32x32" href="/bid-flight/favicon-32.png">
@@ -47,7 +47,7 @@
   .copy { position: relative; z-index: 1; flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
   .eyebrow { margin: 0; font-weight: 600; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
   .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
-  h1 { margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: clamp(48px, 5vw, 76px); line-height: .98; }
+  h1 { margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: clamp(52px, 6.4vw, 84px); line-height: 1; }
   h1 .teal { color: var(--teal); }
   .lede { margin: 0; font-size: 21px; line-height: 1.5; max-width: 34em; }
   .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
@@ -64,11 +64,17 @@
   section.next h2 { margin: 0 0 12px; font-family: Fredoka, sans-serif; font-size: 40px; }
   section.next p { margin: 0 0 8px; font-size: 19px; line-height: 1.55; max-width: 40em; }
   footer { position: relative; z-index: 2; padding: 24px 0 40px; font-size: 15px; background: var(--paper); }
-  @keyframes bf-shake { 0%,100% { transform: translate(0,0) rotate(-9deg); } 25% { transform: translate(-3px,1px) rotate(-12deg); } 75% { transform: translate(3px,-1px) rotate(-6deg); } }
-  @keyframes bf-pulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
-  .bf-prey { transform-box: fill-box; transform-origin: center; animation: bf-shake .5s ease-in-out infinite; }
-  .bf-ring { animation: bf-pulse 1.4s ease-in-out infinite; }
-  @media (prefers-reduced-motion: reduce) { .bf-prey, .bf-ring { animation: none; } }
+  .tools { display:flex; align-items:center; gap:18px; }
+  .lang { display:flex; border:2px solid var(--ink); border-radius:99px; padding:3px; background:var(--paper); }
+  .lang button { font:600 15px Inter,sans-serif; border:0; background:none; color:var(--ink); padding:7px 14px; border-radius:99px; cursor:pointer; }
+  .lang button[aria-pressed=true] { background:var(--ink); color:#fff; }
+  h1 .sig { display:block; }
+  h1 .rot { display:block; position:relative; height:1.1em; font-size:.66em; margin-top:.12em; color:var(--teal); }
+  h1 .rot span { position:absolute; left:0; top:0; white-space:nowrap; }
+  .steps > span { opacity:.45; transition:opacity .4s; } .steps > span.on { opacity:1; }
+  .btn-secondary { color:var(--ink); font-family:inherit; cursor:pointer; }
+  @media (max-width: 760px) { h1 .rot { font-size:min(8.4vw,40px); } .nav-link { display:none; }
+    main.hero { flex-direction:column; align-items:stretch; gap:22px; } .copy { display:contents; } .eyebrow { order:1; } h1 { order:2; } .stage { order:3; flex:none; width:100%; max-width:440px; margin:0 auto; } .lede { order:4; } .actions { order:5; } .steps { order:6; } }
   @media (max-width: 480px) { .wrap { padding: 0 20px; } .lede { font-size: 18px; } }
 #bid-search{display:block;width:min(100%,36rem);box-sizing:border-box;padding:.8rem;margin:.5rem 0 1rem;font:inherit;border:2px solid var(--ink);border-radius:10px}#bid-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem}#bid-results article{border:2px solid var(--ink);padding:1rem;border-radius:14px;background:white}#bid-results h3{font-size:1.4rem;margin:.5rem 0}#bid-results article p{font-size:1rem}#opportunities label{display:block;margin-top:1.3rem}</style>
 </head>
@@ -82,119 +88,29 @@
       </svg>
       <span class="brand-lockup"><span class="brand-word">Bid Flight<span>.</span></span><span class="brand-by">by peregrin3</span></span>
     </a>
-    <a class="nav-link" href="#how">How it works ↗</a>
+    <div class="tools"><a class="nav-link" href="#how" data-i="how">How it works ↗</a><nav class="lang" aria-label="Language / Idioma"><button data-lang="en" lang="en" aria-pressed="true">English</button><button data-lang="es" lang="es" aria-pressed="false">Español</button></nav></div>
   </header>
 
   <main class="wrap hero">
     <section class="copy">
-      <p class="eyebrow"><span class="dot"></span>Local government bids for small businesses</p>
-      <h1>Spot the bid.<br><span class="teal">Lock on.</span><br>Win the work.</h1>
-      <p class="lede">Your city, county and school district post contracts every week. Bid Flight watches them for you, spots the bids that fit your business, and helps you get your response in before the deadline.</p>
+      <p class="eyebrow"><span class="dot"></span><span data-i="eyebrow">Local government bids for small businesses</span></p>
+      <h1><span class="sig" data-i="signal">Bids are live.</span><span class="rot"><span id="l1" data-i="beat1">Spot the bid.</span><span id="l2" data-i="beat2">Lock on.</span><span id="l3" data-i="beat3">Win the work.</span></span></h1>
+      <p class="lede" data-i="lede">Your city, county and school district post contracts every week. Bid Flight watches them for you, spots the bids that fit your business, and helps you get your response in before the deadline.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#opportunities">Browse opportunities ↗</a>
-        <a class="btn btn-secondary" href="#how">See it in action</a>
+        <a class="btn btn-primary" href="#opportunities" data-i="browse">Browse opportunities ↗</a>
+        <button class="btn btn-secondary" id="replay" type="button">Watch again</button>
       </div>
       <div class="steps" id="how" aria-label="How Bid Flight works">
-        <span><b>01</b> Tell us what you do</span>
-        <span><b>02</b> We spot the bids</span>
-        <span><b>03</b> You lock on and bid</span>
+        <span id="s1"><b>01</b> <span data-i="step1">Tell us what you do</span></span>
+        <span id="s2"><b>02</b> <span data-i="step2">We spot and lock on</span></span>
+        <span id="s3"><b>03</b> <span data-i="step3">You bid and win</span></span>
       </div>
     </section>
 
-    <section class="stage" aria-label="Animation: a peregrine falcon flies a P-shaped path, climbing, looping over and diving at a startled bid document">
-      <svg viewBox="0 0 700 700" role="img" aria-label="A cartoon peregrine falcon flies a P-shaped path and dives at a little bid document inside a target ring">
-        <circle cx="620" cy="90" r="56" fill="#FFE27A"/>
-        <g fill="#FFFFFF">
-          <path d="M40 210 a30 30 0 0 1 52 -22 a40 40 0 0 1 74 14 a26 26 0 0 1 6 50 H50 a26 26 0 0 1 -10 -42 Z"/>
-          <path d="M590 330 a22 22 0 0 1 40 -16 a28 28 0 0 1 52 10 a20 20 0 0 1 4 36 H598 a20 20 0 0 1 -8 -30 Z" opacity="0.9"/>
-        </g>
-        <path d="M-2400 650 C -1200 640, -300 650, 0 640 C 160 610, 320 650, 460 618 C 560 596, 640 590, 700 598 C 1200 610, 2000 600, 3000 604 L3000 1600 L-2400 1600 Z" fill="#8FD3B6"/>
-        <path d="M-2400 690 C -1200 676, -300 684, 0 676 C 200 656, 420 684, 700 662 C 1200 668, 2000 660, 3000 666 L3000 1600 L-2400 1600 Z" fill="#6CC2A0"/>
-
-        <path d="M20 520 C110 500 190 410 248 342" fill="none" stroke="#1F3A5F" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.5 13" opacity="0.45"/>
-        <g transform="translate(160 -10) scale(2.2)">
-          <path d="M 40 160 C 100 130, 175 100, 170 55 C 166 20, 120 12, 96 34 C 78 50, 76 90, 78 130 C 80 165, 86 190, 104 210" fill="none" stroke="#3FCFDB" opacity="0.45" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M 40 160 C 100 130, 175 100, 170 55 C 166 20, 120 12, 96 34 C 78 50, 76 90, 78 130 C 80 165, 86 190, 104 210" fill="none" stroke="#1F3A5F" stroke-width="2.4" stroke-dasharray="0.2 6" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
-        </g>
-
-        <g class="bf-ring" stroke="#FF5A45" stroke-width="6" stroke-linecap="round" fill="none">
-          <circle cx="560" cy="560" r="96" stroke-dasharray="18 13">
-            <animateTransform attributeName="transform" type="rotate" from="0 560 560" to="360 560 560" dur="12s" repeatCount="indefinite"/>
-          </circle>
-          <path d="M560 452 v24 M560 644 v24 M668 560 h24"/>
-        </g>
-
-        <ellipse cx="562" cy="640" rx="48" ry="9" fill="#5AAE8E"/>
-        <g transform="translate(562 560) scale(0.6)">
-          <g class="bf-prey">
-            <g stroke="#141413" stroke-width="7" stroke-linecap="round">
-              <path d="M-28 98 L-48 142"/>
-              <path d="M28 98 L56 134"/>
-            </g>
-            <ellipse cx="-56" cy="145" rx="16" ry="8" fill="#141413"/>
-            <ellipse cx="64" cy="137" rx="16" ry="8" fill="#141413"/>
-            <path d="M-76 -100 L44 -100 L76 -68 L76 100 L-76 100 Z" fill="#FFFDF6" stroke="#141413" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M44 -100 L44 -68 L76 -68 Z" fill="#E9E2D0" stroke="#141413" stroke-width="6" stroke-linejoin="round"/>
-            <g fill="#1F3A5F">
-              <path d="M-24 -58 a24 24 0 0 1 48 0 Z"/>
-              <rect x="-2" y="-90" width="4" height="10"/>
-              <rect x="-34" y="-58" width="68" height="7" rx="2"/>
-              <rect x="-28" y="-49" width="6" height="22"/>
-              <rect x="-12" y="-49" width="6" height="22"/>
-              <rect x="6" y="-49" width="6" height="22"/>
-              <rect x="22" y="-49" width="6" height="22"/>
-              <rect x="-36" y="-27" width="72" height="6" rx="2"/>
-            </g>
-            <circle cx="-24" cy="4" r="15" fill="#FFFFFF" stroke="#141413" stroke-width="5"/>
-            <circle cx="24" cy="4" r="15" fill="#FFFFFF" stroke="#141413" stroke-width="5"/>
-            <circle cx="-30" cy="-3" r="6" fill="#141413"/>
-            <circle cx="18" cy="-3" r="6" fill="#141413"/>
-            <ellipse cx="0" cy="34" rx="8" ry="10" fill="#141413"/>
-            <g transform="rotate(-7 0 66)">
-              <rect x="-48" y="50" width="96" height="34" rx="6" fill="none" stroke="#FF5A45" stroke-width="5"/>
-              <text x="0" y="77" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="26" fill="#FF5A45">BID</text>
-            </g>
-            <path d="M92 -70 c-10 14 -10 24 0 26 c10 -2 10 -12 0 -26 Z" fill="#7CC7FF" stroke="#141413" stroke-width="3"/>
-          </g>
-        </g>
-
-        <g>
-          <animateMotion dur="6s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints="0;0.78;1;1" keyTimes="0;0.7;0.86;1" path="M20 520 C110 500 190 410 248 342 C380 276 545 210 534 111 C525 34 424 16 371 65 C332 100 327 188 332 276 C336 353 349 408 389 452 L470 542"/>
-          <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;1;1;1;0" keyTimes="0;0.06;0.86;0.95;1"/>
-          <g transform="scale(0.34)">
-            <g stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.9">
-              <path d="M-60 -86 H-230"/>
-              <path d="M-60 88 H-210"/>
-              <path d="M-260 0 H-380"/>
-            </g>
-            <path d="M70 18 C 0 56, -130 58, -300 40 C -170 26, -70 18, 20 8 Z" fill="#2B4563"/>
-            <path d="M-150 -10 L-236 -8 L-240 0 L-236 10 L-150 14 Z" fill="#2B4563"/>
-            <path d="M-180 0 C -120 -46, 40 -54, 110 -26 C 142 -10, 142 22, 110 34 C 40 58, -120 46, -180 0 Z" fill="#4A6A8F"/>
-            <path d="M-150 16 C -60 48, 50 52, 114 32 C 70 22, -40 14, -150 16 Z" fill="#F6EEDD"/>
-            <g stroke="#2B4563" stroke-width="4" stroke-linecap="round">
-              <path d="M-100 28 l6 8"/><path d="M-70 32 l6 8"/><path d="M-40 35 l6 8"/><path d="M-10 37 l6 8"/><path d="M20 37 l6 8"/><path d="M50 35 l6 7"/>
-            </g>
-            <g fill="#FFC93C" stroke="#141413" stroke-width="3">
-              <ellipse cx="44" cy="46" rx="13" ry="7"/>
-              <ellipse cx="70" cy="42" rx="11" ry="6"/>
-            </g>
-            <path d="M70 -30 C 0 -64, -130 -62, -310 -30 C -170 -20, -70 -8, 20 -2 Z" fill="#5B7EA6"/>
-            <circle cx="116" cy="-4" r="50" fill="#1B2B40"/>
-            <path d="M118 6 C 128 -6, 160 -4, 166 14 C 168 34, 150 50, 130 48 C 118 40, 112 20, 118 6 Z" fill="#FFFFFF"/>
-            <path d="M128 -6 C 134 10, 134 28, 126 44" stroke="#1B2B40" stroke-width="16" stroke-linecap="round" fill="none"/>
-            <circle cx="142" cy="-18" r="15" fill="#FFC93C"/>
-            <circle cx="144" cy="-18" r="11" fill="#141413"/>
-            <circle cx="148" cy="-22" r="3.5" fill="#FFFFFF"/>
-            <path d="M124 -42 L166 -30" stroke="#141413" stroke-width="7" stroke-linecap="round"/>
-            <path d="M156 -16 C 164 -18, 168 -12, 166 -4 C 162 0, 158 0, 154 -2 Z" fill="#FFC93C"/>
-            <path d="M164 -12 C 186 -10, 196 2, 190 18 C 184 8, 176 6, 164 6 Z" fill="#9AAFC4" stroke="#141413" stroke-width="3" stroke-linejoin="round"/>
-          </g>
-        </g>
-      </svg>
-    </section>
+    <section class="stage"><svg id="film" viewBox="0 0 720 720" role="img" aria-label="A peregrine falcon spots a bid over city hall, a school and the county building, locks on, dives and wins the contract"></svg></section>
   </main>
 
-<section class="next" id="opportunities"><div class="wrap"><h2>Find work your business does.</h2><p>Selected public contracts in Central Texas · Reviewed December 9, 2026</p><label for="bid-search">Search by service, buyer or location</label><input id="bid-search" type="search" placeholder="Try recycling, staffing or Austin"><p id="bid-count" role="status"></p><div id="bid-results"></div><noscript>Enable JavaScript to search these opportunities.</noscript></div></section>
+<section class="next" id="opportunities"><div class="wrap"><h2 data-i="oppT">Find work your business does.</h2><p data-i="oppSub">Selected public contracts in Central Texas · Reviewed December 9, 2026</p><label for="bid-search" data-i="oppLabel">Search by service, buyer or location</label><input id="bid-search" type="search" placeholder="Try recycling, staffing or Austin"><p id="bid-count" role="status"></p><div id="bid-results"></div><noscript>Enable JavaScript to search these opportunities. / Activa JavaScript para buscar estas oportunidades.</noscript></div></section>
 <script>
 const publicBids = [
   {
@@ -253,13 +169,14 @@ const publicBids = [
   }
 ];
 const search = document.querySelector('#bid-search');
+const ui = () => window.bfUI || {count:n=>n+' opportunities',none:'No matching opportunities. Try another service or city.',featured:'Featured',due:'Due',notice:'View official notice ↗',locale:'en-US'};
 function showBids() {
   const query = search.value.trim().toLowerCase();
   const active = publicBids.filter(bid => Date.parse(bid.close) > Date.now());
   const matches = active.filter(bid => query.split(/\s+/).every(word => [bid.title,bid.buyer,bid.city,bid.description,bid.id].join(' ').toLowerCase().includes(word)));
   const results = document.querySelector('#bid-results');
   results.replaceChildren();
-  document.querySelector('#bid-count').textContent = matches.length ? matches.length + ' opportunities' : 'No matching opportunities. Try another service or city.';
+  document.querySelector('#bid-count').textContent = matches.length ? ui().count(matches.length) : ui().none;
   for (const bid of matches) {
     const card = document.createElement('article');
     function line(tag, value) {
@@ -268,12 +185,12 @@ function showBids() {
       card.append(node);
       return node;
     }
-    if (active.slice(0,2).includes(bid)) line('strong','Featured');
+    if (active.slice(0,2).includes(bid)) line('strong',ui().featured);
     line('h3',bid.title);
     line('p',bid.buyer + ' · ' + bid.city);
     line('p',bid.description);
-    line('p','Due ' + new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',dateStyle:'medium',timeStyle:'short'}).format(new Date(bid.close)) + ' CT');
-    line('a','View official notice ↗').href = bid.url;
+    line('p',ui().due + ' ' + new Intl.DateTimeFormat(ui().locale,{timeZone:'America/Chicago',dateStyle:'medium',timeStyle:'short'}).format(new Date(bid.close)) + ' CT');
+    line('a',ui().notice).href = bid.url;
     results.append(card);
   }
 }
@@ -282,13 +199,14 @@ showBids();
 </script>
   <section class="next" id="get-started">
     <div class="wrap">
-      <h2>Bid Flight is in early access.</h2>
-      <p>We are onboarding a small group of local businesses first. To get on the list, reply to the person who sent you this link with your business name, what you do, and the cities or counties you serve.</p>
+      <h2 data-i="earlyT">Bid Flight is in early access.</h2>
+      <p data-i="earlyP">We are onboarding a small group of local businesses first. To get on the list, reply to the person who sent you this link with your business name, what you do, and the cities or counties you serve.</p>
     </div>
   </section>
 
   <footer>
-    <div class="wrap">Powered by <a href="https://peregrin3.com/">Peregrin3</a>.</div>
+    <div class="wrap"><span data-i="powered">Powered by</span> <a href="https://peregrin3.com/">Peregrin3</a>.</div>
   </footer>
+<script src="film.js" defer></script><script src="app.js" defer></script>
 </body>
 </html>
