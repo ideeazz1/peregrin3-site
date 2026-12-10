@@ -19,7 +19,8 @@
       "verifiedAt": "2026-12-08T13:00:35.218Z",
       "detailsLimited": false,
       "value": "Undisclosed",
-      "valueEs": "No divulgado"
+      "valueEs": "No divulgado",
+      "titleEs": "Recogida de reciclaje comercial"
     },
     {
       "key": "City of San Antonio|6100020022",
@@ -37,7 +38,8 @@
       "verifiedAt": "2026-12-10T13:02:40.781Z",
       "detailsLimited": true,
       "value": "Undisclosed",
-      "valueEs": "No divulgado"
+      "valueEs": "No divulgado",
+      "titleEs": "Mantenimiento y reparación de climatización municipal"
     },
     {
       "key": "City of San Antonio|6100019896",
@@ -55,7 +57,8 @@
       "verifiedAt": "2026-12-09T13:03:46.318Z",
       "detailsLimited": false,
       "value": "Undisclosed",
-      "valueEs": "No divulgado"
+      "valueEs": "No divulgado",
+      "titleEs": "Personal para eventos en Alamodome"
     },
     {
       "key": "City of Austin|RFP 1500 PAT3021",
@@ -73,7 +76,8 @@
       "verifiedAt": "2026-12-08T13:00:35.218Z",
       "detailsLimited": false,
       "value": "Undisclosed",
-      "valueEs": "No divulgado"
+      "valueEs": "No divulgado",
+      "titleEs": "Supervisión de escombros tras emergencias"
     },
     {
       "key": "San Antonio Water System|PS-00198-RL",
@@ -91,7 +95,8 @@
       "verifiedAt": "2026-12-10T13:02:40.781Z",
       "detailsLimited": true,
       "value": "$400,000 anticipated for 2027; not guaranteed.",
-      "valueEs": "$400,000 previstos para 2027; no garantizados."
+      "valueEs": "$400,000 previstos para 2027; no garantizados.",
+      "titleEs": "Servicios de arquitectura por órdenes de trabajo"
     },
     {
       "key": "City of Austin|RFP 1100 TLG3015",
@@ -109,7 +114,8 @@
       "verifiedAt": "2026-12-04T12:59:58.561Z",
       "detailsLimited": true,
       "value": "Undisclosed",
-      "valueEs": "No divulgado"
+      "valueEs": "No divulgado",
+      "titleEs": "Software CRM para Austin 3-1-1"
     },
     {
       "key": "Hays CISD|06-112602AS",
@@ -127,7 +133,8 @@
       "verifiedAt": "2026-12-09T13:03:46.318Z",
       "detailsLimited": true,
       "value": "Undisclosed",
-      "valueEs": "No divulgado"
+      "valueEs": "No divulgado",
+      "titleEs": "Servicio de internet para el distrito"
     },
     {
       "key": "City of Georgetown|202714",
@@ -145,7 +152,8 @@
       "verifiedAt": "2026-12-10T16:29:27.266Z",
       "detailsLimited": false,
       "value": "Undisclosed",
-      "valueEs": "No divulgado"
+      "valueEs": "No divulgado",
+      "titleEs": "Transporte y disposición de lodos"
     },
     {
       "key": "Hays CISD|28-102601AS",
@@ -163,7 +171,8 @@
       "verifiedAt": "2026-12-09T13:03:46.318Z",
       "detailsLimited": true,
       "value": "Undisclosed",
-      "valueEs": "No divulgado"
+      "valueEs": "No divulgado",
+      "titleEs": "Climatización y techado de escuelas"
     },
     {
       "key": "City of Austin|IFB 1500 MAS1014",
@@ -181,7 +190,8 @@
       "verifiedAt": "2026-12-08T13:00:35.218Z",
       "detailsLimited": false,
       "value": "Undisclosed",
-      "valueEs": "No divulgado"
+      "valueEs": "No divulgado",
+      "titleEs": "Mantenimiento de equipos de lavado de camiones"
     },
     {
       "key": "Hays CISD|06-112601AS",
@@ -199,7 +209,8 @@
       "verifiedAt": "2026-12-09T13:03:46.318Z",
       "detailsLimited": true,
       "value": "Undisclosed",
-      "valueEs": "No divulgado"
+      "valueEs": "No divulgado",
+      "titleEs": "Red de área amplia del distrito"
     }
   ]
 }
