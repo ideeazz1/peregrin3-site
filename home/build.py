@@ -9,39 +9,46 @@ EMAIL = "mailto:ivan@ivanadiaz.com?subject="
 stories = [
     ("relationships", ("Beyond the transaction", "Más allá de la transacción"),
      ("Your clients are", "Tus clientes son"), ("more than transactions.", "más que transacciones."),
-     ("We build custom systems that connect the tools you already use. See each client’s businesses, assets and history together, and spot the next service they may need.",
-      "Creamos sistemas a medida que conectan tus herramientas actuales. Consulta en un solo lugar los negocios, bienes e historial de cada cliente y descubre qué otro servicio podría necesitar."),
+     ("Our custom systems connect your records so one tax visit can reveal the next service your client needs.",
+      "Creamos sistemas a medida que conectan tus datos para descubrir qué más necesita un cliente después de su cita fiscal."),
      ("See how it works", "Descubre cómo funciona"), "#build",
      ("One client, three connections", "Un cliente, tres conexiones"),
      [("Ana", "Ana"), ("Her business", "Su negocio"), ("Her truck", "Su camión"), ("Renewal due", "Renovación pendiente")]),
     ("software", ("The intelligence layer", "Herramientas conectadas"),
      ("Keep your software.", "Conserva tu software."), ("Make it smarter.", "Dale más alcance."),
-     ("Your calendar knows the date. Your books know the customer. We connect the two so your team knows whom to call and why.",
-      "Tu calendario tiene la fecha y tu sistema contable tiene el nombre. Los conectamos para que tu equipo sepa a quién llamar y por qué."),
+     ("Your calendar has the date. Your client file has the name. Together, they tell your team whom to call.",
+      "La fecha está en el calendario. El nombre, en el expediente. Al conectarlos, tu equipo sabe a quién llamar."),
      ("Explore the connections", "Explora las conexiones"), "#compare",
      ("A shared view of one client", "Una sola vista del cliente"),
      [("Calendar", "Calendario"), ("Books", "Contabilidad"), ("Client file", "Expediente"), ("One renewal to review", "Una renovación por revisar")]),
     ("opportunities", ("Revenue intelligence", "Oportunidades en tu cartera"),
      ("Find opportunities", "Encuentra oportunidades"), ("within your own business.", "en tu propio negocio."),
-     ("Across hundreds of relationships, a change can be easy to miss. Bring upcoming obligations, service needs and clients who have gone quiet into view.",
-      "Entre cientos de clientes, es fácil pasar algo por alto. Detecta vencimientos, servicios que hacen falta y clientes con quienes conviene retomar el contacto."),
+     ("See which clients need a renewal, a check-in or another service you already offer.",
+      "Descubre quién tiene una renovación pendiente, a quién conviene llamar y quién podría necesitar otro de tus servicios."),
      ("Explore a business example", "Ver un ejemplo"), "#industries",
      ("From client files to a call list", "De expedientes a llamadas"),
      [("Review client files", "Revisar expedientes"), ("Bookkeeping review", "Revisar contabilidad"), ("June renewal", "Renovar en junio"), ("Overdue check-in", "Retomar el contacto")]),
     ("starter", ("Featured promotion", "Promoción destacada"),
      ("Your business.", "Tu negocio."), ("Your first custom system.", "Tu primer sistema a medida."),
-     ("Start with a database for your business, five automated workflows and an hour of hands-on training with Ivan. Discuss what your first system should handle.",
-      "Empieza con una base de datos para tu negocio, cinco flujos automatizados y una hora de capacitación práctica con Ivan. Decidan juntos qué debe resolver tu primer sistema."),
+     ("A custom business database, five automated workflows and one hour of hands-on training with Ivan.",
+      "Una base de datos a medida, cinco flujos automatizados y una hora de capacitación práctica con Ivan."),
      ("Ask about the starter system", "Pregunta por el sistema inicial"), "starter-mail",
      ("Inside the starter system", "Qué incluye tu sistema"),
      [("Custom database", "Base a medida"), ("Five automated workflows", "Cinco flujos automatizados"), ("One hour of hands-on training", "Una hora de capacitación práctica")]),
     ("workshop", ("Idea accelerator", "De la idea al prototipo"),
      ("Bring your creative", "Dale vida a"), ("ideas to life.", "tus ideas."),
-     ("Sketch it with Ivan, then build side by side. Depending on scope, a working session can leave you with a prototype or a clear plan to implement it.",
-      "Dibuja tu idea con Ivan y construyan juntos. Según el alcance, la sesión puede terminar con un prototipo o un plan claro para ponerlo en marcha."),
+     ("Sketch it with Ivan. Build together. Depending on scope, take home a prototype or an implementation plan.",
+      "Dibuja tu idea con Ivan y construyan juntos. Según el alcance, llévate un prototipo o un plan para ponerlo en marcha."),
      ("Let's build together.", "Construyamos juntos."), "build-mail",
      ("A quote builder, from sketch to screen", "Un cotizador, del boceto a la pantalla"),
      [("Sketch", "Boceto"), ("Blueprint", "Plano"), ("Prototype", "Prototipo")])
+]
+next_questions = [
+    ("How did the renewal turn up?", "¿Cómo salió a la luz el vencimiento?"),
+    ("Who else needs a call?", "¿A quién más conviene llamar?"),
+    ("What would we build first?", "¿Qué crearíamos primero?"),
+    ("What could you build with Ivan?", "¿Qué podrías crear con Ivan?"),
+    ("What can one tax visit reveal?", "¿Qué puedes descubrir en una cita fiscal?")
 ]
 pillars = [
     (("Database architecture", "Arquitectura de datos"), ("Give each client, household, company, asset and transaction a place in the same story.", "Reúne a cada cliente, familia, empresa y activo con las operaciones que les corresponden."), ("Link the truck to its owner", "Vincula el camión con su dueña")),
@@ -102,12 +109,18 @@ def render(spanish):
         key, tag, title, accent, desc, button, href, caption, chips = story
         href = {"starter-mail":mail(("Starter system inquiry", "Consulta sobre el sistema inicial")), "build-mail":mail(("Idea accelerator session", "Sesión para desarrollar mi idea"))}.get(href,href)
         notes = "".join(f'<span class="node"><i aria-hidden="true"></i>{local(item)}</span>' for item in chips)
+        if key == "relationships":
+            description = t("Ana comes in for taxes. Her delivery truck registration is due in June. Linking the records gives her advisor a reason to ask about renewing.", "Ana viene por sus impuestos. El registro de su camión vence en junio. Al vincular los expedientes, su asesora puede preguntarle si quiere renovarlo.")
+            visual = f'''<div class="hero-visual film"><img src="{a}ana-{lang}.webp" alt="{description}" width="960" height="720" fetchpriority="high">
+              <video data-src="{a}ana-{lang}.mp4" muted playsinline preload="none" aria-hidden="true" hidden></video></div>'''
+        else:
+            visual = f'''<div class="hero-visual"><img src="{a}{key}.webp" alt="" width="900" height="680" loading="lazy">
+              <div class="story-note"><div class="note-title">{local(caption)}</div><div class="diagram">{notes}</div></div></div>'''
         lead = "h2"
         return f'''<article class="slide {key}" data-slide {'' if i==0 else 'hidden'}>
           <div class="hero-copy">{label(local(tag))}<{lead}>{local(title)} <em>{local(accent)}</em></{lead}>
           <p class="lede">{local(desc)}</p>{cta(href,local(button))}</div>
-          <div class="hero-visual"><img src="{a}{key}.webp" alt="" width="900" height="680" {'fetchpriority="high"' if i==0 else 'loading="lazy"'}>
-          <div class="story-note"><div class="note-title">{local(caption)}</div><div class="diagram">{notes}</div></div></div></article>'''
+          {visual}</article>'''
     def case_panel(i,entry):
         tab,title,desc,steps=entry
         context = ""
@@ -129,7 +142,7 @@ def render(spanish):
 <title>{title}</title><meta name="description" content="{desc}"><meta name="theme-color" content="#23272B">
 <link rel="canonical" href="{LIVE}/{t('','es/')}"><link rel="alternate" hreflang="en" href="{LIVE}/"><link rel="alternate" hreflang="es" href="{LIVE}/es/">
 <link rel="icon" href="{prefix}favicon.png"><link rel="apple-touch-icon" href="{prefix}preview-card.png">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{LIVE}/{t('','es/')}"><meta property="og:image" content="{LIVE}/home/assets/relationships.webp"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{LIVE}/{t('','es/')}"><meta property="og:image" content="{LIVE}/home/assets/ana-office.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{a}fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{prefix}home/home.css"><script defer src="{prefix}home/home.js"></script>
 <noscript><style>.hero .slide[hidden]{{display:grid!important;margin-top:3rem}}.hero{{padding-bottom:2rem}}</style></noscript>
@@ -139,7 +152,7 @@ def render(spanish):
 <div class="head-actions"><a class="language" lang="{t('es','en')}" hreflang="{t('es','en')}" href="{t('es/index.html','../index.html')}">{t('Español','English')}</a><a class="login" href="{login}">{t('Client Login','Acceso clientes')} <span aria-hidden="true">↗</span></a></div></div></header>
 <main id="main"><h1 class="sr">{t("Custom systems for small businesses","Sistemas a medida para pequeños negocios")}</h1><div class="hero-wrap"><section class="hero wrap" aria-label="{t('Business stories','Historias de negocios')}">
 {''.join(slide(i,s) for i,s in enumerate(stories))}
-<div class="story-controls" hidden><div class="story-count"><strong data-count>01</strong><span>/ 05</span></div><div class="story-tabs">{''.join(f'<button type="button" data-go="{i}" aria-label="{local(s[1])}" aria-current="{str(i==0).lower()}"><span></span></button>' for i,s in enumerate(stories))}</div><span class="current-name" data-name>{local(stories[0][1])}</span><div class="players">
+<div class="story-controls" hidden><div class="story-count"><strong data-count>01</strong><span>/ 05</span></div><div class="story-tabs">{''.join(f'<button type="button" data-go="{i}" data-question="{local(next_questions[i])}" aria-label="{local(s[1])}" aria-current="{str(i==0).lower()}"><span></span></button>' for i,s in enumerate(stories))}</div><button class="next-story" data-next-question><b>{t("Up next","A continuación")}</b> <span>{local(next_questions[0])}</span></button><div class="players">
 <button data-prev aria-label="{t('Previous story','Historia anterior')}">←</button><button data-pause aria-label="{t('Pause rotation','Pausar rotación')}" data-play-label="{t('Play rotation','Reproducir historias')}" data-pause-label="{t('Pause rotation','Pausar rotación')}">Ⅱ</button><button data-next aria-label="{t('Next story','Historia siguiente')}">→</button></div></div><span class="sr" data-announce role="status"></span></section></div>
 <section class="section wrap" id="build"><div class="section-head"><div>{label(t('Four connected capabilities','Cuatro capacidades conectadas'))}<h2>{t('How the pieces fit together.','Así encajan las piezas.')}</h2></div><p>{t('Follow one truck renewal from a client record to a decision your team can act on.','Sigue la renovación de un camión desde el expediente del cliente hasta la decisión que toma tu equipo.')}</p></div>
 <ol class="pillars">{''.join(f'<li><span class="pillar-icon icon-{i}" aria-hidden="true"><b></b></span><h3>{local(p[0])}</h3><p>{local(p[1])}</p><small>{local(p[2])}</small></li>' for i,p in enumerate(pillars))}</ol></section>

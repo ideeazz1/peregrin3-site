@@ -2,6 +2,8 @@
 
 The first story introduces the offer in one screen. Peregrin3 builds systems around the tools a small business already uses. Ana, the delivery business and the truck are fictional examples used throughout the page.
 
+The first story now plays a silent five-second film in the selected language. Each carousel frame previews the question answered by the following story. See the [film source and production brief](films/README.md).
+
 ## Review captures
 
 | Language | Desktop at 1440 px | Mobile at 390 px | All five stories |
@@ -15,7 +17,7 @@ Edit the bilingual copy and shared HTML in `home/build.py`. Run `python home/bui
 
 `home/home.css` contains the palette, layout and short animations. `home/home.js` controls the stories, industry examples and comparison. Each language has a shareable URL and a reciprocal language link. With JavaScript disabled, every story, comparison and industry example is readable.
 
-The carousel advances every 11 seconds. Hovering suspends the timer. Keyboard focus and manual story selection stop rotation until the visitor presses Play. Reduced motion disables autoplay and animation. Tabs in the background and offscreen heroes suspend the timer. The four capability icons light up in sequence once, when the section enters the viewport.
+The carousel advances every five seconds. Hovering suspends the timer. Keyboard focus and manual story selection stop rotation until the visitor presses Play. Reduced motion disables autoplay and animation. Tabs in the background and offscreen heroes suspend the timer. The four capability icons light up in sequence once, when the section enters the viewport.
 
 For local review, run `python -m http.server 8000` in the repo root. For the optional browser checks, install Python Playwright and Pillow, use an installed Google Chrome and run `python home/verify.py`. The script starts its own loopback server, exercises both languages at four widths, and regenerates the review images. It checks the carousel, motion preferences, links, no-JavaScript reading, six industry choices, seven expandable explanations, and both comparison states.
 
@@ -35,7 +37,7 @@ The optimized WebP files, locally served fonts and font licenses are in `home/as
 
 | Story | Photograph |
 | --- | --- |
-| Beyond the transaction | [Pexels photo 3184339](https://www.pexels.com/photo/3184339/) |
+| Beyond the transaction | Original illustrative office scene, with camera moves and animated type. See [film direction](films/README.md). |
 | The intelligence layer | [Pexels photo 3184306](https://www.pexels.com/photo/3184306/) |
 | Revenue intelligence | [Pexels photo 7821702](https://www.pexels.com/photo/7821702/) |
 | Featured promotion | [Pexels photo 7681091](https://www.pexels.com/photo/7681091/) |

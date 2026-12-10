@@ -9,15 +9,38 @@
   let hovered = false;
   let visible = true;
   let timer;
+  const film = hero.querySelector('video');
+  const nextQuestion = hero.querySelector('[data-next-question]');
+
+  function syncFilm() {
+    if (current !== 0 || reduced.matches) {
+      film.pause();
+      film.hidden = true;
+      if (film.readyState > 0) film.currentTime = 0;
+      return;
+    }
+    if (!playing || !visible || document.hidden) {
+      film.pause();
+      return;
+    }
+    if (!film.hasAttribute('src')) film.src = film.dataset.src;
+    if (!film.ended) film.play().catch(() => { /* The illustrated poster remains visible. */ });
+  }
+  film.addEventListener('playing', () => {
+    film.hidden = current !== 0 || reduced.matches;
+  });
+  film.addEventListener('error', () => { film.hidden = true; });
 
   function schedule() {
     clearTimeout(timer);
+    syncFilm();
     if (playing && visible && !hovered && !document.hidden && !reduced.matches) {
-      timer = setTimeout(() => show((current + 1) % slides.length, false), 11000);
+      timer = setTimeout(() => show((current + 1) % slides.length, false), 5000);
     }
   }
 
   function playback(enabled) {
+    if (enabled && current === 0 && film.ended) film.currentTime = 0;
     playing = enabled;
     pause.textContent = playing ? 'Ⅱ' : '▶';
     pause.setAttribute('aria-label', playing ? pause.dataset.pauseLabel : pause.dataset.playLabel);
@@ -31,7 +54,7 @@
     dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
     const name = dots[index].getAttribute('aria-label');
     hero.querySelector('[data-count]').textContent = String(index + 1).padStart(2, '0');
-    hero.querySelector('[data-name]').textContent = name;
+    nextQuestion.querySelector('span').textContent = dots[index].dataset.question;
     if (manual) {
       playback(false);
       hero.querySelector('[data-announce]').textContent = (index + 1) + ' / ' + slides.length + ' · ' + name;
@@ -41,6 +64,7 @@
 
   dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
   hero.querySelector('[data-prev]').addEventListener('click', () => show((current + slides.length - 1) % slides.length));
+  nextQuestion.addEventListener('click', () => show((current + 1) % slides.length));
   hero.querySelector('[data-next]').addEventListener('click', () => show((current + 1) % slides.length));
   pause.addEventListener('click', () => playback(!playing));
   hero.addEventListener('focusin', e => {
