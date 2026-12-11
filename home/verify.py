@@ -26,6 +26,16 @@ def save_capture(page, path, full=False):
     image.save(REVIEW / path, quality=85, method=5)
 
 
+def check_corners(page, selectors, expected_px):
+    elements = page.locator(selectors)
+    assert elements.count(), selectors
+    corners = elements.evaluate_all("""els => els.flatMap(el => {
+        const style = getComputedStyle(el);
+        return [style.borderTopLeftRadius, style.borderTopRightRadius, style.borderBottomLeftRadius, style.borderBottomRightRadius];
+    })""")
+    assert all(value.endswith("px") and abs(float(value[:-2]) - expected_px) < .01 for value in corners), (selectors, set(corners))
+
+
 def verify(browser, url):
     REVIEW.mkdir(exist_ok=True)
     for code, path in [("en", "/"), ("es", "/es/")]:
@@ -39,10 +49,9 @@ def verify(browser, url):
             assert ("platform" in heading.lower() if code == "en" else "plataforma" in heading.lower())
             assert page.locator(".platform-film video").get_attribute("src") is None
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            for selector, radius in [(".space-stage", "10px"), (".command-center", "8px"), (".cc-panel", "4px")]:
-                assert page.locator(selector).first.evaluate("el => getComputedStyle(el).borderRadius") == radius
-            controls = page.locator(".login, .button, .cc-room a, .film-control, .switch button, .confirm-load, .rail-toggle")
-            assert controls.evaluate_all("els => els.every(el => getComputedStyle(el).borderRadius === '8px')")
+            check_corners(page, ".cc-panel", 4)
+            check_corners(page, ".space-stage, .product, .room-grid, .room-preview, .compare-card, .comparison li, .architect img, .space-card img, .platform-film, .cc-rail nav a", 4 * 96 / 72)
+            check_corners(page, ".command-center, .login, .button, .cc-room a, .film-control, .switch button, .confirm-load, .rail-toggle", 5 * 96 / 72)
             assert page.locator("header").evaluate("el => getComputedStyle(el).borderBottomWidth === '0px'")
             assert page.locator(".mast nav").evaluate("el => getComputedStyle(el).borderTopWidth === '0px'")
             assert "Montemayor Trucking, LLC" in page.locator("#cc-heading").inner_text()
@@ -108,6 +117,8 @@ def verify(browser, url):
                 page.goto(url + path + href)
                 assert page.locator("html").get_attribute("lang") == code
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                check_corners(page, ".detail-hero video", 4 * 96 / 72)
+                check_corners(page, ".login, .button", 5 * 96 / 72)
                 assert page.locator(".measure-grid article").count() == 3
                 if width == 1440:
                     shot = Image.open(BytesIO(page.locator(".detail-hero").screenshot())).convert("RGB")
