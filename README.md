@@ -5,15 +5,16 @@ domain, separate from Ivan's personal site (`ivanadiaz.com`, repo
 `ideeazz1/ivanAdiaz-site`) and separate from the private consulting-brain repo
 (`ideeazz1/peregrin3`, not public).
 
-## Status (2026-09-02)
+## Homepage review
 
-Root `/` is the Peregrine signature landing page (2026-12-10). Source copy also lives in `ideeazz1/ivanAdiaz` → `peregrin3/index.html`; this repo is the live one.
+Draft PR #16 contains the connected-platform homepage in English and Spanish. See the [homepage handoff](home/README.md) for desktop and mobile captures, regeneration and the Client Room audit.
 
-## Live paths
+## Site paths
 
 | Path | Content |
 |---|---|
-| `/` | Peregrine signature landing page: hero, four-layer build stack, The Aerie (client intelligence room), product fleet linking `/jobswoop/`, `/bid-flight/`, `/nido/`, method, architect, contact |
+| `/`, `/es/` | Bilingual connected-platform homepage with a five-second introduction, seven capabilities, a Client Room concept and links to working products. |
+| `/spaces/{industry}/`, `/es/spaces/{industry}/` | Draft Space pages for transportation, accounting and tax, and builders and contractors. Each has a localized film, example decision and pilot measure. |
 | `/process/` | Peregrine method / five-stage process page (concept archive, moved from `ivanadiaz.com/peregrin3/process/`) |
 | `/pulse/` | Peregrine platform hypothesis page (concept archive, moved from `ivanadiaz.com/peregrin3/pulse/`) |
 | `/dmdickason/`, `/dmdickason2/`, `/dmdickason-observation/` | Client research/proposal pages for dmDickason Personnel Services — unlisted (`noindex`), open to anyone with the link, no login gate |
