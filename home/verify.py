@@ -107,7 +107,9 @@ def verify(browser, url):
                 assert page.locator(f".view-{i}").is_visible()
             page.locator(".starter summary").click()
             assert page.locator(".starter p").is_visible()
-            assert page.locator(".login").get_attribute("href") == "https://peregrin3.com/private/login.html"
+            for selector in [".login", ".cc-room a", "#aerie .button"]:
+                assert page.locator(selector).get_attribute("href") == "https://peregrin3-client-rooms.fly.dev/rooms/"
+            assert page.locator(".promise h1 em").evaluate("el => getComputedStyle(el).color") == page.locator("#aerie .button").evaluate("el => getComputedStyle(el).backgroundColor")
             assert [el.get_attribute("href") for el in page.locator(".product").all()] == [
                 "https://peregrin3.com/" + product + "/" for product in ["nido", "jobswoop", "bid-flight"]]
             hrefs = [a.get_attribute("href") for a in page.locator(".space-card").all()]
@@ -117,6 +119,7 @@ def verify(browser, url):
                 page.goto(url + path + href)
                 assert page.locator("html").get_attribute("lang") == code
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                assert page.locator(".login").get_attribute("href") == "https://peregrin3-client-rooms.fly.dev/rooms/"
                 check_corners(page, ".detail-hero video", 4 * 96 / 72)
                 check_corners(page, ".login, .button", 5 * 96 / 72)
                 assert page.locator(".measure-grid article").count() == 3

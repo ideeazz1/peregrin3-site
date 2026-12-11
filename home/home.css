@@ -97,7 +97,7 @@ body {background:var(--mist);color:var(--carbon)}
 .platform-hero {padding:clamp(38px,5vw,78px) 0 clamp(34px,4vw,60px)}
 .promise {margin:0 auto clamp(30px,3.4vw,48px);text-align:center}
 .promise h1 {font:700 clamp(3.15rem,5.65vw,5.65rem)/.99 var(--display);letter-spacing:-.062em;max-width:17em;margin:0 auto}
-.promise h1 em {display:block;color:var(--bronze);font-style:normal}
+.promise h1 em {display:block;color:var(--copper);font-style:normal}
 .promise p {font-size:clamp(1rem,1.2vw,1.18rem);line-height:1.55;max-width:52ch;margin:21px auto 23px;color:#4c5052;text-wrap:pretty}
 .button.dark:hover {background:#3b3f41;color:var(--mist)}
 .platform-film {position:relative;isolation:isolate;margin:0;overflow:hidden;border-radius:var(--surface-radius);background:var(--carbon);aspect-ratio:3/1;color:white}

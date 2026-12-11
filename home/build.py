@@ -59,7 +59,7 @@ def render(spanish, space=None):
     a = prefix + "home/assets/"
     def mail(pair): return EMAIL + quote(local(pair))
     contact = mail(("Peregrin3 — Let's discuss my business", "Peregrin3 — Hablemos de mi negocio"))
-    login = LIVE + "/private/login.html"
+    login = "https://peregrin3-client-rooms.fly.dev/rooms/"
     mark = '<svg class="mark" viewBox="0 0 64 48" aria-hidden="true"><path d="M3 3 47 18Q53 15 60 19L63 23 54 24Q40 36 25 36L12 44 21 31 3 32 18 25Z" fill="currentColor"/></svg>'
     brand = mark + '<span>Peregrin<span class="brand-three">3</span></span>'
     def cta(href, label, style="button"):
