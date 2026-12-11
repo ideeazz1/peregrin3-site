@@ -264,9 +264,9 @@ body {background:var(--mist);color:var(--carbon)}
 .handoff-demo {border:0}.handoff-demo summary {width:max-content;max-width:100%;margin:8px auto 0;min-height:36px;font-size:.8rem;color:#6d4c34}
 .handoff-demo summary:after {color:inherit}.handoff-demo[open] figure {margin-top:12px}
 html {scroll-padding-top:var(--mast-height,82px)}
-body>header {position:sticky;top:0;z-index:5;background:rgb(221 211 200 / 85%);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
-body>header[data-tone="mist"] {background:rgb(243 240 235 / 85%)}
-body>header[data-tone="carbon"] {background:rgb(35 39 43 / 85%);color:var(--mist)}
+body>header {position:sticky;top:0;z-index:5;background:rgb(221 211 200 / 95%);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+body>header[data-tone="mist"] {background:rgb(243 240 235 / 95%)}
+body>header[data-tone="carbon"] {background:rgb(35 39 43 / 95%);color:var(--mist)}
 header[data-tone="carbon"] :is(.mark,.brand-three) {color:var(--copper)}
 header[data-tone="carbon"] .login {background:var(--sand);color:var(--carbon)}
 header[data-tone="carbon"] :focus-visible {outline-color:var(--copper)}

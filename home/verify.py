@@ -85,7 +85,7 @@ def verify(browser, url):
                 page.locator(selector).evaluate("el => window.scrollTo(0, el === document.body ? 0 : scrollY + el.getBoundingClientRect().top - 12)")
                 page.wait_for_function("tone => document.querySelector('header').dataset.tone === tone", arg=tone)
                 assert page.locator("header").bounding_box()["y"] == 0
-                assert page.locator("header").evaluate("el => getComputedStyle(el).backgroundColor.endsWith(', 0.85)') && getComputedStyle(el).opacity === '1'")
+                assert page.locator("header").evaluate("el => getComputedStyle(el).backgroundColor.endsWith(', 0.95)') && getComputedStyle(el).opacity === '1'")
             caps = page.locator(".capabilities details")
             assert caps.count() == 7
             for cap in caps.all():
