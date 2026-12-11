@@ -124,10 +124,11 @@ def render(spanish, space=None):
         t("The signed change meets the original quote.", "El cambio firmado se vincula con la cotización."),
         t("Your teammate knows what to invoice.", "Tu compañero sabe qué facturar.")
     ]
+    database_request = mail(("Request my free business database and one-hour session", "Solicitud de mi base de datos gratuita y sesión de una hora"))
     hero = f'''<main id="main"><section class="platform-hero wrap">
       <div class="promise"><h1>{t("One connected platform.","Una plataforma conectada.")} <em>{t("Built around your business.","A la medida de tu negocio.")}</em></h1>
-      <p>{t("We connect your people, documents and software so everyone knows what happened and what comes next. Built for teams of two or more.","Conectamos a tu gente, tus documentos y tus herramientas para que todos sepan qué pasó y qué sigue. Para equipos de dos personas en adelante.")}</p>
-      {cta("#industries",t("Explore your industry","Explora tu sector"),"button dark")}</div>
+      <div class="hero-offer"><p>{t("Start with a free database for your business. Learn to use it in a one-hour session with Ivan.","Empieza con una base de datos gratuita para tu negocio. Aprende a usarla en una sesión de una hora con Ivan.")}</p>
+      {cta(database_request,t("Request my free database","Solicitar mi base de datos gratis"),"button dark")}</div></div>
       <div class="space-stage denim-stage">{dashboard(t, login, mark)}</div>
       <details class="handoff-demo"><summary>{t("Watch a five-second handoff","Ver el traspaso en cinco segundos")}</summary><figure class="platform-film"><video playsinline muted preload="none" data-src="{a}platform-handoff.mp4" poster="{a}platform-studio.webp" aria-hidden="true"></video>
       <div class="film-titles" aria-hidden="true"><small>{t("Illustrative film · The order change","Ejemplo ilustrativo · El cambio de pedido")}</small>{''.join(f'<strong data-beat{"" if i==2 else " hidden"}>{beat}</strong>' for i,beat in enumerate(beats))}</div>

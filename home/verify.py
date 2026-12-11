@@ -39,9 +39,12 @@ def verify(browser, url):
             assert ("platform" in heading.lower() if code == "en" else "plataforma" in heading.lower())
             assert page.locator(".platform-film video").get_attribute("src") is None
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            expected_frame_radius = "8px" if width <= 640 else "0px"
-            assert page.locator(".space-stage").evaluate("el => getComputedStyle(el).borderRadius") == expected_frame_radius
-            assert page.locator(".command-center, .cc-panel").evaluate_all("els => els.every(el => getComputedStyle(el).borderRadius === '0px')")
+            for selector, radius in [(".space-stage", "10px"), (".command-center", "8px"), (".cc-panel", "4px")]:
+                assert page.locator(selector).first.evaluate("el => getComputedStyle(el).borderRadius") == radius
+            assert "Montemayor Trucking, LLC" in page.locator("#cc-heading").inner_text()
+            offer = page.locator(".hero-offer a").get_attribute("href")
+            assert offer.startswith("mailto:ivan@ivanadiaz.com?subject=")
+            assert ("free" if code == "en" else "gratuita") in offer
             if width in [390, 1440]:
                 size = "mobile" if width == 390 else "desktop"
                 save_capture(page, f"{code}-{size}.webp")
@@ -60,6 +63,20 @@ def verify(browser, url):
                 page.locator(f'[data-truck="{index}"]').click()
                 assert page.locator(f'[data-truck-view="{index}"]:visible').count() == 2
                 assert page.locator('[data-truck][aria-pressed=true]').count() == 1
+            for key in ["fleet", "room", "registry", "workflow", "overview"]:
+                if width <= 740:
+                    page.locator(".rail-toggle").click()
+                link = page.locator(f'[data-pane="{key}"]')
+                link.click()
+                assert link.get_attribute("aria-current") == "true"
+                assert page.locator(".cc-panel:visible").count() == (4 if key == "overview" else 1)
+            page.locator(".load-review summary").click()
+            for booked in [True, False]:
+                page.locator(".confirm-load").click()
+                state = "data-booked" if booked else "data-pending"
+                pickup = page.locator("[data-pickup]")
+                assert pickup.inner_text() == pickup.get_attribute(state)
+            page.locator(".load-review summary").click()
             for selector, tone in [("#build", "carbon"), ("#industries", "mist"), ("body", "sand")]:
                 page.locator(selector).evaluate("el => window.scrollTo(0, el === document.body ? 0 : scrollY + el.getBoundingClientRect().top - 12)")
                 page.wait_for_function("tone => document.querySelector('header').dataset.tone === tone", arg=tone)

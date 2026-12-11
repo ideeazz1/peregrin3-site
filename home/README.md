@@ -1,6 +1,6 @@
 # Connected-platform homepage
 
-The bilingual homepage leads with a fixed platform promise and one action, “Explore your industry.” A compact Transportation Space floats over Ivan’s supplied textile image. Select a fictional truck owner to see the linked Cloud Room and registry records. The four-step example follows T-17 from an empty trailer in Waco to a dispatcher’s confirmation. Existing clients can follow the real sign-in link. A separate five-second handoff film is available beneath the sample. Seven expandable capabilities describe what a tailored platform can do. Transportation, Accounting & Tax, and Builders & Contractors share a reusable Space layout with a film, possible inputs, an owner decision and a way to measure the result.
+The bilingual homepage leads with a platform headline and a request for a free business database with a one-hour session. The CTA drafts a localized email to Ivan. The fictional Montemayor Trucking, LLC dashboard floats over Ivan’s supplied textile image. Select a fictional truck owner to see the linked Cloud Room and registry records. The four-step example follows T-17 from an empty trailer in Waco to a dispatcher’s confirmation. Existing clients can follow the real sign-in link. A separate five-second handoff film is available beneath the sample. Seven expandable capabilities describe what a tailored platform can do. Transportation, Accounting & Tax, and Builders & Contractors share a reusable Space layout with a film, possible inputs, an owner decision and a way to measure the result.
 
 ## Review captures
 
@@ -37,7 +37,7 @@ The shared presentation classes are `.space-stage`, `.command-center`, `.cc-head
 
 The header stays at the top on both homepages and the six industry pages. Set `data-header-tone="carbon"` or `"sand"` on a dark or sand section. Light sections default to mist, and a measured header height keeps anchored content visible.
 
-The desktop frame and panels have square corners. At widths up to 640 px, the outer frame uses an 8 px radius. Action buttons use the pill shape from [IvanADiaz.com](https://ivanadiaz.com/). The layout takes inspiration from the framed product interface on [Harvey’s homepage](https://www.harvey.ai/).
+The fabric frame uses a 10 px radius, the app window 8 px and its panels 4 px. The sidebar switches between overview, fleet, Cloud Room, registry and dispatch. On smaller screens the Menu button opens these destinations. In Dispatch, a visitor can review T-17’s proposed return load and confirm or undo it locally. Reloading resets the sample. Action buttons use the pill shape from [IvanADiaz.com](https://ivanadiaz.com/). The layout takes inspiration from the framed product interface on [Harvey’s homepage](https://www.harvey.ai/).
 
 ## Assets and release
 

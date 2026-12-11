@@ -29,6 +29,52 @@
 
   const center = document.querySelector('.command-center');
   if (center) {
+    const links = [...center.querySelectorAll('[data-pane]')];
+    const panels = [...center.querySelectorAll('.cc-panel')];
+    const toggle = center.querySelector('.rail-toggle');
+    const menu = center.querySelector('#cc-menu');
+    const compact = matchMedia('(max-width: 740px)');
+    function showMenu(open) {
+      toggle.hidden = !compact.matches;
+      toggle.setAttribute('aria-expanded', String(open && compact.matches));
+      menu.hidden = compact.matches && !open;
+    }
+    function selectPane(key) {
+      if (!center.classList.contains('focused-pane') && key !== 'overview') {
+        center.style.setProperty('--overview-height', center.querySelector('.cc-main').offsetHeight + 'px');
+      }
+      for (const link of links) {
+        if (link.dataset.pane === key) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+      for (const panel of panels) panel.hidden = key !== 'overview' && panel.id !== 'demo-' + key;
+      center.classList.toggle('focused-pane', key !== 'overview');
+      showMenu(false);
+    }
+    for (const link of links) {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        selectPane(link.dataset.pane);
+        if (compact.matches) toggle.focus({preventScroll:true});
+      });
+    }
+    toggle.addEventListener('click', () => showMenu(menu.hidden));
+    compact.addEventListener('change', () => showMenu(false));
+    const initialPane = links.find(link => link.hash === location.hash);
+    selectPane(initialPane?.dataset.pane || 'overview');
+    const confirm = center.querySelector('.confirm-load');
+    const pickup = center.querySelector('[data-pickup]');
+    const workflow = center.querySelector('.workflow-path');
+    const confirmStep = workflow.lastElementChild;
+    const pendingLabel = confirmStep.lastChild.textContent;
+    confirm.hidden = false;
+    confirm.addEventListener('click', () => {
+      const booked = workflow.classList.toggle('booked');
+      confirm.textContent = booked ? confirm.dataset.reset : confirm.dataset.confirm;
+      pickup.textContent = booked ? pickup.dataset.booked : pickup.dataset.pending;
+      confirmStep.lastChild.textContent = booked ? confirmStep.dataset.confirmed : pendingLabel;
+      center.querySelector('[role=status]').textContent = pickup.textContent;
+    });
     const buttons = [...center.querySelectorAll('[data-truck]')];
     const views = [...center.querySelectorAll('[data-truck-view]')];
     const status = center.querySelector('[data-truck-status]');

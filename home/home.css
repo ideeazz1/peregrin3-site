@@ -314,3 +314,41 @@ header[data-tone="carbon"] .mast nav {border-color:#515253}
  .fleet-table td:nth-child(n+4) {padding:0 4px 5px;color:#5c554d}
  .fleet-table td:nth-child(4):before {content:"→ ";color:#805334}
 }
+
+/* The fabric, app window and inset panels use progressively smaller corners. */
+.space-stage {border-radius:10px;padding-inline:clamp(22px,4.8vw,74px)}
+.promise {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(225px,.85fr);align-items:center;gap:clamp(30px,5vw,80px);text-align:left;margin:0 0 clamp(24px,3vw,44px)}
+.promise h1 {margin:0;font-size:clamp(2.8rem,4.25vw,4.45rem);line-height:1.02}
+.promise p {margin:0 0 16px;max-width:34ch;font-size:clamp(.98rem,1.25vw,1.17rem)}
+.promise .button {margin:0}
+.command-center {display:grid;grid-template-columns:clamp(125px,11vw,155px) minmax(0,1fr);padding:0;max-width:1120px;border-radius:8px;overflow:hidden}
+.cc-main {min-width:0;padding:clamp(12px,1.45vw,22px)}
+.cc-rail {min-width:0;padding:18px 9px;background:#272a2b;color:#f4eee6}
+.rail-top,.rail-brand,.cc-rail nav a {display:flex;align-items:center}
+.rail-brand {font:650 1.02rem var(--display);letter-spacing:-.04em;gap:5px}
+.rail-brand .mark {width:22px;height:23px;color:#d8a27c}
+.rail-top {padding:0 5px;justify-content:space-between;gap:12px}
+.cc-rail nav {display:grid;gap:4px;margin-top:27px}
+.cc-rail nav a {gap:8px;min-height:35px;padding:7px 8px;border-radius:4px;font:500 .77rem var(--body);color:#eee9e2}
+.cc-rail nav a svg {height:15px;width:15px;flex:none}
+.cc-rail nav a:hover,.cc-rail nav a:focus-visible {background:#3c3f40}
+.cc-rail nav a[aria-current] {background:#45403b;box-shadow:inset 2px 0 #d99c74;color:#fff2e5}
+.cc-rail :focus-visible {outline-color:#e1a87f;outline-offset:-2px}
+.cc-heading {align-items:center}.cc-heading small {display:block;font-size:.71rem;font-weight:600;color:#695546;margin-bottom:3px}.cc-heading h2 {font-size:clamp(1.25rem,2vw,1.95rem);max-width:none}
+.cc-heading>span {flex:none}
+.cc-panel {border-radius:4px}
+.focused-pane .cc-panel:not([hidden]) {grid-column:1/-1}
+@media(min-width:741px) {.focused-pane .cc-main {min-height:var(--overview-height,355px)}}
+.load-review {margin-top:12px;border-top:1px solid #e4dbcf;border-bottom:0}
+.load-review summary {font-size:.75rem;font-weight:650;color:#714629;min-height:32px;padding:5px 0;justify-content:flex-start}
+.load-review summary:after {font-size:.9rem;color:inherit}
+.load-review p {font-size:.78rem;margin:4px 0 8px;color:#51483d}
+.confirm-load {background:var(--carbon);color:#fff8ee;font:600 .75rem var(--body);padding:8px 12px;border:0;border-radius:5px}
+.workflow-path.booked li:last-child {color:#39533a;font-weight:650}.workflow-path.booked li:last-child i {background:#537451;animation:none}
+.rail-toggle {background:none;color:inherit;border:1px solid #6e6c66;border-radius:4px;min-height:32px;padding:4px 9px;font-size:.75rem}.rail-toggle span {margin-left:4px}
+@media(max-width:740px) {
+ .promise {grid-template-columns:1fr;align-items:start;gap:15px}.promise h1 {font-size:clamp(2.6rem,6.6vw,3.3rem)}.promise p {max-width:40ch;margin-bottom:13px}
+ .command-center {grid-template-columns:minmax(0,1fr)}.cc-rail {padding:7px 10px}.cc-rail nav {margin:8px 0 0}
+ .cc-main {padding:10px}.cc-heading {align-items:flex-start}.cc-heading>span {max-width:6em}.cc-heading h2 {max-width:22ch}
+ .space-stage {padding-inline:7%}
+}
