@@ -60,7 +60,7 @@ def render(spanish, space=None):
     def mail(pair): return EMAIL + quote(local(pair))
     contact = mail(("Peregrin3 — Let's discuss my business", "Peregrin3 — Hablemos de mi negocio"))
     login = "https://peregrin3-client-rooms.fly.dev/rooms/"
-    mark = '<svg class="mark" viewBox="0 0 64 48" aria-hidden="true"><path d="M3 3 47 18Q53 15 60 19L63 23 54 24Q40 36 25 36L12 44 21 31 3 32 18 25Z" fill="currentColor"/></svg>'
+    mark = '<svg class="mark" viewBox="0 0 320 320" aria-hidden="true"><rect width="320" height="320" rx="72" fill="#0B1118"/><g transform="translate(52 12) scale(0.92)"><path d="M 40 160 C 100 130, 175 100, 170 55 C 166 20, 120 12, 96 34 C 78 50, 76 90, 78 130 C 80 165, 86 190, 104 210" fill="none" stroke="#EDF5FA" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(104 210) rotate(48) scale(1.4) translate(26 0)"><path d="M46 2 L40 -2 C36 -8 28 -10 20 -8 C6 -6 -10 -14 -40 -30 C-24 -12 -18 -6 -22 0 L-40 4 L-20 8 C-6 10 10 10 22 8 C32 6 40 6 46 2 Z" fill="#D99065"/><circle cx="32" cy="-1" r="2.6" fill="#0B1118"/></g></g></svg>'
     brand = mark + '<span>Peregrin<span class="brand-three">3</span></span>'
     def cta(href, label, style="button"):
         return f'<a class="{style}" href="{href}">{label} <span aria-hidden="true">↗</span></a>'
@@ -92,7 +92,7 @@ def render(spanish, space=None):
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><meta name="theme-color" content="#23272B">
 <link rel="canonical" href="{LIVE}/{directory}"><link rel="alternate" hreflang="en" href="{LIVE}/{route}"><link rel="alternate" hreflang="es" href="{LIVE}/es/{route}">
-<link rel="icon" href="{prefix}favicon.png"><link rel="apple-touch-icon" href="{prefix}preview-card.png">
+<link rel="icon" href="{prefix}home/assets/peregrin3-mark-email.png"><link rel="apple-touch-icon" href="{prefix}preview-card.png">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{LIVE}/{directory}"><meta property="og:image" content="{LIVE}/home/{preview_image}"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{a}fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{prefix}home/home.css"><script defer src="{prefix}home/home.js"></script>
