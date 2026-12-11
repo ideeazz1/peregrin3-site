@@ -41,6 +41,10 @@ def verify(browser, url):
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             for selector, radius in [(".space-stage", "10px"), (".command-center", "8px"), (".cc-panel", "4px")]:
                 assert page.locator(selector).first.evaluate("el => getComputedStyle(el).borderRadius") == radius
+            controls = page.locator(".login, .button, .cc-room a, .film-control, .switch button, .confirm-load, .rail-toggle")
+            assert controls.evaluate_all("els => els.every(el => getComputedStyle(el).borderRadius === '8px')")
+            assert page.locator("header").evaluate("el => getComputedStyle(el).borderBottomWidth === '0px'")
+            assert page.locator(".mast nav").evaluate("el => getComputedStyle(el).borderTopWidth === '0px'")
             assert "Montemayor Trucking, LLC" in page.locator("#cc-heading").inner_text()
             offer = page.locator(".hero-offer a").get_attribute("href")
             assert offer.startswith("mailto:ivan@ivanadiaz.com?subject=")
@@ -81,6 +85,7 @@ def verify(browser, url):
                 page.locator(selector).evaluate("el => window.scrollTo(0, el === document.body ? 0 : scrollY + el.getBoundingClientRect().top - 12)")
                 page.wait_for_function("tone => document.querySelector('header').dataset.tone === tone", arg=tone)
                 assert page.locator("header").bounding_box()["y"] == 0
+                assert page.locator("header").evaluate("el => getComputedStyle(el).backgroundColor.endsWith(', 0.85)') && getComputedStyle(el).opacity === '1'")
             caps = page.locator(".capabilities details")
             assert caps.count() == 7
             for cap in caps.all():
