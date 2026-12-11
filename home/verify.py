@@ -40,20 +40,30 @@ def verify(browser, url):
             assert page.locator(".platform-film video").get_attribute("src") is None
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             expected_frame_radius = "8px" if width <= 640 else "0px"
-            assert page.locator(".cord-frame").evaluate("el => getComputedStyle(el).borderRadius") == expected_frame_radius
+            assert page.locator(".space-stage").evaluate("el => getComputedStyle(el).borderRadius") == expected_frame_radius
             assert page.locator(".command-center, .cc-panel").evaluate_all("els => els.every(el => getComputedStyle(el).borderRadius === '0px')")
             if width in [390, 1440]:
                 size = "mobile" if width == 390 else "desktop"
                 save_capture(page, f"{code}-{size}.webp")
                 save_capture(page, f"{code}-{size}-full.webp", True)
-                frame = page.locator(".cord-frame").screenshot(animations="disabled")
+                frame = page.locator(".space-stage").screenshot(animations="disabled")
                 Image.open(BytesIO(frame)).save(REVIEW / f"{code}-{size}-dashboard.webp", quality=90, method=5)
             assert page.locator(".cc-grid > section").count() == 4
             assert page.locator(".cc-room a").get_attribute("href") == page.locator(".login").get_attribute("href")
-            for index in [1, 2, 0]:
-                page.locator(f'[data-job="{index}"]').click()
-                assert page.locator(f'[data-job-view="{index}"]:visible').count() == 3
-                assert page.locator('[data-job][aria-pressed=true]').count() == 1
+            assert page.locator(".fleet-table tbody tr").count() == 4
+            assert page.locator(".fleet-table th").count() == 5
+            assert page.locator(".workflow-path li").count() == 4
+            if width < 640:
+                assert page.locator(".fleet-table").evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+            assert page.locator(".workflow-path i").first.evaluate("el => getComputedStyle(el).animationName") == "none"
+            for index in ["08", "12", "21", "17"]:
+                page.locator(f'[data-truck="{index}"]').click()
+                assert page.locator(f'[data-truck-view="{index}"]:visible').count() == 2
+                assert page.locator('[data-truck][aria-pressed=true]').count() == 1
+            for selector, tone in [("#build", "carbon"), ("#industries", "mist"), ("body", "sand")]:
+                page.locator(selector).evaluate("el => window.scrollTo(0, el === document.body ? 0 : scrollY + el.getBoundingClientRect().top - 12)")
+                page.wait_for_function("tone => document.querySelector('header').dataset.tone === tone", arg=tone)
+                assert page.locator("header").bounding_box()["y"] == 0
             caps = page.locator(".capabilities details")
             assert caps.count() == 7
             for cap in caps.all():
@@ -101,6 +111,8 @@ def verify(browser, url):
     page = browser.new_page(viewport={"width":1440,"height":1000})
     page.goto(url)
     heading = page.locator("h1").inner_text()
+    page.locator(".workflow-path").scroll_into_view_if_needed()
+    page.wait_for_selector(".workflow-path.played")
     page.locator(".handoff-demo summary").click()
     page.locator(".platform-film").scroll_into_view_if_needed()
     page.wait_for_function("document.querySelector('video').currentTime > 0.1")
@@ -115,8 +127,8 @@ def verify(browser, url):
     page.close()
     page = browser.new_page(java_script_enabled=False)
     page.goto(url)
-    assert page.locator(".row-label:visible").count() == 3
-    assert page.locator("[data-job-view]:visible").count() == 3
+    assert page.locator(".row-label:visible").count() == 4
+    assert page.locator("[data-truck-view]:visible").count() == 2
     page.locator(".capabilities summary").first.click()
     assert page.locator(".capabilities p").first.is_visible()
     assert all(v.is_visible() for v in page.locator(".comparison").all())

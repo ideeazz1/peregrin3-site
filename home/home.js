@@ -1,18 +1,54 @@
 (() => {
+  const header = document.querySelector('body > header');
+  const sections = [...document.querySelectorAll('main > section, body > footer')];
+  let pending = false;
+  function matchHeader() {
+    pending = false;
+    const height = header.offsetHeight;
+    const section = sections.find(el => el.getBoundingClientRect().bottom > height + 1);
+    const tone = window.scrollY <= 1 || section?.tagName === 'FOOTER' ? 'sand' :
+      section?.dataset.headerTone || 'mist';
+    if (header.dataset.tone !== tone) header.dataset.tone = tone;
+  }
+  function queueHeader() {
+    if (!pending) {
+      pending = true;
+      requestAnimationFrame(matchHeader);
+    }
+  }
+  function sizeHeader() {
+    document.documentElement.style.setProperty('--mast-height', header.offsetHeight + 'px');
+    queueHeader();
+  }
+  sizeHeader();
+  if ('ResizeObserver' in window) new ResizeObserver(sizeHeader).observe(header);
+  window.addEventListener('resize', sizeHeader);
+  window.addEventListener('scroll', queueHeader, {passive:true});
+  window.addEventListener('pageshow', queueHeader);
+  document.addEventListener('toggle', queueHeader, true);
+
   const center = document.querySelector('.command-center');
   if (center) {
-    const buttons = [...center.querySelectorAll('[data-job]')];
-    const views = [...center.querySelectorAll('[data-job-view]')];
-    const status = center.querySelector('[data-job-status]');
-    center.querySelector('[data-job-hint]').hidden = false;
+    const buttons = [...center.querySelectorAll('[data-truck]')];
+    const views = [...center.querySelectorAll('[data-truck-view]')];
+    const status = center.querySelector('[data-truck-status]');
+    center.querySelector('.table-hint').hidden = false;
     for (const button of buttons) {
       button.hidden = false;
       button.previousElementSibling.hidden = true;
       button.addEventListener('click', () => {
         for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
-        for (const view of views) view.hidden = view.dataset.jobView !== button.dataset.job;
-        status.textContent = status.dataset.prefix + ' · ' + button.textContent;
+        for (const view of views) view.hidden = view.dataset.truckView !== button.dataset.truck;
+        status.textContent = status.dataset.prefix + ' ' + button.textContent;
       });
+    }
+    if ('IntersectionObserver' in window) {
+      const path = center.querySelector('.workflow-path');
+      new IntersectionObserver(([entry], observer) => {
+        if (!entry.isIntersecting) return;
+        path.classList.add('played');
+        observer.disconnect();
+      }, {threshold:0.5}).observe(path);
     }
   }
   const film = document.querySelector('.platform-film');
