@@ -145,14 +145,14 @@
   'use strict';
   const byId=id=>document.getElementById(id), search=byId('bid-search'), category=byId('bid-category'), results=byId('bid-results'), clear=byId('bid-clear'), interest=byId('bid-interest'), form=byId('interest-form');
   const words={
-    en:{all:'All services',loading:'Loading opportunities…',error:'Directory unavailable. Please check again later.',none:'No matching opportunities.',count:n=>n+(n===1?' opportunity':' opportunities'),snapshot:'Directory snapshot',seed:'Daily connection pending',stale:'Refresh not confirmed today',new:'New today',verified:'Source last checked',due:'Due',value:'Published value',limited:'Official notice checked; full packet or amendments need confirmation.',notice:'View official notice ↗',share:'Share link',copied:'Link copied',interest:"I'm interested",missing:'This opportunity is not in the current open directory. It may have closed or been removed.'},
-    es:{all:'Todos los servicios',loading:'Cargando oportunidades…',error:'El directorio no está disponible. Vuelve a intentarlo más tarde.',none:'No hay oportunidades que coincidan.',count:n=>n+(n===1?' oportunidad':' oportunidades'),snapshot:'Fecha del directorio',seed:'Conexión diaria pendiente',stale:'Actualización de hoy sin confirmar',new:'Nueva hoy',verified:'Última revisión de la fuente',due:'Vence',value:'Valor publicado',limited:'Aviso oficial consultado; falta confirmar el expediente completo o las adendas.',notice:'Ver aviso oficial ↗',share:'Compartir enlace',copied:'Enlace copiado',interest:'Me interesa',missing:'Esta oportunidad no está en el directorio actual. Puede haber cerrado o haber sido retirada.'}
+    en:{all:'All services',loading:'Loading opportunities…',error:'Directory unavailable. Please check again later.',none:'No matching opportunities.',count:n=>n+(n===1?' opportunity':' opportunities'),snapshot:'Directory snapshot',seed:'Daily connection pending',stale:'Refresh not confirmed today',new:'New today',verified:'Source last checked',due:'Due',value:'Published value',limited:'Check the buyer’s notice for current details.',notice:'View official notice ↗',share:'Share link',copied:'Link copied',interest:"I'm interested",missing:'This opportunity is not in the current open directory. It may have closed or been removed.'},
+    es:{all:'Todos los servicios',loading:'Cargando oportunidades…',error:'El directorio no está disponible. Vuelve a intentarlo más tarde.',none:'No hay oportunidades que coincidan.',count:n=>n+(n===1?' oportunidad':' oportunidades'),snapshot:'Fecha del directorio',seed:'Conexión diaria pendiente',stale:'Actualización de hoy sin confirmar',new:'Nueva hoy',verified:'Última revisión de la fuente',due:'Vence',value:'Valor publicado',limited:'Consulta el aviso del comprador para ver los detalles actuales.',notice:'Ver aviso oficial ↗',share:'Compartir enlace',copied:'Enlace copiado',interest:'Me interesa',missing:'Esta oportunidad no está en el directorio actual. Puede haber cerrado o haber sido retirada.'}
   };
   let feed=null, failed=false, selected=null;
   const spanish=()=>document.documentElement.lang==='es', w=()=>words[spanish()?'es':'en'];
   const localDate=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return [p.year,p.month,p.day].join('-')};
   const fmt=(value,time=false)=>new Intl.DateTimeFormat(spanish()?'es-US':'en-US',{timeZone:'America/Chicago',dateStyle:'medium',...(time?{timeStyle:'short'}:{})}).format(new Date(value));
-  const valid=b=>b&&typeof b.key==='string'&&typeof b.title==='string'&&typeof b.category==='string'&&typeof b.categoryEs==='string'&&typeof b.firstSeen==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(b.firstSeen)&&typeof b.id==='string'&&typeof b.url==='string'&&b.url.startsWith('https://')&&Number.isFinite(Date.parse(b.close))&&Number.isFinite(Date.parse(b.verifiedAt));
+  const valid=b=>b&&typeof b.key==='string'&&typeof b.title==='string'&&typeof b.category==='string'&&typeof b.categoryEs==='string'&&typeof b.firstSeen==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(b.firstSeen)&&typeof b.id==='string'&&(b.url===null||(typeof b.url==='string'&&b.url.startsWith('https://')))&&(b.close===null||Number.isFinite(Date.parse(b.close)));
   const deep=()=>new URLSearchParams(location.search).get('bid');
   const link=b=>{const u=new URL(location.pathname,location.origin);u.searchParams.set('bid',b.key);u.hash='opportunities';return u.href};
   const normal=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -164,7 +164,7 @@
     const partial=feed.coverage==='partial'?(spanish()?' · Cobertura parcial':' · Partial coverage'):'';
     const age=feed.snapshotDate===localDate()?'':' · '+t.stale;
     byId('bid-freshness').textContent=t.snapshot+': '+fmt(feed.refreshedAt,true)+' CT'+partial+age;
-    const active=feed.opportunities.filter(b=>Date.parse(b.close)>Date.now()).sort((a,b)=>b.firstSeen.localeCompare(a.firstSeen)||Date.parse(a.close)-Date.parse(b.close));
+    const active=feed.opportunities.filter(b=>(!b.close||Date.parse(b.close)>Date.now())&&(!b.closeDate||b.closeDate>=localDate())).sort((a,b)=>b.firstSeen.localeCompare(a.firstSeen)||Date.parse(a.close)-Date.parse(b.close));
     const previous=category.value;
     category.replaceChildren(new Option(t.all,''));
     const categories=new Map(active.map(b=>[b.category,spanish()?b.categoryEs:b.category]));
@@ -173,19 +173,19 @@
     const key=deep(), query=normal(search.value).trim().split(/\s+/).filter(Boolean);
     clear.hidden=!key;
     const matches=active.filter(b=>(!key||b.key===key)&&(!category.value||b.category===category.value)&&query.every(q=>normal([b.title,b.titleEs,b.buyer,b.city,b.description,b.descriptionEs,b.category,b.categoryEs,b.id].join(' ')).includes(q)));
-    byId('bid-count').textContent=matches.length?t.count(matches.length):key&&!active.some(b=>b.key===key)?t.missing:feed.coverage==='partial'&&!active.length?(spanish()?'No se confirmaron avisos en las fuentes revisadas.':'No open notices confirmed in the sources checked.'):t.none;
+    byId('bid-count').textContent=matches.length?t.count(matches.length):key&&!active.some(b=>b.key===key)?t.missing:t.none;
     for(const b of matches){
       const card=document.createElement('article');
       if(b.firstSeen===localDate())add(card,'strong',t.new);
       add(card,'h3',title(b));add(card,'p',b.buyer+' · '+b.city);
       add(card,'p',spanish()?b.descriptionEs:b.description);
-      add(card,'p',t.due+': '+fmt(b.close,true)+' CT');
+      add(card,'p',t.due+': '+(b.close?fmt(b.close,true)+' CT':(spanish()?b.deadlineLabelEs:b.deadlineLabel)||b.closeDate||(spanish()?'Sin fecha publicada':'Date unavailable')));
       add(card,'p',t.value+': '+(spanish()?b.valueEs:b.value));
-      add(card,'p',t.verified+': '+fmt(b.verifiedAt));
+      if(b.verifiedAt)add(card,'p',t.verified+': '+fmt(b.verifiedAt));
       if(b.detailsLimited)add(card,'p',t.limited);
       const actions=document.createElement('div');actions.className='bid-card-actions';
       const button=add(actions,'button',t.interest);button.type='button';button.className='btn btn-primary';button.addEventListener('click',()=>openInterest(b));
-      const notice=add(actions,'a',t.notice);notice.href=b.url;notice.target='_blank';notice.rel='noopener noreferrer';
+      if(b.url){const notice=add(actions,'a',t.notice);notice.href=b.url;notice.target='_blank';notice.rel='noopener noreferrer';}
       const share=add(actions,'a',t.share);share.href=link(b);
       share.addEventListener('click',async e=>{
         window.bidFlightInterest?.share();
