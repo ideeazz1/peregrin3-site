@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LIVE = "https://peregrin3.com"
 EMAIL = "mailto:ivan@ivanadiaz.com?subject="
 from spaces import capabilities, spaces
+from command_center import dashboard
 
 cases = [
     (("Tax & multiservice", "Impuestos y multiservicios"), ("One tax return. A much bigger picture.", "Una declaración cuenta solo parte de la historia."),
@@ -86,12 +87,13 @@ def render(spanish, space=None):
     if space:
         title = local(space["name"]) + " | Peregrin3"
         desc = local(space["hook"])
+    preview_image = f"assets/{space['photo']}.webp" if space else f"review/{lang}-desktop-dashboard.webp"
     head = f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><meta name="theme-color" content="#23272B">
 <link rel="canonical" href="{LIVE}/{directory}"><link rel="alternate" hreflang="en" href="{LIVE}/{route}"><link rel="alternate" hreflang="es" href="{LIVE}/es/{route}">
 <link rel="icon" href="{prefix}favicon.png"><link rel="apple-touch-icon" href="{prefix}preview-card.png">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{LIVE}/{directory}"><meta property="og:image" content="{LIVE}/home/assets/{space['photo'] if space else 'platform-studio'}.webp"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{LIVE}/{directory}"><meta property="og:image" content="{LIVE}/home/{preview_image}"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{a}fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{prefix}home/home.css"><script defer src="{prefix}home/home.js"></script>
 <script>if(location.hostname==='peregrin3.com'||location.hostname==='www.peregrin3.com'){{const s=document.createElement('script');s.src='/config/plausible.js';s.defer=true;document.head.append(s)}}</script></head>
@@ -126,10 +128,11 @@ def render(spanish, space=None):
       <div class="promise"><h1>{t("One connected platform.","Una plataforma conectada.")} <em>{t("Built around your business.","A la medida de tu negocio.")}</em></h1>
       <p>{t("We connect your people, documents and software so everyone knows what happened and what comes next. Built for teams of two or more.","Conectamos a tu gente, tus documentos y tus herramientas para que todos sepan qué pasó y qué sigue. Para equipos de dos personas en adelante.")}</p>
       {cta("#industries",t("Explore your industry","Explora tu sector"),"button dark")}</div>
-      <figure class="platform-film"><video playsinline muted preload="none" data-src="{a}platform-handoff.mp4" poster="{a}platform-studio.webp" aria-hidden="true"></video>
+      {dashboard(t, login, mark)}
+      <details class="handoff-demo"><summary>{t("Watch a five-second handoff","Ver el traspaso en cinco segundos")}</summary><figure class="platform-film"><video playsinline muted preload="none" data-src="{a}platform-handoff.mp4" poster="{a}platform-studio.webp" aria-hidden="true"></video>
       <div class="film-titles" aria-hidden="true"><small>{t("Illustrative film · The order change","Ejemplo ilustrativo · El cambio de pedido")}</small>{''.join(f'<strong data-beat{"" if i==2 else " hidden"}>{beat}</strong>' for i,beat in enumerate(beats))}</div>
       <button class="film-control" hidden type="button" data-play="{t('Play film','Reproducir video')}" data-pause="{t('Pause film','Pausar video')}" data-replay="{t('Replay film','Volver a ver')}">▶</button>
-      <figcaption class="sr">{' '.join(beats)}</figcaption></figure></section>'''
+      <figcaption class="sr">{' '.join(beats)}</figcaption></figure></details></section>'''
     platform = f'''<section id="build" class="capability-band"><div class="wrap section capability-layout">
       <div>{label(t("The platform","La plataforma"))}<h2>{t("Give your team the whole picture.","Que tu equipo vea el panorama completo.")}</h2>
       <p>{t("These are design options for your custom platform. Ivan works with your team to decide what to build and which tools to connect.","Estas son opciones para diseñar tu plataforma. Ivan trabaja con tu equipo para decidir qué crear y qué herramientas conectar.")}</p></div>

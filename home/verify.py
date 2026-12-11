@@ -43,6 +43,14 @@ def verify(browser, url):
                 size = "mobile" if width == 390 else "desktop"
                 save_capture(page, f"{code}-{size}.webp")
                 save_capture(page, f"{code}-{size}-full.webp", True)
+                frame = page.locator(".cord-frame").screenshot(animations="disabled")
+                Image.open(BytesIO(frame)).save(REVIEW / f"{code}-{size}-dashboard.webp", quality=90, method=5)
+            assert page.locator(".cc-grid > section").count() == 4
+            assert page.locator(".cc-room a").get_attribute("href") == page.locator(".login").get_attribute("href")
+            for index in [1, 2, 0]:
+                page.locator(f'[data-job="{index}"]').click()
+                assert page.locator(f'[data-job-view="{index}"]:visible').count() == 3
+                assert page.locator('[data-job][aria-pressed=true]').count() == 1
             caps = page.locator(".capabilities details")
             assert caps.count() == 7
             for cap in caps.all():
@@ -90,6 +98,8 @@ def verify(browser, url):
     page = browser.new_page(viewport={"width":1440,"height":1000})
     page.goto(url)
     heading = page.locator("h1").inner_text()
+    page.locator(".handoff-demo summary").click()
+    page.locator(".platform-film").scroll_into_view_if_needed()
     page.wait_for_function("document.querySelector('video').currentTime > 0.1")
     page.locator(".film-control").click()
     assert page.locator("video").evaluate("v => v.paused")
@@ -102,6 +112,8 @@ def verify(browser, url):
     page.close()
     page = browser.new_page(java_script_enabled=False)
     page.goto(url)
+    assert page.locator(".row-label:visible").count() == 3
+    assert page.locator("[data-job-view]:visible").count() == 3
     page.locator(".capabilities summary").first.click()
     assert page.locator(".capabilities p").first.is_visible()
     assert all(v.is_visible() for v in page.locator(".comparison").all())

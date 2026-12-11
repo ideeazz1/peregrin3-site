@@ -1,4 +1,20 @@
 (() => {
+  const center = document.querySelector('.command-center');
+  if (center) {
+    const buttons = [...center.querySelectorAll('[data-job]')];
+    const views = [...center.querySelectorAll('[data-job-view]')];
+    const status = center.querySelector('[data-job-status]');
+    center.querySelector('[data-job-hint]').hidden = false;
+    for (const button of buttons) {
+      button.hidden = false;
+      button.previousElementSibling.hidden = true;
+      button.addEventListener('click', () => {
+        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+        for (const view of views) view.hidden = view.dataset.jobView !== button.dataset.job;
+        status.textContent = status.dataset.prefix + ' · ' + button.textContent;
+      });
+    }
+  }
   const film = document.querySelector('.platform-film');
   if (film) {
     const video = film.querySelector('video');
