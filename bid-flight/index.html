@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5HBT4J94');</script>
-<!-- End Google Tag Manager -->
+
 
 <meta charset="UTF-8">
-<script defer src="/config/plausible.js"></script>
-<script defer src="/config/clarity.js"></script>
+<meta name="referrer" content="no-referrer">
+<script defer src="/config/proposal-api-config.js"></script>
+<script defer src="interest.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bid Flight — Bids are live. Spot the bid. Lock on. Win the work.</title>
 <meta name="description" content="Bid Flight watches city, county and school district postings, spots the government bids that fit your small business, and helps you respond before the deadline.">
@@ -76,10 +75,12 @@
   @media (max-width: 760px) { h1 .rot { font-size:min(8.4vw,40px); } .nav-link { display:none; }
     main.hero { flex-direction:column; align-items:stretch; gap:22px; } .copy { display:contents; } .eyebrow { order:1; } h1 { order:2; } .stage { order:3; flex:none; width:100%; max-width:440px; margin:0 auto; } .lede { order:4; } .actions { order:5; } .steps { order:6; } }
   @media (max-width: 480px) { .wrap { padding: 0 20px; } .lede { font-size: 18px; } }
-#bid-search{display:block;width:min(100%,36rem);box-sizing:border-box;padding:.8rem;margin:.5rem 0 1rem;font:inherit;border:2px solid var(--ink);border-radius:10px}#bid-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem}#bid-results article{border:2px solid var(--ink);padding:1rem;border-radius:14px;background:white}#bid-results h3{font-size:1.4rem;margin:.5rem 0}#bid-results article p{font-size:1rem}#opportunities label{display:block;margin-top:1.3rem}</style>
+#bid-search{display:block;width:min(100%,36rem);box-sizing:border-box;padding:.8rem;margin:.5rem 0 1rem;font:inherit;border:2px solid var(--ink);border-radius:10px}#bid-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem}#bid-results article{border:2px solid var(--ink);padding:1rem;border-radius:14px;background:white}#bid-results h3{font-size:1.4rem;margin:.5rem 0}#bid-results article p{font-size:1rem}#opportunities label{display:block;margin-top:1.3rem}
+#bid-category,#interest-form input{display:block;width:min(100%,36rem);box-sizing:border-box;padding:.8rem;margin:.5rem 0 1rem;font:inherit;border:1px solid var(--ink);border-radius:10px}#bid-freshness,#bid-results article p{font-size:.92rem}#bid-results article{border:1px solid #9bafba;box-shadow:0 2px 12px #1f3a5f0a}.bid-card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:1rem}.bid-card-actions .btn{min-height:44px;font-size:1rem;padding:0 14px}#bid-interest{border:1px solid var(--ink);border-radius:14px;padding:24px;margin-top:24px;background:white}#interest-form button{margin:6px 6px 0 0}button:disabled{opacity:.55;cursor:not-allowed}[hidden]{display:none!important}#bid-clear{margin-bottom:12px}
+</style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5HBT4J94" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) -->
+
   <header class="wrap top">
     <a class="brand" href="/bid-flight/">
       <svg width="44" height="44" viewBox="0 0 220 230" aria-hidden="true">
@@ -110,97 +111,112 @@
     <section class="stage"><svg id="film" viewBox="0 0 720 720" role="img" aria-label="A peregrine falcon spots a bid over city hall, a school and the county building, locks on, dives and wins the contract"></svg></section>
   </main>
 
-<section class="next" id="opportunities"><div class="wrap"><h2 data-i="oppT">Find work your business does.</h2><p data-i="oppSub">Selected public contracts in Central Texas · Reviewed December 9, 2026</p><label for="bid-search" data-i="oppLabel">Search by service, buyer or location</label><input id="bid-search" type="search" placeholder="Try recycling, staffing or Austin"><p id="bid-count" role="status"></p><div id="bid-results"></div><noscript>Enable JavaScript to search these opportunities. / Activa JavaScript para buscar estas oportunidades.</noscript></div></section>
+<section class="next" id="opportunities"><div class="wrap">
+  <h2 data-i="oppT">Find work your business does.</h2><p data-i="oppSub">Explore selected public contracts in Central Texas.</p>
+  <p id="bid-freshness" role="status"></p>
+  <label for="bid-search" data-i="oppLabel">Search by service, buyer or location</label><input id="bid-search" type="search" placeholder="Try recycling, staffing or Austin">
+  <label for="bid-category" data-i="categoryLabel">Service category</label><select id="bid-category"></select>
+  <p id="bid-count" role="status"></p><button class="btn btn-secondary" id="bid-clear" type="button" hidden data-i="showAll">Show all opportunities</button>
+  <div id="bid-results"></div>
+  <noscript>Enable JavaScript to search these opportunities. / Activa JavaScript para buscar estas oportunidades.</noscript>
+  <section id="bid-interest" hidden data-clarity-mask="true" data-private>
+    <h3 data-i="interestTitle">Let's explore this opportunity.</h3><p id="interest-bid"></p>
+    <p id="interest-status" role="status"></p>
+    <form id="interest-form" autocomplete="off">
+      <div id="interest-step1">
+        <p data-i="stepOne">Step 1 of 2 — Your details</p>
+        <label for="interest-name" data-i="fullName">Full name</label><input id="interest-name" required maxlength="70">
+        <label for="interest-business" data-i="businessName">Business name</label><input id="interest-business" required maxlength="150">
+        <label for="interest-email" data-i="businessEmail">Business email</label><input id="interest-email" type="email" required maxlength="200">
+        <button class="btn btn-primary" type="submit" data-i="continue">Continue</button>
+      </div>
+      <div id="interest-step2" hidden>
+        <p data-i="stepTwo">Step 2 of 2 — Confirm</p><p id="interest-summary"></p>
+        <p data-i="roomNotice">Verify your email to open your private room for this opportunity.</p>
+        <button class="btn btn-secondary" id="interest-back" type="button" data-i="back">Back</button>
+        <button class="btn btn-primary" type="button" id="interest-send" disabled data-i="send">Send &amp; Start Conversation</button>
+      </div>
+      <button class="btn btn-secondary" id="interest-cancel" type="button" data-i="cancel">Cancel</button>
+    </form>
+  </section>
+</div></section>
 <script>
-const publicBids = [
-  {
-    "id": "3202700084",
-    "title": "Commercial recycling pickup",
-    "city": "Austin",
-    "close": "2026-12-18T10:00:00-06:00",
-    "description": "Collect recycling at three sites. The operator needs compatible carts, dock pickup and a recycling processor.",
-    "buyer": "Texas Workforce Commission",
-    "url": "https://www.txsmartbuy.gov/esbd/3202700084"
-  },
-  {
-    "id": "6100019896",
-    "title": "Alamodome event staffing",
-    "city": "San Antonio",
-    "close": "2027-01-15T11:00:00-06:00",
-    "description": "Supply guest attendants and unarmed security staff for events.",
-    "buyer": "City of San Antonio",
-    "url": "https://webapp1.sanantonio.gov/BidContractOpps/Content.aspx?id=6370&page=Default"
-  },
-  {
-    "id": "IFB 1500 MAS1014",
-    "title": "Truck wash equipment maintenance",
-    "city": "Austin",
-    "close": "2027-01-07T14:00:00-06:00",
-    "description": "Service truck wash equipment on site. Check parts authorization and emergency response requirements.",
-    "buyer": "City of Austin",
-    "url": "https://financeonline.austintexas.gov/afo/account_services/solicitation/solicitation_details.cfm?sid=144725"
-  },
-  {
-    "id": "28-102601AS",
-    "title": "Campus HVAC and roofing",
-    "city": "Hays CISD",
-    "close": "2027-01-08T11:00:00-06:00",
-    "description": "Confirm site visit eligibility and whether trades can bid separately.",
-    "buyer": "Hays CISD",
-    "url": "https://hayscisd.bonfirehub.com/opportunities/259077"
-  },
-  {
-    "id": "06-112602AS",
-    "title": "District internet service",
-    "city": "Hays CISD",
-    "close": "2027-01-06T11:00:00-06:00",
-    "description": "Supply internet access across the district. Check locations and capacity in the packet.",
-    "buyer": "Hays CISD",
-    "url": "https://hayscisd.bonfirehub.com/opportunities/262817"
-  },
-  {
-    "id": "06-112601AS",
-    "title": "District wide-area network",
-    "city": "Hays CISD",
-    "close": "2027-01-06T11:00:00-06:00",
-    "description": "Connect district sites. Check network coverage and service commitments.",
-    "buyer": "Hays CISD",
-    "url": "https://hayscisd.bonfirehub.com/opportunities/261146"
-  }
-];
-const search = document.querySelector('#bid-search');
-const ui = () => window.bfUI || {count:n=>n+' opportunities',none:'No matching opportunities. Try another service or city.',featured:'Featured',due:'Due',notice:'View official notice ↗',locale:'en-US'};
-function showBids() {
-  const query = search.value.trim().toLowerCase();
-  const active = publicBids.filter(bid => Date.parse(bid.close) > Date.now());
-  const matches = active.filter(bid => query.split(/\s+/).every(word => [bid.title,bid.buyer,bid.city,bid.description,bid.id].join(' ').toLowerCase().includes(word)));
-  const results = document.querySelector('#bid-results');
-  results.replaceChildren();
-  document.querySelector('#bid-count').textContent = matches.length ? ui().count(matches.length) : ui().none;
-  for (const bid of matches) {
-    const card = document.createElement('article');
-    function line(tag, value) {
-      const node = document.createElement(tag);
-      node.textContent = value;
-      card.append(node);
-      return node;
+(function(){
+  'use strict';
+  const byId=id=>document.getElementById(id), search=byId('bid-search'), category=byId('bid-category'), results=byId('bid-results'), clear=byId('bid-clear'), interest=byId('bid-interest'), form=byId('interest-form');
+  const words={
+    en:{all:'All services',loading:'Loading opportunities…',error:'Directory unavailable. Please check again later.',none:'No matching opportunities.',count:n=>n+(n===1?' opportunity':' opportunities'),snapshot:'Directory snapshot',seed:'Daily connection pending',stale:'Refresh not confirmed today',new:'New today',verified:'Source last checked',due:'Due',value:'Published value',limited:'Official notice checked; full packet or amendments need confirmation.',notice:'View official notice ↗',share:'Share link',copied:'Link copied',interest:"I'm interested",missing:'This opportunity is not in the current open directory. It may have closed or been removed.'},
+    es:{all:'Todos los servicios',loading:'Cargando oportunidades…',error:'El directorio no está disponible. Vuelve a intentarlo más tarde.',none:'No hay oportunidades que coincidan.',count:n=>n+(n===1?' oportunidad':' oportunidades'),snapshot:'Fecha del directorio',seed:'Conexión diaria pendiente',stale:'Actualización de hoy sin confirmar',new:'Nueva hoy',verified:'Última revisión de la fuente',due:'Vence',value:'Valor publicado',limited:'Aviso oficial consultado; falta confirmar el expediente completo o las adendas.',notice:'Ver aviso oficial ↗',share:'Compartir enlace',copied:'Enlace copiado',interest:'Me interesa',missing:'Esta oportunidad no está en el directorio actual. Puede haber cerrado o haber sido retirada.'}
+  };
+  let feed=null, failed=false, selected=null;
+  const spanish=()=>document.documentElement.lang==='es', w=()=>words[spanish()?'es':'en'];
+  const localDate=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return [p.year,p.month,p.day].join('-')};
+  const fmt=(value,time=false)=>new Intl.DateTimeFormat(spanish()?'es-US':'en-US',{timeZone:'America/Chicago',dateStyle:'medium',...(time?{timeStyle:'short'}:{})}).format(new Date(value));
+  const valid=b=>b&&typeof b.key==='string'&&typeof b.title==='string'&&typeof b.category==='string'&&typeof b.categoryEs==='string'&&typeof b.firstSeen==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(b.firstSeen)&&typeof b.id==='string'&&typeof b.url==='string'&&b.url.startsWith('https://')&&Number.isFinite(Date.parse(b.close))&&Number.isFinite(Date.parse(b.verifiedAt));
+  const deep=()=>new URLSearchParams(location.search).get('bid');
+  const link=b=>{const u=new URL(location.pathname,location.origin);u.searchParams.set('bid',b.key);u.hash='opportunities';return u.href};
+  const normal=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const title=b=>spanish()?(b.titleEs||b.title):b.title;
+  function add(parent,tag,value){const node=document.createElement(tag);node.textContent=value;parent.append(node);return node}
+  function showBids(){
+    const t=w();results.replaceChildren();
+    if(!feed){byId('bid-count').textContent=failed?t.error:t.loading;return}
+    const partial=feed.coverage==='partial'?(spanish()?' · Cobertura parcial':' · Partial coverage'):'';
+    const age=feed.snapshotDate===localDate()?'':' · '+t.stale;
+    byId('bid-freshness').textContent=t.snapshot+': '+fmt(feed.refreshedAt,true)+' CT'+partial+age;
+    const active=feed.opportunities.filter(b=>Date.parse(b.close)>Date.now()).sort((a,b)=>b.firstSeen.localeCompare(a.firstSeen)||Date.parse(a.close)-Date.parse(b.close));
+    const previous=category.value;
+    category.replaceChildren(new Option(t.all,''));
+    const categories=new Map(active.map(b=>[b.category,spanish()?b.categoryEs:b.category]));
+    [...categories.entries()].sort((a,b)=>a[1].localeCompare(b[1])).forEach(([key,name])=>category.add(new Option(name,key)));
+    if(categories.has(previous))category.value=previous;
+    const key=deep(), query=normal(search.value).trim().split(/\s+/).filter(Boolean);
+    clear.hidden=!key;
+    const matches=active.filter(b=>(!key||b.key===key)&&(!category.value||b.category===category.value)&&query.every(q=>normal([b.title,b.titleEs,b.buyer,b.city,b.description,b.descriptionEs,b.category,b.categoryEs,b.id].join(' ')).includes(q)));
+    byId('bid-count').textContent=matches.length?t.count(matches.length):key&&!active.some(b=>b.key===key)?t.missing:feed.coverage==='partial'&&!active.length?(spanish()?'No se confirmaron avisos en las fuentes revisadas.':'No open notices confirmed in the sources checked.'):t.none;
+    for(const b of matches){
+      const card=document.createElement('article');
+      if(b.firstSeen===localDate())add(card,'strong',t.new);
+      add(card,'h3',title(b));add(card,'p',b.buyer+' · '+b.city);
+      add(card,'p',spanish()?b.descriptionEs:b.description);
+      add(card,'p',t.due+': '+fmt(b.close,true)+' CT');
+      add(card,'p',t.value+': '+(spanish()?b.valueEs:b.value));
+      add(card,'p',t.verified+': '+fmt(b.verifiedAt));
+      if(b.detailsLimited)add(card,'p',t.limited);
+      const actions=document.createElement('div');actions.className='bid-card-actions';
+      const button=add(actions,'button',t.interest);button.type='button';button.className='btn btn-primary';button.addEventListener('click',()=>openInterest(b));
+      const notice=add(actions,'a',t.notice);notice.href=b.url;notice.target='_blank';notice.rel='noopener noreferrer';
+      const share=add(actions,'a',t.share);share.href=link(b);
+      share.addEventListener('click',async e=>{
+        window.bidFlightInterest?.share();
+        if(!navigator.share&&!navigator.clipboard)return;
+        e.preventDefault();
+        try{if(navigator.share){await navigator.share({title:title(b),url:share.href})}else{await navigator.clipboard.writeText(share.href);share.textContent=t.copied}}
+        catch(err){if(err.name!=='AbortError')location.href=share.href}
+      });
+      card.append(actions);results.append(card);
     }
-    if (active.slice(0,2).includes(bid)) line('strong',ui().featured);
-    line('h3',bid.title);
-    line('p',bid.buyer + ' · ' + bid.city);
-    line('p',bid.description);
-    line('p',ui().due + ' ' + new Intl.DateTimeFormat(ui().locale,{timeZone:'America/Chicago',dateStyle:'medium',timeStyle:'short'}).format(new Date(bid.close)) + ' CT');
-    line('a',ui().notice).href = bid.url;
-    results.append(card);
+    if(selected)byId('interest-bid').textContent=title(selected)+' — '+selected.buyer;
   }
-}
-search.addEventListener('input',showBids);
-showBids();
+  window.showBids=showBids;
+  function closeInterest(){delete form.dataset.bid;window.bidFlightInterest?.reset();selected=null;form.reset();interest.hidden=true;byId('interest-summary').textContent='';byId('interest-step1').hidden=false;byId('interest-step2').hidden=true}
+  function openInterest(b){closeInterest();selected=b;form.dataset.bid=b.key;interest.hidden=false;byId('interest-bid').textContent=title(b)+' — '+b.buyer;interest.scrollIntoView({block:'start',behavior:'smooth'});byId('interest-name').focus({preventScroll:true})}
+  form.addEventListener('submit',e=>{e.preventDefault();if(!byId('interest-step2').hidden){byId('interest-send').click();return}if(!selected||Date.parse(selected.close)<=Date.now()||!form.reportValidity())return;byId('interest-summary').textContent=byId('interest-name').value+' · '+byId('interest-business').value+' · '+byId('interest-email').value;byId('interest-step1').hidden=true;byId('interest-step2').hidden=false});
+  byId('interest-back').addEventListener('click',()=>{byId('interest-step1').hidden=false;byId('interest-step2').hidden=true});
+  byId('interest-cancel').addEventListener('click',closeInterest);
+  clear.addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.delete('bid');history.replaceState(null,'',u.href);search.value='';category.value='';closeInterest();showBids()});
+  search.addEventListener('input',showBids);category.addEventListener('change',showBids);window.addEventListener('popstate',()=>{closeInterest();showBids()});
+  showBids();
+  fetch('opportunities.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('feed');return r.json()}).then(data=>{
+    if(data.schemaVersion!==1||data.mode!=='daily'||!['complete','partial'].includes(data.coverage)||!Number.isFinite(Date.parse(data.refreshedAt))||!/^\d{4}-\d{2}-\d{2}$/.test(data.snapshotDate)||!Array.isArray(data.opportunities)||!data.opportunities.every(valid)||new Set(data.opportunities.map(b=>b.key)).size!==data.opportunities.length)throw Error('schema');
+    feed=data;showBids()
+  }).catch(()=>{failed=true;showBids()});
+})();
 </script>
   <section class="next" id="get-started">
     <div class="wrap">
       <h2 data-i="earlyT">Bid Flight is in early access.</h2>
-      <p data-i="earlyP">We are onboarding a small group of local businesses first. To get on the list, reply to the person who sent you this link with your business name, what you do, and the cities or counties you serve.</p>
+      <p data-i="earlyP">Browse and share opportunities above. Check intake availability on each opportunity.</p>
     </div>
   </section>
 
