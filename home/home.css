@@ -101,7 +101,7 @@ header {border-bottom:1px solid #cac0b6}
 .promise h1 em {display:block;color:var(--bronze);font-style:normal}
 .promise p {font-size:clamp(1rem,1.2vw,1.18rem);line-height:1.55;max-width:52ch;margin:21px auto 23px;color:#4c5052;text-wrap:pretty}
 .button.dark:hover {background:#3b3f41;color:var(--mist)}
-.platform-film {position:relative;isolation:isolate;margin:0;overflow:hidden;border-radius:18px;background:var(--carbon);aspect-ratio:3/1;color:white}
+.platform-film {position:relative;isolation:isolate;margin:0;overflow:hidden;border-radius:0;background:var(--carbon);aspect-ratio:3/1;color:white}
 .platform-film video {display:block;width:100%;height:100%;object-fit:cover;object-position:65% 45%}
 .platform-film:after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#171b1bdd,transparent 73%),linear-gradient(0deg,#1617164d,transparent 55%)}
 .film-titles {position:absolute;bottom:clamp(20px,3vw,44px);left:clamp(22px,3.5vw,53px);z-index:1;max-width:min(47%,530px)}
@@ -182,7 +182,7 @@ header {border-bottom:1px solid #cac0b6}
  .mast nav a {padding:6px 2px;min-height:32px;font-size:.79rem}
  .promise h1 {font-size:clamp(2.65rem,8vw,3.9rem);line-height:1.02}
  .promise p {margin:17px auto 19px;max-width:36ch}
- .platform-film {aspect-ratio:1.65;border-radius:14px}
+ .platform-film {aspect-ratio:1.65}
  .platform-film video {object-position:70% 50%}
  .platform-film:after {background:linear-gradient(0deg,#141818ed,transparent 72%)}
  .film-titles {max-width:calc(100% - 82px);bottom:18px;left:17px}
@@ -209,8 +209,8 @@ header {border-bottom:1px solid #cac0b6}
 /* The textile is an original raster texture. All of the screen is selectable HTML. */
 .platform-hero {padding-top:clamp(30px,3.6vw,52px)}
 .promise {margin-bottom:clamp(24px,2.4vw,36px)}
-.cord-frame {padding:clamp(22px,3.4vw,50px);border-radius:18px;background:#87583e url(assets/copper-corduroy.webp) center/cover;box-shadow:inset 0 1px 3px #512f24}
-.command-center {display:grid;grid-template-columns:clamp(145px,13vw,180px) minmax(0,1fr);border-radius:12px;overflow:hidden;background:#f1ede7;box-shadow:0 12px 35px #21140f75,0 1px 4px #2a160c80;border:1px solid #453830}
+.cord-frame {padding:clamp(22px,3.4vw,50px);border-radius:0;background:#87583e url(assets/copper-corduroy.webp) center/cover;box-shadow:inset 0 1px 3px #512f24}
+.command-center {display:grid;grid-template-columns:clamp(145px,13vw,180px) minmax(0,1fr);border-radius:0;overflow:hidden;background:#f1ede7;box-shadow:0 12px 35px #21140f75,0 1px 4px #2a160c80;border:1px solid #453830}
 .cc-rail {background:linear-gradient(120deg,#282b2c,#202222);color:#f5ece4;padding:22px 12px}
 .cc-brand,.cc-rail a,.cc-panel h3,.cc-heading,.log-line,.workflow-path {display:flex;align-items:center}
 .cc-brand {gap:5px;font:700 1.12rem var(--display);letter-spacing:-.045em}
@@ -224,9 +224,9 @@ header {border-bottom:1px solid #cac0b6}
 .cc-heading {justify-content:space-between;gap:12px;margin-bottom:17px}
 .cc-heading p {font-weight:600;font-size:.72rem;color:#66584c;margin-bottom:3px}
 .cc-heading h2 {font:600 clamp(1.55rem,2.25vw,2.3rem)/1.05 var(--display);letter-spacing:-.045em}
-.cc-heading small {font-size:.69rem;color:#64594f;border:1px solid #ccbeb0;border-radius:99px;padding:3px 9px;text-align:center}
+.cc-heading small {font-size:.69rem;color:#64594f;border:1px solid #ccbeb0;border-radius:0;padding:3px 9px;text-align:center}
 .cc-grid {display:grid;grid-template-columns:minmax(0,1.33fr) minmax(0,1fr);gap:12px}
-.cc-panel {border-radius:9px;border:1px solid #dbd3ca;background:#fefdfb;padding:clamp(13px,1.3vw,21px);scroll-margin:22px;min-width:0}
+.cc-panel {border-radius:0;border:1px solid #dbd3ca;background:#fefdfb;padding:clamp(13px,1.3vw,21px);scroll-margin:22px;min-width:0}
 .cc-panel h3 {gap:8px;font:600 clamp(1rem,1.35vw,1.25rem)/1.2 var(--display);letter-spacing:-.035em;text-align:left}
 .cc-panel h3 svg {color:#92572e}
 .cc-meta,.cc-room p,.log-line small,.workflow-path,.cc-panel table,#cc-workflow p {font-size:.76rem}
@@ -239,7 +239,7 @@ header {border-bottom:1px solid #cac0b6}
 .cc-panel tr:has([aria-pressed=true]) td:first-child {box-shadow:inset 3px 0 #a56940}
 .cc-orders button {background:none;border:0;font-weight:650;padding:4px 2px;text-align:left;font-size:inherit;line-height:inherit}
 .cc-orders button:hover {text-decoration:underline}
-.job-tag {display:inline-block;border-radius:15px;padding:2px 7px;font-size:.69rem;font-weight:550}
+.job-tag {display:inline-block;border-radius:0;padding:2px 7px;font-size:.69rem;font-weight:550}
 .state-0 {color:#334a38;background:#dde9dd}.state-1 {color:#665020;background:#f5e7c9}.state-2 {color:#475361;background:#e4e8ec}
 .cc-room {background:radial-gradient(ellipse at 100% 10%,#504239,transparent 82%),#292b2b;color:#fff8f0;border-color:#3a3632}
 .cc-room h3 svg {color:#e8b390}.cc-room .cc-meta,.cc-room [data-job-view] p {color:#ded5ca}
@@ -266,12 +266,15 @@ header {border-bottom:1px solid #cac0b6}
  .cc-rail nav {display:flex;flex-wrap:wrap;gap:4px;margin:0}.cc-rail a {font-size:.72rem;padding:5px}
 }
 @media(max-width:740px) {
- .cord-frame {padding:13px;border-radius:13px}.command-center {border-radius:8px}.cc-brand {font-size:1rem}
+ .cord-frame {padding:13px}.cc-brand {font-size:1rem}
  .cc-main {padding:12px}.cc-heading {margin-bottom:10px}.cc-heading small {max-width:11em;font-size:.65rem}
  .cc-rail {padding:7px 12px}.cc-rail nav {gap:2px}.cc-rail nav span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
  .cc-rail a {padding:6px}.cc-grid {grid-template-columns:1fr;gap:8px}.cc-panel {padding:13px}
  .cc-panel td,.cc-panel th {padding:5px}.job-tag {padding:3px 5px}.cc-panel table {font-size:.735rem}
  .cc-heading h2 {font-size:1.48rem}.cc-heading p {font-size:.68rem}
+}
+@media(max-width:640px) {
+ .cord-frame {border-radius:8px}
 }
 @media(max-width:360px) {
  .cord-frame {padding:9px}.cc-main {padding:9px}.cc-panel {padding:10px}

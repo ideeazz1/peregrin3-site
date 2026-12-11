@@ -39,6 +39,9 @@ def verify(browser, url):
             assert ("platform" in heading.lower() if code == "en" else "plataforma" in heading.lower())
             assert page.locator(".platform-film video").get_attribute("src") is None
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            expected_frame_radius = "8px" if width <= 640 else "0px"
+            assert page.locator(".cord-frame").evaluate("el => getComputedStyle(el).borderRadius") == expected_frame_radius
+            assert page.locator(".command-center, .cc-panel").evaluate_all("els => els.every(el => getComputedStyle(el).borderRadius === '0px')")
             if width in [390, 1440]:
                 size = "mobile" if width == 390 else "desktop"
                 save_capture(page, f"{code}-{size}.webp")
