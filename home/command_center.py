@@ -52,7 +52,7 @@ def dashboard(t, login, mark):
       <table><caption class="sr">{t("Four example trucks in Texas","Cuatro camiones de ejemplo en Texas")}</caption>
       <thead><tr>{''.join(f'<th scope="col">{label}</th>' for label in columns)}</tr></thead><tbody>{''.join(rows)}</tbody></table></div>
       <p class="table-hint" hidden>{t("Select an owner to see the linked records.","Elige un dueño para ver sus registros vinculados.")}</p></section>
-      <section id="demo-room" class="cc-panel cc-room"><h3>Cloud Room</h3><p class="cc-meta">{t("Proposed client workspace","Espacio propuesto para clientes")}</p>
+      <section id="demo-room" class="cc-panel cc-room"><h3>Cloud Room</h3><p class="cc-meta">{t("Sample client workspace","Espacio de cliente de ejemplo")}</p>
       {''.join(rooms)}<a href="{login}">{t("Existing client sign-in","Acceso para clientes con cuenta")} <span aria-hidden="true">↗</span></a></section>
       <section id="demo-registry" class="cc-panel cc-registry"><h3>{t("Registry","Registro")}</h3>{metrics(totals)}{''.join(registry)}</section>
       <section id="demo-workflow" class="cc-panel cc-workflow"><h3>{t("Workflow automations","Flujos automatizados")}</h3><p class="cc-meta">T-17 · Waco → Dallas</p>

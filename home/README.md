@@ -23,7 +23,7 @@ Dashboard close-ups: [English desktop](review/en-desktop-dashboard.webp) · [Eng
 
 | Area | Scope |
 | --- | --- |
-| Client Login | Existing public sign-in at `/private/login.html` uses the configured site-gate endpoint. Authenticated access requires a client account and was outside preview testing. |
+| Client Login | The header, dashboard sample and lower Client Login button open the public [Cloud Room sign-in](https://peregrin3-client-rooms.fly.dev/rooms/). First-time users follow their own invitation. Verification covered the public sign-in form. |
 | Client Room | The notebook uses fictional public sample content. Bids, document review, Drive uploads, project progress, messaging, assistant and shared planning are proposed workspace capabilities. |
 | Platform and industry Spaces | Visitor-facing explanations and playable demonstrations. Customer-specific connectors, permissions, matching and workflows need implementation. [Research and proposed pilot measures](industry-research.md) |
 | Working with Ivan | Contact opens the established email channel. The starter offer follows Ivan’s brief and campaign description of a custom database, five automated workflows and a one-hour session. Scope is confirmed by inquiry. |
@@ -37,7 +37,7 @@ The shared presentation classes are `.space-stage`, `.command-center`, `.cc-head
 
 The header stays at the top on both homepages and the six industry pages. Its background is 95% opaque with a 5 px backdrop blur. [Light and dark scroll preview](review/header-scroll.webp) Set `data-header-tone="carbon"` or `"sand"` on a dark or sand section. Light sections default to mist, and a measured header height keeps anchored content visible.
 
-The four inner dashboard panels use 4 px corners. Product cards, framed media and other rounded surfaces use 4 pt (about 5.3 px). The sidebar switches between overview, fleet, Cloud Room, registry and dispatch. On smaller screens the Menu button opens these destinations. In Dispatch, a visitor can review T-17’s proposed return load and confirm or undo it locally. Reloading resets the sample. Action buttons and the app window use 5 pt (about 6.7 px). The layout takes inspiration from the framed product interface on [Harvey’s homepage](https://www.harvey.ai/).
+The accented hero line shares the lower Client Login button’s soft copper (#D99065). Its carbon background (#23272B) gives the text a 5.82:1 contrast ratio. The four inner dashboard panels use 4 px corners. Product cards, framed media and other rounded surfaces use 4 pt (about 5.3 px). The sidebar switches between overview, fleet, Cloud Room, registry and dispatch. On smaller screens the Menu button opens these destinations. In Dispatch, a visitor can review T-17’s proposed return load and confirm or undo it locally. Reloading resets the sample. Action buttons and the app window use 5 pt (about 6.7 px). The layout takes inspiration from the framed product interface on [Harvey’s homepage](https://www.harvey.ai/).
 
 ## Assets and release
 
