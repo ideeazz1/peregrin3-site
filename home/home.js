@@ -1,129 +1,85 @@
 (() => {
-  const hero = document.querySelector('.hero');
-  const slides = Array.from(hero.querySelectorAll('[data-slide]'));
-  const dots = Array.from(hero.querySelectorAll('[data-go]'));
-  const pause = hero.querySelector('[data-pause]');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let current = 0;
-  let playing = !reduced.matches;
-  let hovered = false;
-  let visible = true;
-  let timer;
-  const film = hero.querySelector('video');
-  const nextQuestion = hero.querySelector('[data-next-question]');
+  const film = document.querySelector('.platform-film');
+  if (film) {
+    const video = film.querySelector('video');
+    const control = film.querySelector('button');
+    const beats = Array.from(film.querySelectorAll('[data-beat]'));
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let wantsPlayback = !reduced.matches;
+    let inView = false;
 
-  function syncFilm() {
-    if (current !== 0 || reduced.matches) {
-      film.pause();
-      film.hidden = true;
-      if (film.readyState > 0) film.currentTime = 0;
-      return;
+    function caption(index) {
+      beats.forEach((beat, i) => { beat.hidden = index !== i; });
     }
-    if (!playing || !visible || document.hidden) {
-      film.pause();
-      return;
+    function updateControl() {
+      const label = video.ended ? control.dataset.replay :
+        video.paused ? control.dataset.play : control.dataset.pause;
+      control.setAttribute('aria-label', label);
+      control.textContent = video.ended ? '↻' : video.paused ? '▶' : 'Ⅱ';
     }
-    if (!film.hasAttribute('src')) film.src = film.dataset.src;
-    if (!film.ended) film.play().catch(() => { /* The illustrated poster remains visible. */ });
-  }
-  film.addEventListener('playing', () => {
-    film.hidden = current !== 0 || reduced.matches;
-  });
-  film.addEventListener('error', () => { film.hidden = true; });
-
-  function schedule() {
-    clearTimeout(timer);
-    syncFilm();
-    if (playing && visible && !hovered && !document.hidden && !reduced.matches) {
-      timer = setTimeout(() => show((current + 1) % slides.length, false), 5000);
+    function updatePlayback() {
+      if (!wantsPlayback || !inView || document.hidden) {
+        video.pause();
+        return;
+      }
+      if (!video.hasAttribute('src')) video.src = video.dataset.src;
+      video.play().catch(() => { updateControl(); });
+    }
+    video.addEventListener('timeupdate', () => {
+      caption(video.currentTime < 1.6 ? 0 : video.currentTime < 3.2 ? 1 : 2);
+    });
+    video.addEventListener('play', updateControl);
+    video.addEventListener('pause', updateControl);
+    video.addEventListener('ended', () => {
+      wantsPlayback = false;
+      caption(2);
+      updateControl();
+    });
+    video.addEventListener('error', () => { control.hidden = true; caption(2); });
+    control.addEventListener('click', () => {
+      wantsPlayback = video.paused || video.ended;
+      if (video.ended) video.currentTime = 0;
+      updatePlayback();
+    });
+    reduced.addEventListener('change', () => {
+      wantsPlayback = !reduced.matches;
+      updatePlayback();
+      if (!wantsPlayback) caption(2);
+    });
+    document.addEventListener('visibilitychange', updatePlayback);
+    control.hidden = false;
+    updateControl();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        inView = entries[0].isIntersecting;
+        updatePlayback();
+      }, {threshold: 0.1}).observe(film);
+    } else {
+      inView = true;
+      updatePlayback();
     }
   }
 
-  function playback(enabled) {
-    if (enabled && current === 0 && film.ended) film.currentTime = 0;
-    playing = enabled;
-    pause.textContent = playing ? 'Ⅱ' : '▶';
-    pause.setAttribute('aria-label', playing ? pause.dataset.pauseLabel : pause.dataset.playLabel);
-    hero.classList.toggle('hold', !playing);
-    schedule();
-  }
-
-  function show(index, manual = true) {
-    current = index;
-    slides.forEach((slide, i) => { slide.hidden = i !== index; });
-    dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
-    const name = dots[index].getAttribute('aria-label');
-    hero.querySelector('[data-count]').textContent = String(index + 1).padStart(2, '0');
-    nextQuestion.querySelector('span').textContent = dots[index].dataset.question;
-    if (manual) {
-      playback(false);
-      hero.querySelector('[data-announce]').textContent = (index + 1) + ' / ' + slides.length + ' · ' + name;
-    }
-    schedule();
-  }
-
-  dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
-  hero.querySelector('[data-prev]').addEventListener('click', () => show((current + slides.length - 1) % slides.length));
-  nextQuestion.addEventListener('click', () => show((current + 1) % slides.length));
-  hero.querySelector('[data-next]').addEventListener('click', () => show((current + 1) % slides.length));
-  pause.addEventListener('click', () => playback(!playing));
-  hero.addEventListener('focusin', e => {
-    if (e.target.matches(':focus-visible')) playback(false);
-  });
-  hero.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovered = true; schedule(); } });
-  hero.addEventListener('pointerleave', () => { hovered = false; schedule(); });
-  document.addEventListener('visibilitychange', schedule);
-  function motionPreference() {
-    pause.hidden = reduced.matches;
-    playback(!reduced.matches);
-  }
-  reduced.addEventListener('change', motionPreference);
-  hero.querySelector('.story-controls').hidden = false;
-  motionPreference();
-
-  function switchPanels(controlSelector, buttonSelector, panelSelector) {
-    const group = document.querySelector(controlSelector);
-    const buttons = Array.from(group.querySelectorAll(buttonSelector));
-    const panels = document.querySelectorAll(panelSelector);
+  const switcher = document.querySelector('.switch');
+  if (switcher) {
+    const buttons = Array.from(switcher.querySelectorAll('button'));
+    const views = Array.from(document.querySelectorAll('[data-view]'));
     function select(index) {
       buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-      panels.forEach((panel, i) => { panel.hidden = i !== index; });
+      views.forEach((view, i) => { view.hidden = i !== index; });
     }
     buttons.forEach((button, i) => button.addEventListener('click', () => select(i)));
     select(0);
-    group.hidden = false;
-    return select;
+    switcher.hidden = false;
   }
-  const selectCase = switchPanels('.case-options', '[data-case]', '[data-case-panel]');
-  const casePanels = Array.from(document.querySelectorAll('[data-case-panel]'));
-  function selectLinkedCase(hash) {
-    const index = casePanels.findIndex(panel => '#' + panel.id === hash);
-    if (index >= 0) selectCase(index);
+  function revealLinkedExample() {
+    const target = document.getElementById(location.hash.slice(1));
+    const disclosure = target?.closest('.other-spaces');
+    if (disclosure && !disclosure.open) {
+      disclosure.open = true;
+      target.scrollIntoView();
+    }
   }
-  document.querySelectorAll('a[href^="#case-"]').forEach(link => {
-    link.addEventListener('click', () => selectLinkedCase(link.hash));
-  });
-  function restoreCase() {
-    selectLinkedCase(location.hash);
-    const target = casePanels.find(panel => '#' + panel.id === location.hash);
-    if (target) target.scrollIntoView();
-  }
-  window.addEventListener('hashchange', restoreCase);
-  restoreCase();
-  switchPanels('.switch', '[data-compare]', '[data-view]');
-
-  if ('IntersectionObserver' in window) {
-    const pillars = document.querySelector('.pillars');
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.target === hero) { visible = entry.isIntersecting; schedule(); }
-        if (entry.target === pillars && entry.isIntersecting) {
-          pillars.classList.add('in-view');
-          observer.unobserve(pillars);
-        }
-      }
-    });
-    observer.observe(hero);
-    observer.observe(pillars);
-  }
+  window.addEventListener('hashchange', revealLinkedExample);
+  revealLinkedExample();
 })();

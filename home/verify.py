@@ -30,103 +30,84 @@ def verify(browser, url):
     REVIEW.mkdir(exist_ok=True)
     for code, path in [("en", "/"), ("es", "/es/")]:
         for width in [320, 390, 768, 1440]:
-            height = 844 if width < 800 else 1000
-            page = browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
+            page = browser.new_page(viewport={"width": width, "height": 844 if width < 800 else 1000}, reduced_motion="reduce")
             errors = []
             page.on("pageerror", lambda err: errors.append(str(err)))
             page.goto(url + path)
+            heading = page.locator("h1").inner_text()
             assert page.locator("html").get_attribute("lang") == code
-            assert len(page.locator(".slide").all()) == 5
-            assert page.locator("main h1").count() == 1
-            assert page.locator(".slide").first.locator("h2").is_visible()
-            assert page.locator("[data-pause]").is_hidden()
-            assert page.locator(".hero video").get_attribute("src") is None
+            assert ("platform" in heading.lower() if code == "en" else "plataforma" in heading.lower())
+            assert page.locator(".platform-film video").get_attribute("src") is None
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             if width in [390, 1440]:
-                page.emulate_media(reduced_motion="no-preference")
-                page.locator(".hero-copy").first.hover()
-                page.wait_for_function("document.querySelector('.hero video').currentTime > 0")
-                page.locator(".hero video").evaluate("""async video => {
-                    video.pause();
-                    await new Promise(resolve => {
-                        video.addEventListener('seeked', resolve, { once: true });
-                        video.currentTime = 0.7;
-                    });
-                }""")
                 size = "mobile" if width == 390 else "desktop"
                 save_capture(page, f"{code}-{size}.webp")
                 save_capture(page, f"{code}-{size}-full.webp", True)
-                page.emulate_media(reduced_motion="reduce")
-            frames = []
-            for i in range(5):
-                page.locator(f'[data-go="{i}"]').click()
-                assert page.locator(".slide").nth(i).is_visible()
-                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-                if width == 1440:
-                    capture = page.locator(".slide").nth(i).screenshot(animations="disabled")
-                    frame = Image.open(BytesIO(capture)).convert("RGB")
-                    frame.thumbnail((900, 400))
-                    frames.append(frame)
-            if frames:
-                board = Image.new("RGB", (max(f.width for f in frames), sum(f.height + 24 for f in frames)), "#23272b")
-                y = 12
-                for frame in frames:
-                    board.paste(frame, (0, y))
-                    y += frame.height + 24
-                board.save(REVIEW / f"{code}-stories.webp", quality=86)
-            page.locator("[data-next]").click()
-            assert page.locator(".slide").first.is_visible()
-            page.locator("[data-prev]").click()
-            assert page.locator(".slide").last.is_visible()
-            for link in page.locator(".audience-links a").all():
-                target = link.get_attribute("href")
-                link.click()
-                assert page.locator(target).is_visible()
-                if target == "#case-0":
-                    page.locator(".case-film summary").click()
-                    assert page.locator(".case-film video").is_visible()
-                    page.locator(".case-film summary").click()
-            for i in range(7):
-                page.locator(f'[data-case="{i}"]').click()
-                assert page.locator(f"#case-{i}").is_visible()
+            caps = page.locator(".capabilities details")
+            assert caps.count() == 7
+            for cap in caps.all():
+                cap.locator("summary").click()
+                assert cap.locator("p").is_visible()
+            page.locator(".myth-collection > summary").click()
+            assert page.locator(".myths details").count() == 7
             for i in [1, 0]:
                 page.locator(f'[data-compare="{i}"]').click()
                 assert page.locator(f".view-{i}").is_visible()
-            for summary in page.locator(".myths summary").all():
-                summary.click()
-                assert summary.locator("..").get_attribute("open") is not None
-            assert page.locator(".mast .login").get_attribute("href") == "https://peregrin3.com/private/login.html"
+            page.locator(".starter summary").click()
+            assert page.locator(".starter p").is_visible()
+            assert page.locator(".login").get_attribute("href") == "https://peregrin3.com/private/login.html"
             assert [el.get_attribute("href") for el in page.locator(".product").all()] == [
                 "https://peregrin3.com/" + product + "/" for product in ["nido", "jobswoop", "bid-flight"]]
-            page.locator(".language").click()
-            assert page.locator("html").get_attribute("lang") != code
+            hrefs = [a.get_attribute("href") for a in page.locator(".space-card").all()]
+            assert len(hrefs) == 3
+            board = []
+            for href in hrefs:
+                page.goto(url + path + href)
+                assert page.locator("html").get_attribute("lang") == code
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                assert page.locator(".measure-grid article").count() == 3
+                if width == 1440:
+                    shot = Image.open(BytesIO(page.locator(".detail-hero").screenshot())).convert("RGB")
+                    shot.thumbnail((900,440))
+                    board.append(shot)
+                if width == 390:
+                    assert page.locator("video").evaluate("async v => {v.muted = true; await v.play(); v.pause(); return v.duration === 5}")
+                    page.locator(".language").click()
+                    assert page.locator("html").get_attribute("lang") != code
+                    assert href.split("/")[1] in page.url
+            if board:
+                image = Image.new("RGB", (900,sum(f.height + 20 for f in board)), "#f3f0eb")
+                y = 0
+                for frame in board:
+                    image.paste(frame, (0,y))
+                    y += frame.height + 20
+                image.save(REVIEW / f"{code}-stories.webp",quality=88)
+            page.goto(url + path + "#case-4")
+            assert page.locator("#case-4").is_visible()
             assert not errors, errors
             page.close()
-    page = browser.new_page(viewport={"width": 1440, "height": 900})
+
+    page = browser.new_page(viewport={"width":1440,"height":1000})
     page.goto(url)
-    page.wait_for_function("document.querySelector('video').currentTime > 0")
-    page.mouse.move(1, 1)
-    page.locator("[data-pause]").click()
-    page.mouse.move(1, 1)
-    page.wait_for_timeout(5250)
-    assert page.locator(".slide").first.is_visible()
-    assert page.locator(".hero video").evaluate("v => v.paused")
-    page.locator("[data-pause]").click()
-    page.mouse.move(1, 1)
-    page.wait_for_timeout(3000)
-    assert page.locator(".slide").first.is_visible()
-    page.locator(".slide").nth(1).wait_for(state="visible", timeout=2600)
-    assert page.locator(".hero video").evaluate("v => v.paused")
-    page.emulate_media(reduced_motion="reduce")
-    page.wait_for_timeout(5250)
-    assert page.locator(".slide").nth(1).is_visible()
-    page.locator("[data-next-question]").click()
-    assert page.locator(".slide").nth(2).is_visible()
+    heading = page.locator("h1").inner_text()
+    page.wait_for_function("document.querySelector('video').currentTime > 0.1")
+    page.locator(".film-control").click()
+    assert page.locator("video").evaluate("v => v.paused")
+    page.locator(".film-control").click()
+    page.wait_for_function("document.querySelector('video').ended")
+    assert page.locator("h1").inner_text() == heading
+    assert page.locator("[data-beat]").last.is_visible()
+    page.locator(".film-control").click()
+    page.wait_for_function("document.querySelector('video').currentTime > 0.1 && !document.querySelector('video').ended")
     page.close()
     page = browser.new_page(java_script_enabled=False)
     page.goto(url)
-    assert all(p.is_visible() for p in page.locator(".slide, .case-panel, .comparison").all())
+    page.locator(".capabilities summary").first.click()
+    assert page.locator(".capabilities p").first.is_visible()
+    assert all(v.is_visible() for v in page.locator(".comparison").all())
+    page.locator(".space-card").first.click()
+    assert page.locator("video[controls]").is_visible()
     page.close()
-
 
 if __name__ == "__main__":
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT)))

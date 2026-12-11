@@ -5,55 +5,8 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 LIVE = "https://peregrin3.com"
 EMAIL = "mailto:ivan@ivanadiaz.com?subject="
-# The two columns form complete, independently authored versions of each story.
-stories = [
-    ("dispatch", ("Texas dispatch · A working example", "Despacho en Texas · Un ejemplo"),
-     ("Why drive", "¿Por qué regresar"), ("home empty?", "con la caja vacía?"),
-     ("We build custom systems that connect truck schedules with customer loads. See who needs a pickup on a route you’re already running.",
-      "Conectamos los horarios de tus camiones con las cargas de tus clientes. Descubre quién necesita una recogida en una ruta que ya haces."),
-     ("See the Waco example", "Ver el ejemplo de Waco"), "#case-6", ("", ""), []),
-    ("software", ("The intelligence layer", "Herramientas conectadas"),
-     ("Keep your software.", "Conserva tu software."), ("Make it smarter.", "Dale más alcance."),
-     ("Your dispatch board shows an empty truck in Waco. A customer email asks for a 3 PM pickup to Dallas. Bring them together before the truck heads home.",
-      "Tu tablero muestra un camión vacío en Waco. Un cliente pide por correo una recogida a las tres rumbo a Dallas. Cruza los datos antes del regreso."),
-     ("Explore the connections", "Explora las conexiones"), "#case-6",
-     ("One return trip to check", "Un viaje de regreso por revisar"),
-     [("Waco unload", "Descarga en Waco"), ("Dry van", "Caja seca"), ("3 PM pickup", "Recogida a las 3"), ("Confirm the load with the shipper", "Confirma la carga con el cliente")]),
-    ("opportunities", ("Revenue intelligence", "Oportunidades en tu cartera"),
-     ("Find opportunities", "Encuentra oportunidades"), ("within your own business.", "en tu propio negocio."),
-     ("See which clients need a renewal, a check-in or another service you already offer.",
-      "Descubre quién tiene una renovación pendiente, a quién conviene llamar y quién podría necesitar otro de tus servicios."),
-     ("Explore a business example", "Ver un ejemplo"), "#industries",
-     ("From client files to a call list", "De expedientes a llamadas"),
-     [("Review client files", "Revisar expedientes"), ("Bookkeeping review", "Revisar contabilidad"), ("June renewal", "Renovar en junio"), ("Overdue check-in", "Retomar el contacto")]),
-    ("starter", ("Featured promotion", "Promoción destacada"),
-     ("Your business.", "Tu negocio."), ("Your first custom system.", "Tu primer sistema a medida."),
-     ("A custom business database, five automated workflows and one hour of hands-on training with Ivan.",
-      "Una base de datos a medida, cinco flujos automatizados y una hora de capacitación práctica con Ivan."),
-     ("Ask about the starter system", "Pregunta por el sistema inicial"), "starter-mail",
-     ("Inside the starter system", "Qué incluye tu sistema"),
-     [("Custom database", "Base a medida"), ("Five automated workflows", "Cinco flujos automatizados"), ("One hour of hands-on training", "Una hora de capacitación práctica")]),
-    ("workshop", ("Idea accelerator", "De la idea al prototipo"),
-     ("Bring your creative", "Dale vida a"), ("ideas to life.", "tus ideas."),
-     ("Sketch it with Ivan. Build together. Depending on scope, take home a prototype or an implementation plan.",
-      "Dibuja tu idea con Ivan y construyan juntos. Según el alcance, llévate un prototipo o un plan para ponerlo en marcha."),
-     ("Let's build together.", "Construyamos juntos."), "build-mail",
-     ("A quote builder, from sketch to screen", "Un cotizador, del boceto a la pantalla"),
-     [("Sketch", "Boceto"), ("Blueprint", "Plano"), ("Prototype", "Prototipo")])
-]
-next_questions = [
-    ("How did dispatch find that load?", "¿Cómo encontró esa carga el equipo?"),
-    ("Who else needs a call?", "¿A quién más conviene llamar?"),
-    ("What would we build first?", "¿Qué crearíamos primero?"),
-    ("What could you build with Ivan?", "¿Qué podrías crear con Ivan?"),
-    ("Which truck could take the load?", "¿Qué camión podría llevar la carga?")
-]
-pillars = [
-    (("Database architecture", "Arquitectura de datos"), ("Give each client, household, company, asset and transaction a place in the same story.", "Reúne a cada cliente, familia, empresa y activo con las operaciones que les corresponden."), ("Link the truck to its owner", "Vincula el camión con su dueña")),
-    (("Workflow automation", "Automatización de procesos"), ("Move real work forward with rules for who qualifies, who approves and what happens when something is missing.", "Define quién cumple los requisitos, quién aprueba y qué hacer si falta un documento."), ("Route an incomplete renewal", "Asigna una renovación incompleta")),
-    (("Business intelligence", "Inteligencia de negocio"), ("Spot an approaching deadline, a profitable service or a relationship that needs attention.", "Detecta vencimientos, servicios rentables y relaciones que requieren atención."), ("Flag a service to discuss", "Señala un servicio para conversar")),
-    (("Consoles and registries", "Paneles y registros"), ("See who owns the next step, what was decided and what still needs a follow-up.", "Consulta quién lleva el caso, qué se decidió y qué sigue pendiente."), ("Record the owner's decision", "Registra la decisión de la dueña"))
-]
+from spaces import capabilities, spaces
+
 cases = [
     (("Tax & multiservice", "Impuestos y multiservicios"), ("One tax return. A much bigger picture.", "Una declaración cuenta solo parte de la historia."),
      ("At her tax appointment, Ana mentions starting a delivery business. With her permission, link the business to her client file and ask whether she needs monthly bookkeeping. Her truck registration is another reason to follow up.", "En su cita de impuestos, Ana cuenta que abrió un negocio de reparto. Con su permiso, vincula la empresa a su expediente y pregúntale si necesita contabilidad mensual. El registro de su camión también da pie a otra conversación."),
@@ -78,8 +31,6 @@ cases = [
       "Uno de los 200 camiones que recorren Texas acaba de descargar en Waco. La caja seca vuelve a Dallas. Un cliente habitual necesita ese tipo de remolque para recoger carga a las tres con el mismo destino. El equipo puede revisar la tarifa, el horario y la disponibilidad del conductor antes de aceptar."),
      [("Empty in Waco", "Vacío en Waco"), ("Customer freight to Dallas", "Carga de un cliente para Dallas"), ("Call to confirm the load", "Llamar para confirmar la carga")])
 ]
-# Preserve the original numeric deep links while putting the three target audiences first.
-case_order = (6, 0, 3, 1, 2, 4, 5)
 myths = [
     (("A CRM tells me everything about a client.", "Mi CRM ya me dice todo del cliente."), ("A contact card holds a name. Linking the company, assets and service history explains why a call matters.", "Una ficha guarda un nombre. La empresa, sus activos y su historial explican por qué conviene llamar.")),
     (("Automation and intelligence do the same job.", "Automatización e inteligencia hacen lo mismo."), ("A rule sends the reminder. Connected records help you decide whether the reminder still makes sense.", "Una regla envía el recordatorio. Los datos conectados te ayudan a decidir si todavía tiene sentido enviarlo.")),
@@ -95,10 +46,14 @@ products = [
     ("bid-flight","Bid Flight",("Public contracting", "Contratación pública"), ("Local contracts are scattered across buyers. A searchable selection helps a business find relevant bids and review the original opportunity.", "Los contratos locales están repartidos entre distintas entidades. Un buscador permite encontrar licitaciones afines y consultar la convocatoria original."))
 ]
 
-def render(spanish):
+def render(spanish, space=None):
     def t(en, es): return es if spanish else en
     def local(pair): return t(*pair)
-    prefix = "../" if spanish else "./"
+    directory = ("es/" if spanish else "") + (f"spaces/{space['slug']}/" if space else "")
+    prefix = "../" * directory.count("/") or "./"
+    section_home = (prefix + ("es/" if spanish else "") + "index.html") if space else ""
+    peer = prefix + ("" if spanish else "es/") + (f"spaces/{space['slug']}/" if space else "") + "index.html"
+    route = f"spaces/{space['slug']}/" if space else ""
     lang = t("en", "es")
     a = prefix + "home/assets/"
     def mail(pair): return EMAIL + quote(local(pair))
@@ -109,30 +64,16 @@ def render(spanish):
     def cta(href, label, style="button"):
         return f'<a class="{style}" href="{href}">{label} <span aria-hidden="true">↗</span></a>'
     def label(text): return f'<p class="label"><i></i>{text}</p>'
-    def slide(i,story):
-        key, tag, title, accent, desc, button, href, caption, chips = story
-        href = {"starter-mail":mail(("Starter system inquiry", "Consulta sobre el sistema inicial")), "build-mail":mail(("Idea accelerator session", "Sesión para desarrollar mi idea"))}.get(href,href)
-        notes = "".join(f'<span class="node"><i aria-hidden="true"></i>{local(item)}</span>' for item in chips)
-        if key == "dispatch":
-            description = t("An empty truck in Waco is heading to Dallas. A Waco shipper has a 3 PM pickup to Dallas. Dispatch can call to confirm the match.", "Un camión vacío en Waco vuelve a Dallas. Un cliente tiene carga para Dallas a las tres. El equipo puede llamar para confirmar.")
-            visual = f'''<div class="hero-visual film"><img src="{a}dispatch-{lang}.webp" alt="{description}" width="960" height="720" fetchpriority="high">
-              <video data-src="{a}dispatch-{lang}.mp4" muted playsinline preload="none" aria-hidden="true" hidden></video></div>'''
-        else:
-            visual = f'''<div class="hero-visual"><img src="{a}{key}.webp" alt="" width="900" height="680" loading="lazy">
-              <div class="story-note"><div class="note-title">{local(caption)}</div><div class="diagram">{notes}</div></div></div>'''
-        lead = "h2"
-        return f'''<article class="slide {key}" data-slide {'' if i==0 else 'hidden'}>
-          <div class="hero-copy">{label(local(tag))}<{lead}>{local(title)} <em>{local(accent)}</em></{lead}>
-          <p class="lede">{local(desc)}</p>{cta(href,local(button))}</div>
-          {visual}</article>'''
-    def case_panel(i,entry):
-        tab,title,desc,steps=entry
-        context = ""
-        if i == 0:
-            context = '<p class="case-context">' + t("The same office may handle business formation, notary work or insurance. Compare staff time spent rebuilding a file and renewals reviewed before their deadlines to assess the value of connecting these services.", "La misma oficina puede ofrecer trámites para abrir empresas, servicios notariales o seguros. Para evaluar el valor de conectar estos servicios, compara cuánto tarda el equipo en reunir un expediente y cuántas renovaciones revisa a tiempo.") + '</p>'
-            context += f'''<details class="case-film"><summary>{t("Watch Ana’s truck renewal example", "Ver el ejemplo de renovación de Ana")}</summary><video controls playsinline preload="none" poster="{a}ana-{lang}.webp" src="{a}ana-{lang}.mp4" aria-label="{t("Ana’s tax visit and truck renewal", "La cita de Ana y la renovación de su registro")}"></video></details>'''
-        return f'''<article class="case-panel" id="case-{i}" data-case-panel><div><h3>{local(title)}</h3><p>{local(desc)}</p>{context}</div>
-        <ol class="case-path">{''.join('<li>'+local(step)+'</li>' for step in steps)}</ol></article>'''
+    def space_card(item):
+        href = f"spaces/{item['slug']}/index.html"
+        return f'''<a class="space-card" id="case-{item['case']}" href="{href}">
+          <img src="{a}{item['photo']}.webp" loading="lazy" width="800" height="600" alt="">
+          <div><h3>{local(item['name'])}</h3><p>{local(item['hook'])}</p><span aria-hidden="true">↗</span></div></a>'''
+
+    def secondary_case(i):
+        name, heading, desc, _ = cases[i]
+        return f'<article id="case-{i}"><h3>{local(name)}</h3><p>{local(desc)}</p></article>'
+
     def comparison(connected):
         if connected:
             rows=[("Ana's truck", "Camión de Ana"), ("Registration due in June", "Registro vence en junio"), ("Owner to confirm with Ana", "Responsable: confirmar con Ana")]
@@ -142,39 +83,81 @@ def render(spanish):
     room_features=[("Bids & opportunities", "Licitaciones y oportunidades"), ("Document review & Google Drive uploads", "Revisión de documentos y carga a Google Drive"), ("Messages & progress updates", "Mensajes y avances del proyecto"), ("Assistant & shared idea planning", "Asistente y desarrollo conjunto de ideas")]
     title=t("Peregrin3 | Custom systems for small businesses","Peregrin3 | Sistemas a medida para pequeños negocios")
     desc=t("Connect the tools, client relationships and service history your business already has. Build a custom system with Ivan Diaz.", "Conecta las herramientas, las relaciones y el historial de servicios de tu negocio. Diseña un sistema a medida con Ivan Diaz.")
-    return f'''<!doctype html>
+    if space:
+        title = local(space["name"]) + " | Peregrin3"
+        desc = local(space["hook"])
+    head = f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><meta name="theme-color" content="#23272B">
-<link rel="canonical" href="{LIVE}/{t('','es/')}"><link rel="alternate" hreflang="en" href="{LIVE}/"><link rel="alternate" hreflang="es" href="{LIVE}/es/">
+<link rel="canonical" href="{LIVE}/{directory}"><link rel="alternate" hreflang="en" href="{LIVE}/{route}"><link rel="alternate" hreflang="es" href="{LIVE}/es/{route}">
 <link rel="icon" href="{prefix}favicon.png"><link rel="apple-touch-icon" href="{prefix}preview-card.png">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{LIVE}/{t('','es/')}"><meta property="og:image" content="{LIVE}/home/assets/dispatch-yard.webp"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{LIVE}/{directory}"><meta property="og:image" content="{LIVE}/home/assets/{space['photo'] if space else 'platform-studio'}.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{a}fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{prefix}home/home.css"><script defer src="{prefix}home/home.js"></script>
-<noscript><style>.hero .slide[hidden]{{display:grid!important;margin-top:3rem}}.hero{{padding-bottom:2rem}}</style></noscript>
 <script>if(location.hostname==='peregrin3.com'||location.hostname==='www.peregrin3.com'){{const s=document.createElement('script');s.src='/config/plausible.js';s.defer=true;document.head.append(s)}}</script></head>
 <body id="top"><a class="skip" href="#main">{t("Skip to content","Saltar al contenido")}</a>
-<header><div class="wrap mast"><a class="brand" href="#top">{brand}</a><nav aria-label="{t('Main navigation','Navegación principal')}"><a href="#build">{t('How it works','Cómo funciona')}</a><a href="#industries">{t('Industries','Sectores')}</a><a href="#fleet">{t('Our work','Proyectos')}</a></nav>
-<div class="head-actions"><a class="language" lang="{t('es','en')}" hreflang="{t('es','en')}" href="{t('es/index.html','../index.html')}">{t('Español','English')}</a><a class="login" href="{login}">{t('Client Login','Acceso clientes')} <span aria-hidden="true">↗</span></a></div></div></header>
-<main id="main"><h1 class="sr">{t("Custom systems for small businesses","Sistemas a medida para pequeños negocios")}</h1><div class="hero-wrap"><section class="hero wrap" aria-label="{t('Business stories','Historias de negocios')}">
-<nav class="audience-links" aria-label="{t('Choose your business','Elige tu actividad')}"><a href="#case-6">{t('I dispatch trucks','Coordino camiones')}</a><a href="#case-0">{t('I prepare taxes','Preparo impuestos')}</a><a href="#case-3">{t('I build and remodel','Construyo y remodelo')}</a></nav>
-{''.join(slide(i,s) for i,s in enumerate(stories))}
-<div class="story-controls" hidden><div class="story-count"><strong data-count>01</strong><span>/ 05</span></div><div class="story-tabs">{''.join(f'<button type="button" data-go="{i}" data-question="{local(next_questions[i])}" aria-label="{local(s[1])}" aria-current="{str(i==0).lower()}"><span></span></button>' for i,s in enumerate(stories))}</div><button class="next-story" data-next-question><b>{t("Up next","A continuación")}</b> <span>{local(next_questions[0])}</span></button><div class="players">
-<button data-prev aria-label="{t('Previous story','Historia anterior')}">←</button><button data-pause aria-label="{t('Pause rotation','Pausar rotación')}" data-play-label="{t('Play rotation','Reproducir historias')}" data-pause-label="{t('Pause rotation','Pausar rotación')}">Ⅱ</button><button data-next aria-label="{t('Next story','Historia siguiente')}">→</button></div></div><span class="sr" data-announce role="status"></span></section></div>
-<section class="section wrap" id="build"><div class="section-head"><div>{label(t('Four connected capabilities','Cuatro capacidades conectadas'))}<h2>{t('How the pieces fit together.','Así encajan las piezas.')}</h2></div><p>{t('Follow one truck renewal from a client record to a decision your team can act on.','Sigue la renovación de un camión desde el expediente del cliente hasta la decisión que toma tu equipo.')}</p></div>
-<ol class="pillars">{''.join(f'<li><span class="pillar-icon icon-{i}" aria-hidden="true"><b></b></span><h3>{local(p[0])}</h3><p>{local(p[1])}</p><small>{local(p[2])}</small></li>' for i,p in enumerate(pillars))}</ol></section>
-<section class="sand-section" id="industries"><div class="wrap section">{label(t('Industry stories','Historias por sector'))}<h2>{t('What could this look like in your business?','¿Cómo se vería en tu negocio?')}</h2>
-<div class="case-options" hidden>{''.join(f'<button data-case="{i}" aria-controls="case-{i}">{local(cases[i][0])}</button>' for i in case_order)}</div>
-<div class="cases">{''.join(case_panel(i,cases[i]) for i in case_order)}</div>
-<p class="fine">{t('Illustrative scenarios. What can be connected depends on data access, client consent and applicable rules. Your team decides when to act.', 'Ejemplos ilustrativos. Las conexiones dependen del acceso a los datos, del consentimiento del cliente y de las normas aplicables. Tu equipo decide cuándo actuar.')}</p></div></section>
-<section class="section wrap compare-section" id="compare"><div>{label(t('A closer look','En la práctica'))}<h2>{t("More software isn't always the answer.","Más software no siempre es la respuesta.")}</h2><div class="myths">{''.join(f'<details><summary>{local(m[0])}</summary><p>{local(m[1])}</p></details>' for m in myths)}</div></div>
+<header><div class="wrap mast"><a class="brand" href="{section_home or '#top'}">{brand}</a><nav aria-label="{t('Main navigation','Navegación principal')}"><a href="{section_home}#build">{t('Platform','Plataforma')}</a><a href="{section_home}#industries">{t('Industries','Sectores')}</a><a href="{section_home}#fleet">{t('Our work','Proyectos')}</a><a href="{section_home}#architect">{t('Build with Ivan','Crea con Ivan')}</a></nav>
+<div class="head-actions"><a class="language" lang="{t('es','en')}" hreflang="{t('es','en')}" href="{peer}">{t('Español','English')}</a><a class="login" href="{login}">{t('Client Login','Acceso clientes')} <span aria-hidden="true">↗</span></a></div></div></header>'''
+    foot = f'''</main><footer id="contact"><div class="wrap foot"><a class="brand" href="#top">{brand}</a><p>{t('Your business. Your data. Your intelligence. Your opportunities.','Tu negocio. Tus datos. Tu inteligencia. Tus oportunidades.')}</p><a href="{contact}">{t('Contact Ivan','Contacta a Ivan')} ↗</a></div></footer></body></html>'''
+    if space:
+        steps = [
+            (t("Bring together", "Qué reunir"), local(space["inputs"])),
+            (t("Team decision", "Qué decidir"), local(space["decision"])),
+            (t("Measure the difference", "Qué medir"), local(space["measure"]))
+        ]
+        subject = mail((f"Peregrin3 — {space['name'][0]} Space", f"Peregrin3 — Espacio de {space['name'][1]}"))
+        return head + f'''<main id="main" class="industry-page"><section class="wrap detail-hero">
+        <div><a class="back" href="{section_home}#industries">← {t('Industry Spaces','Espacios por sector')}</a>
+        {label(local(space['name']))}<h1>{local(space['hook'])}</h1><p>{local(space['intro'])}</p>
+        {cta(subject,t("Explore this with Ivan","Explóralo con Ivan"),"button dark")}</div>
+        <figure><video controls playsinline preload="none" poster="{a}{space['film']}-{lang}.webp" src="{a}{space['film']}-{lang}.mp4" aria-label="{local(space['hook'])}"></video>
+        <figcaption>{t("Illustrative story · 5 seconds","Ejemplo ilustrativo · 5 segundos")}</figcaption></figure></section>
+        <section class="detail-band"><div class="wrap section"><h2>{t('Inside this Space','Dentro de este espacio')}</h2>
+        <p>{local(space['audience'])}</p><div class="measure-grid">{''.join(f'<article><h3>{name}</h3><p>{value}</p></article>' for name,value in steps)}</div></div></section>
+        <section class="wrap section detail-notes"><div>{label(t("Design example","Ejemplo de diseño"))}<h2>{t("Start with your existing tools.","Empieza con tus herramientas actuales.")}</h2></div>
+        <div><p>{local(space['tools'])}</p><p>{local(space['difference'])}</p><p class="fine">{t("Proposed implementation. Data access, permissions and available integrations must be confirmed for each business.","Implementación propuesta. Los accesos, permisos e integraciones disponibles se confirman con cada negocio.")}</p></div></section>''' + foot
+
+    beats = [
+        t("A customer changes an order.", "Un cliente cambia su pedido."),
+        t("The signed change meets the original quote.", "El cambio firmado se vincula con la cotización."),
+        t("Your teammate knows what to invoice.", "Tu compañero sabe qué facturar.")
+    ]
+    hero = f'''<main id="main"><section class="platform-hero wrap">
+      <div class="promise"><h1>{t("One connected platform.","Una plataforma conectada.")} <em>{t("Built around your business.","A la medida de tu negocio.")}</em></h1>
+      <p>{t("We connect your people, documents and software so everyone knows what happened and what comes next. Built for teams of two or more.","Conectamos a tu gente, tus documentos y tus herramientas para que todos sepan qué pasó y qué sigue. Para equipos de dos personas en adelante.")}</p>
+      {cta("#industries",t("Explore your industry","Explora tu sector"),"button dark")}</div>
+      <figure class="platform-film"><video playsinline muted preload="none" data-src="{a}platform-handoff.mp4" poster="{a}platform-studio.webp" aria-hidden="true"></video>
+      <div class="film-titles" aria-hidden="true"><small>{t("Illustrative film · The order change","Ejemplo ilustrativo · El cambio de pedido")}</small>{''.join(f'<strong data-beat{"" if i==2 else " hidden"}>{beat}</strong>' for i,beat in enumerate(beats))}</div>
+      <button class="film-control" hidden type="button" data-play="{t('Play film','Reproducir video')}" data-pause="{t('Pause film','Pausar video')}" data-replay="{t('Replay film','Volver a ver')}">▶</button>
+      <figcaption class="sr">{' '.join(beats)}</figcaption></figure></section>'''
+    platform = f'''<section id="build" class="capability-band"><div class="wrap section capability-layout">
+      <div>{label(t("The platform","La plataforma"))}<h2>{t("Give your team the whole picture.","Que tu equipo vea el panorama completo.")}</h2>
+      <p>{t("These are design options for your custom platform. Ivan works with your team to decide what to build and which tools to connect.","Estas son opciones para diseñar tu plataforma. Ivan trabaja con tu equipo para decidir qué crear y qué herramientas conectar.")}</p></div>
+      <div class="capabilities">{''.join(f'<details name="capability"><summary><b>{local(name)}</b><span>{local(tag)}</span></summary><p>{local(example)}</p></details>' for name,tag,example in capabilities)}</div></div></section>'''
+    industry = f'''<section class="wrap section industry-section" id="industries">{label(t("Industry Spaces","Espacios por sector"))}
+      <div class="section-head"><h2>{t("One foundation. Your way of working.","Una base común. Tu forma de trabajar.")}</h2>
+      <p>{t("Explore how the same platform could fit three different teams.","Descubre cómo una misma plataforma puede adaptarse a tres equipos distintos.")}</p></div>
+      <div class="space-cards">{''.join(space_card(item) for item in spaces)}</div>
+      <details class="other-spaces"><summary>{t("Examples for other teams","Ejemplos para otros equipos")}</summary>
+      <div>{''.join(secondary_case(i) for i in (1,2,4,5))}</div></details></section>'''
+    compare = f'''<section class="section wrap compare-section" id="compare"><div>{label(t('A closer look','En la práctica'))}<h2>{t("More software isn't always the answer.","Más software no siempre es la respuesta.")}</h2><details class="myth-collection"><summary>{t("Seven common questions","Siete preguntas frecuentes")}</summary><div class="myths">{''.join(f'<details><summary>{local(m[0])}</summary><p>{local(m[1])}</p></details>' for m in myths)}</div></details></div>
 <div class="compare-card"><div class="paper-label">{t("One client's file","El expediente de un cliente")}</div><div class="switch" hidden><button data-compare="0">{t('Before','Antes')}</button><button data-compare="1">{t('After','Después')}</button></div>
 {''.join(f'<div class="comparison view-{i}" data-view><h3>{text}</h3><ul>{comparison(i)}</ul><p>{note}</p></div>' for i,(text,note) in enumerate([(t('Three separate records.','Tres registros sueltos.'),t('Who needs a call? Someone has to piece it together.','¿A quién llamamos? Alguien tiene que reunir las pistas.')),(t('One clear next step.','Un siguiente paso claro.'),t('The owner can review the deadline and ask Ana whether she needs help renewing.','La persona a cargo puede revisar la fecha y preguntarle a Ana si necesita ayuda con la renovación.'))]))}</div></section>
-<section class="room-section" id="aerie"><div class="wrap section room-grid"><div>{label(t('The Aerie · Client Room','The Aerie · Sala de clientes'))}<h2>{t('A place to work together.','Un espacio para trabajar juntos.')}</h2><p>{t('Use the existing sign-in page for account access. This project notebook shows how the proposed collaborative room could work.', 'Usa la página de acceso para entrar con tu cuenta. Este cuaderno muestra cómo podría funcionar la sala de colaboración propuesta.')}</p>{cta(login,t('Client Login','Acceso para clientes'))}</div><div class="room-preview"><div class="paper-label">{t('Workspace concept','Concepto de la sala')}</div><h3>{t('Project notebook','Cuaderno del proyecto')}</h3><ul>{''.join('<li>'+local(x)+'</li>' for x in room_features)}</ul><small>{t('Proposed features · sample view','Funciones propuestas · vista de ejemplo')}</small></div></div></section>
-<section class="section wrap" id="fleet">{label(t('Selected work','Proyectos realizados'))}<h2>{t("See what we've built.","Conoce lo que hemos creado.")}</h2><div class="products">{''.join(f'<a class="product" href="{LIVE}/{key}/"><img loading="lazy" width="1050" height="665" src="{a}{key}.webp" alt="{t("Screenshot of","Captura de")} {name}"><div><small>{local(category)}</small><h3>{name} <span aria-hidden="true">↗</span></h3><p>{local(summary)}</p></div></a>' for key,name,category,summary in products)}</div></section>
-<section class="sand-section" id="architect"><div class="wrap section architect"><img src="{a}ivan.webp" loading="lazy" width="230" height="250" alt="Ivan A. Diaz"><div>{label(t('Your systems architect','Tu arquitecto de sistemas'))}<h2>{t('Build it with Ivan.','Constrúyelo con Ivan.')}</h2><p>{t('Bring a sketch, a stubborn process or a question. Ivan mentors you through the choices and builds alongside you, from the first working screen to an implementation plan that fits your business.', 'Trae un boceto, un proceso que se atora o una pregunta. Ivan te orienta y construye contigo, desde la primera pantalla funcional hasta un plan de implementación pensado para tu negocio.')}</p>{cta(contact,t("Let's build together.","Construyamos juntos."),'button dark')}</div></div></section>
-</main><footer id="contact"><div class="wrap foot"><a class="brand" href="#top">{brand}</a><p>{t('Your business. Your data. Your intelligence. Your opportunities.','Tu negocio. Tus datos. Tu inteligencia. Tus oportunidades.')}</p><a href="{contact}">{t('Contact Ivan','Contacta a Ivan')} ↗</a></div></footer></body></html>'''
+'''
+    room = f'''<section class="room-section" id="aerie"><div class="wrap section room-grid"><div>{label(t('The Aerie · Client Room','The Aerie · Sala de clientes'))}<h2>{t('A place to work together.','Un espacio para trabajar juntos.')}</h2><p>{t('Bring a bid, a document or a new idea into the conversation with Ivan. This notebook illustrates the proposed Client Room. Existing account holders can use Client Login.', 'Revisa con Ivan una licitación, un documento o una idea nueva. Este cuaderno ilustra la sala de clientes propuesta. Si ya tienes cuenta, usa el acceso para clientes.')}</p>{cta(login,t('Client Login','Acceso para clientes'))}</div><div class="room-preview"><div class="paper-label">{t('Workspace concept','Concepto de la sala')}</div><h3>{t('Project notebook','Cuaderno del proyecto')}</h3><ul>{''.join('<li>'+local(x)+'</li>' for x in room_features)}</ul><small>{t('Proposed features · sample view','Funciones propuestas · vista de ejemplo')}</small></div></div></section>
+'''
+    work = f'''<section class="section wrap" id="fleet">{label(t('Selected work','Proyectos realizados'))}<h2>{t("See what we've built.","Conoce lo que hemos creado.")}</h2><div class="products">{''.join(f'<a class="product" href="{LIVE}/{key}/"><img loading="lazy" width="1050" height="665" src="{a}{key}.webp" alt="{t("Screenshot of","Captura de")} {name}"><div><small>{local(category)}</small><h3>{name} <span aria-hidden="true">↗</span></h3><p>{local(summary)}</p></div></a>' for key,name,category,summary in products)}</div></section>
+'''
+    architect = f'''<section class="sand-section" id="architect"><div class="wrap section architect"><img src="{a}ivan.webp" loading="lazy" width="230" height="250" alt="Ivan A. Diaz"><div>{label(t('Your systems architect','Tu arquitecto de sistemas'))}<h2>{t('Build it with Ivan.','Constrúyelo con Ivan.')}</h2><p>{t('Bring a sketch, a stubborn process or a question. Ivan mentors you through the choices and builds alongside you, from the first working screen to an implementation plan that fits your business.', 'Trae un boceto, un proceso que se atora o una pregunta. Ivan te orienta y construye contigo, desde la primera pantalla funcional hasta un plan de implementación pensado para tu negocio.')}</p><details class="starter"><summary>{t("Explore the starter offer","Conoce la oferta inicial")}</summary><p>{t("A database tailored to your business, five automated workflows and a one-hour hands-on session with Ivan. Discuss scope and availability when you get in touch.","Una base de datos a medida, cinco flujos automatizados y una sesión práctica de una hora con Ivan. Consulta el alcance y la disponibilidad al contactarnos.")}</p></details>{cta(contact,t("Let's build together.","Construyamos juntos."),'button dark')}</div></div></section>
+'''
+    return head + hero + platform + industry + room + work + compare + architect + foot
 
 if __name__ == "__main__":
     for directory, spanish in [(ROOT, False), (ROOT / "es", True)]:
         directory.mkdir(exist_ok=True)
         (directory / "index.html").write_text(render(spanish), encoding="utf-8")
+
+        for item in spaces:
+            space_dir = directory / "spaces" / item["slug"]
+            space_dir.mkdir(parents=True, exist_ok=True)
+            (space_dir / "index.html").write_text(render(spanish, item), encoding="utf-8")
