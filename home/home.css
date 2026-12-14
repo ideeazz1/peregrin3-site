@@ -346,7 +346,8 @@ header[data-tone="carbon"] :focus-visible {outline-color:var(--copper)}
 .workflow-path.booked li:last-child {color:#39533a;font-weight:650}.workflow-path.booked li:last-child i {background:#537451;animation:none}
 .rail-toggle {background:none;color:inherit;border:1px solid #6e6c66;border-radius:var(--control-radius);min-height:32px;padding:4px 9px;font-size:.75rem}.rail-toggle span {margin-left:4px}
 @media(max-width:740px) {
- .promise {grid-template-columns:1fr;align-items:start;gap:15px}.promise h1 {font-size:clamp(2.6rem,6.6vw,3.3rem)}.promise p {max-width:40ch;margin-bottom:13px}
+ .promise {grid-template-columns:1fr;align-items:start;gap:15px}.promise h1 {font-size:clamp(2.6rem,6.6vw,3.3rem);line-height:1.1;letter-spacing:-.025em}
+ .promise h1 em {margin-top:.12em}.promise p {max-width:40ch;margin-bottom:13px}
  .command-center {grid-template-columns:minmax(0,1fr)}.cc-rail {padding:7px 10px}.cc-rail nav {margin:8px 0 0}
  .cc-main {padding:10px}.cc-heading {align-items:flex-start}.cc-heading>span {max-width:6em}.cc-heading h2 {max-width:22ch}
  .space-stage {padding-inline:7%}
