@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 98" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Waco Suspension Bridge and the Dallas skyline</title>
+  <g stroke="#c2b8ac" stroke-width="1">
+    <path d="M0 48h22m30-31h17m-10 4h22m37 9h40m-29 4h42m-26 33h54m-32-5h46m193-19h39m-28-4h46m103-24h23m-11-4h20M379 68h55"/>
+    <path fill="#eee7dd" d="M0 77V59h13V46h10v16h24v-6h14v15h58V56h10v-9h11v22h6v-7h11v15M401 77V65h10V54h12v14h19V46h11v19h36V49h22V18h11v49h24V39h11V21h5v-8h6v11h7v30h24V41h8v20h13v16"/>
+  </g>
+  <circle cx="501" cy="43" r="29" fill="#e2a37b"/>
+  <g stroke="#6f675f" stroke-width="1.5">
+    <path fill="#f9f6f0" d="M0 77h19v-9h117v9H0M33 77V35h15v42m53 0V35h15v42"/>
+    <path d="M33 36 16 67m32-31q26 51 53 0m15 0 20 32M38 77V49q2-6 5 0v28m63 0V49q2-6 5 0v28M32 35h17m51 0h17"/>
+    <path stroke-width="1" d="M25 52v16m29-21v21m7-13v13m7-8v8m7-7v7m7-8v8m7-14v14m7-23v23m29-16v16"/>
+    <path fill="#f9f6f0" d="M419 77V65h13V54h14v23h18l4-34h6l3 34h8V46l12-12v43h10V28h6v-8h9v8h5v49h8V13l5-6h8v70h5V48l19-13v42h7V56h14v21h27"/>
+    <path d="M456 77V63h12m8 0h10m11-2h10m6-27v38m8-38v38m19-65v65m-6-55h13m11 33 9-6v27m4 6h-96m-4-54v-7"/>
+    <circle cx="471" cy="34" r="11" fill="#f3f0eb"/>
+    <path stroke-width="1" d="M460 34h22m-11-11q-10 11 0 22 10-11 0-22m-9 6h18m-18 10h18M17 83h99m-82 5h62m8 0h21m-65 5h17m397-10h103m-78 5h63"/>
+  </g>
+</svg>

@@ -52,16 +52,20 @@ def check(browser, url, lang, width):
         if 'dealer' in info[3]:
             action('sold')
             assert page.locator('.listings .vehicle').count()==0
+            assert page.locator('.inventory-board b').all_text_contents()[:2]==['0','0']
             action('1');action('lookup');action('2')
             page.fill('[data-key=price]', '33000');action('publish')
             assert '$33,000' in page.inner_text('#screen')
+            assert page.locator('.inventory-board b').all_text_contents()[:2]==['1','1']
             action('3');action('apply');action('4');action('credit');action('submit')
         elif 'broker' in info[3]:
             action('match');action('1')
+            assert page.inner_text('.skyline strong')=='T-17'
             page.fill('[data-key=rate]', '345')
             assert page.inner_text('#margin')=='$80'
             page.check('[data-check=carrier]');page.check('[data-check=shipper]')
             action('2');action('book');action('3');page.check('[data-check=receipt]');action('invoice')
+            assert page.locator('.dispatch-board').get_attribute('data-delivered')=='true'
         assert page.locator('#screen .ok').is_visible()
         screen()
     page.emulate_media(reduced_motion='no-preference')

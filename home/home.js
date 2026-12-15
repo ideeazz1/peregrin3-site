@@ -180,4 +180,37 @@
   }
   window.addEventListener('hashchange', revealLinkedExample);
   revealLinkedExample();
+
+  // The map and the original disclosure list are two views of one example.
+  const map = document.querySelector('.ecosystem');
+  if (map) {
+    const nodes = [...map.querySelectorAll('[data-node]')];
+    const traces = [...map.querySelectorAll('[data-route]')];
+    const caption = map.querySelector('.dispatch-example span');
+    function highlight(active) {
+      nodes.forEach(node => node.setAttribute('aria-pressed', node === active));
+      map.classList.toggle('overview', active.dataset.node === 'Memory');
+      traces.forEach(path => path.classList.toggle('tracing', active.dataset.node === path.dataset.route));
+      if (caption.textContent !== active.dataset.example) caption.textContent = active.dataset.example;
+    }
+    nodes.forEach(node => {
+      const panel = document.getElementById(node.getAttribute('aria-controls'));
+      node.addEventListener('click', () => {
+        panel.open = true;
+        highlight(node);
+      });
+      panel.addEventListener('toggle', () => {
+        if (panel.open) highlight(node);
+      });
+    });
+    map.hidden = false;
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (!entries[0].isIntersecting) return;
+        highlight(nodes.find(n => n.getAttribute('aria-pressed') === 'true'));
+        observer.disconnect();
+      }, {threshold: .35});
+      observer.observe(map);
+    }
+  }
 })();

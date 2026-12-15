@@ -1,0 +1,70 @@
+/* Scope the treatment to the open demonstration. */
+.fleet-demo {scroll-margin-top:calc(var(--mast-height,80px) + 12px)}
+.instrument-static {display:grid;justify-items:center;padding:20px}
+.instrument-static img {width:min(100%,460px)}
+.instrument-static p {color:var(--mist);max-width:48ch}
+.fleet-demo .surface {
+  position:relative;isolation:isolate;overflow:hidden;
+  border-radius:var(--surface-radius);border:1px solid #494842;
+}
+.fleet-demo .surface:before {
+  content:"";position:absolute;pointer-events:none;inset:0;z-index:-1;
+  background:repeating-radial-gradient(ellipse 38% 27% at 72% 24%,transparent 0 18px,#e5b38e26 19px,transparent 20px 36px);
+  mask-image:linear-gradient(100deg,transparent 36%,#000 80%,transparent);
+}
+.surface .space-stage {
+  min-height:auto;margin:0;padding:12px clamp(18px,3vw,46px) clamp(24px,3.7vw,60px);
+  background:none;align-items:start
+}
+.surface .command-center {
+  max-width:none;border:1px solid #8c8984;background:#efebe5;
+  box-shadow:0 22px 40px -14px #08090b99,0 3px 6px #0004;
+  font-variant-numeric:tabular-nums;
+}
+.surface .cc-rail {background:#1b1e20}
+.surface .cc-rail nav a {min-height:41px;font-size:.84rem}
+.surface .cc-rail nav a[aria-current] {box-shadow:inset 3px 0 var(--copper)}
+.surface .cc-heading {padding:3px 0 18px}
+.surface .cc-heading h2 {font-size:clamp(1.18rem,1.85vw,1.8rem);letter-spacing:-.025em}
+.surface .cc-heading small {color:var(--bronze);font-size:.78rem;letter-spacing:.01em}
+.surface .cc-panel {border-color:#d9d2c9;background:#fffefb}
+.surface .cc-metrics {justify-content:space-between;gap:8px;margin:16px 0}
+.surface .cc-metrics>div {flex:1}
+.surface .cc-metrics dd {font-size:clamp(1.32rem,1.8vw,1.85rem);letter-spacing:-.02em}
+.surface .cc-metrics dt {font-size:.78rem}
+.surface .fleet-meter {display:flex;gap:3px;margin:0 0 16px}
+.fleet-meter i {flex:1;height:5px;background:#d99065;border-radius:1px}
+.fleet-meter .occupied {background:#41474b}
+.surface .fleet-table table {font-size:.81rem}
+.surface .fleet-table :is(th,td) {border-width:0 0 1px 0;padding:8px 7px}
+.surface .fleet-table th {font-size:.72rem;background:#f1eee8}
+.surface .fleet-table tr:has([aria-pressed=true]) td {background:#fbecdf}
+.surface .cargo.empty {font-weight:600}
+.surface .cc-room {color:#f3f0eb;background:#292d30;border-color:#292d30}
+.surface .cc-room [data-truck-view] {margin:20px 0}
+.surface .cc-room .trip {
+  padding-top:clamp(40px,4.5vw,62px);display:flex;align-items:center;gap:7px;color:#f3f0eb;
+  font:550 1rem Outfit;background:url(../assets/waco-dallas.svg) center top/100% auto no-repeat;
+}
+.surface .trip i {flex:1;height:1px;background:var(--copper)}
+.surface .trip+strong {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.surface .decision {display:flex;align-items:center;gap:8px;margin-top:16px;color:#f3b98e;font-size:.83rem}
+.surface .decision:before {content:'';border:1px solid;border-radius:50%;width:6px;height:6px}
+.surface .cc-room a {min-height:38px}
+.surface .load-review summary {font-size:.85rem;min-height:42px}
+.surface .cc-workflow:has(.load-review[open]) {box-shadow:inset 3px 0 var(--copper)}
+@media(max-width:740px) {
+  .surface .space-stage {padding:6px 10px 18px}
+  .surface .cc-heading {padding-bottom:11px}
+  .surface .cc-metrics dt {font-size:.71rem}
+  .surface .cc-room .trip {padding-top:53px;max-width:305px}
+  .surface .command-center .cc-panel {padding:12px}
+  .surface .fleet-table table {font-size:.75rem}
+  .surface .fleet-table :is(th,td) {padding:7px 3px}
+  .surface .cc-heading>span {max-width:5.5em}
+}
+@media(max-width:380px){
+  .surface .space-stage {padding-inline:5px}
+  .surface .cc-main {padding-inline:6px}
+  .surface .command-center .cc-panel {padding:9px}
+}

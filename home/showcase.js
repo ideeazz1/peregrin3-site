@@ -91,10 +91,34 @@ function freight(){
   return t('<h3>Delivery · Dallas</h3>','<h3>Entrega · Dallas</h3>')+row(t('Load','Carga'),t('T-17 · Waco to Dallas','T-17 · Waco a Dallas'))+row(t('Billing','Facturación'),s.billed?t('Ready to invoice','Lista para facturar'):t('On hold','En espera'))+
     (s.billed?ok(t('The signed receipt and $425 shipper rate are together in the billing queue.','Facturación recibió el comprobante firmado y la tarifa de $425.'))+group(act(t('Restart broker story','Reiniciar ejemplo'),'restart')):check('receipt',t('Attach the sample signed delivery receipt.','Adjuntar comprobante firmado de ejemplo.'))+group(act(t('Queue for billing','Pasar a facturación'),'invoice')))+note(t('This example does not send an invoice.','No se envía una factura real.'));
 }
+// These readouts derive from the exercise, including edits, undo and restart.
+function dispatchBoard(){
+  const status=state.billed?t('Ready to invoice','Lista para facturar'):
+    state.booked?t('Booked','Reservado'):state.matched?t('Match found','Compatible'):t('3 trucks to check','3 camiones por revisar');
+  return `<div class="dispatch-board" data-assigned="${state.booked}" data-delivered="${state.billed}">
+    <div class="skyline" style="background-image:url('${assets}waco-dallas.svg')">
+      <div class="lane"><i></i></div>
+      <strong>${state.matched?'T-17':'I-35'}</strong>
+    </div>
+    <div class="readout"><b>Waco</b><span>${status}</span><b>Dallas</b></div>
+  </div>`;
+}
+function inventoryBoard(){
+  const listed=Number(!state.sold)+Number(state.published);
+  const file=state.submitted?t('Sent','Enviada'):state.credit?t('Report ready','Con informe'):
+    state.applied?t('On file','Recibida'):'—';
+  return `<div class="inventory-board">
+    <div>${t('In stock','En lote')}<b>${Number(!state.sold)+Number(state.lookup)}</b></div>
+    <div>${t('Online','En línea')}<b>${listed}</b></div>
+    <div>${t('Application','Solicitud')}<b>${file}</b></div>
+  </div>`;
+}
 const examples={broker:freight,dealer};
+const readouts={broker:dispatchBoard,dealer:inventoryBoard};
 function render(){
   $('choices').innerHTML=stories[mode].steps.map(([title,desc],i)=>'<button data-step="'+i+'" aria-pressed="'+(step===i)+'">'+title+(step===i?'<small>'+desc+'</small>':'')+'</button>').join('');
-  $('screen').innerHTML=examples[stories[mode].id]();
+  const id=stories[mode].id;
+  $('screen').innerHTML=(readouts[id]?.()||'')+examples[id]();
 }
 function reveal(){
   const panel=root.querySelector('.example');

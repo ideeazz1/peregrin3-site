@@ -65,7 +65,16 @@ def verify(browser, url):
                 size = "mobile" if width == 390 else "desktop"
                 save_capture(page, f"{code}-{size}.webp")
                 save_capture(page, f"{code}-{size}-full.webp", True)
+            assert not page.locator(".fleet-demo").evaluate("d => d.open")
             page.locator(".fleet-demo > summary").click()
+            assert page.locator(".fleet-meter i").count() == 24
+            assert page.locator(".fleet-meter .occupied").count() == 18
+            assert page.locator(".instrument [data-record]").count() == 4
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            for beat in range(4):
+                page.locator(f'.instrument [data-record="{beat}"]').press("Enter")
+                assert page.locator(f'.instrument [data-line="{beat}"]').get_attribute("aria-hidden") == "false"
+            assert page.locator(".workflow-path.booked").count() == 0
             if width in [390, 1440]:
                 frame = page.locator(".space-stage").screenshot(animations="disabled")
                 Image.open(BytesIO(frame)).save(REVIEW / f"{code}-{size}-dashboard.webp", quality=90, method=5)
@@ -88,12 +97,17 @@ def verify(browser, url):
                 link.click()
                 assert link.get_attribute("aria-current") == "true"
                 assert page.locator(".cc-panel:visible").count() == (4 if key == "overview" else 1)
-            page.locator(".load-review summary").click()
+            page.locator('[data-truck="08"]').click()
+            page.locator(".inspect-load").press("Enter")
+            assert page.locator('.load-review').evaluate("d => d.open")
+            assert page.locator('[data-truck="17"]').get_attribute("aria-pressed") == "true"
+            assert page.locator(".workflow-path.booked").count() == 0
             for booked in [True, False]:
                 page.locator(".confirm-load").click()
                 state = "data-booked" if booked else "data-pending"
                 pickup = page.locator("[data-pickup]")
                 assert pickup.inner_text() == pickup.get_attribute(state)
+                assert page.locator(".decision").inner_text() == (("Confirmed" if booked else "Review needed") if code == "en" else ("Confirmada" if booked else "Por revisar"))
             page.locator(".load-review summary").click()
             for selector, tone in [("#build", "carbon"), ("#industries", "mist"), ("body", "sand")]:
                 page.locator(selector).evaluate("el => window.scrollTo(0, el === document.body ? 0 : scrollY + el.getBoundingClientRect().top - 12)")
@@ -105,6 +119,17 @@ def verify(browser, url):
             for cap in caps.all():
                 cap.locator("summary").click()
                 assert cap.locator("p").is_visible()
+                key = cap.get_attribute("id").split("-")[1]
+                page.wait_for_selector(f'[data-node="{key}"][aria-pressed="true"]')
+            for node in page.locator("[data-node]").all():
+                node.press("Enter")
+                assert page.locator("#" + node.get_attribute("aria-controls")).evaluate("d => d.open")
+                assert page.inner_text(".dispatch-example span") == node.get_attribute("data-example")
+                assert page.locator(".signal").first.evaluate("p => getComputedStyle(p).animationName") == "none"
+            for topic in page.locator(".project-pages summary").all()[1:]:
+                topic.click()
+                assert page.locator(".project-pages .entry:visible").count() == 1
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.locator(".myth-collection > summary").click()
             assert page.locator(".myths details").count() == 7
             for i in [1, 0]:
