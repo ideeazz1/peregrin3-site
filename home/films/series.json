@@ -1,0 +1,248 @@
+{
+  "starts": [
+    0,
+    4,
+    9,
+    12,
+    15,
+    18,
+    22,
+    28
+  ],
+  "en": {
+    "action": "See it in action",
+    "ad": [
+      "A database for your business.",
+      "5 automations.",
+      "1-hour on-site consultation."
+    ],
+    "free": "FREE",
+    "invite": "Request your free session with Ivan.",
+    "items": [
+      {
+        "id": "broker",
+        "name": "Logistics broker",
+        "title": "The empty trip home",
+        "image": "dispatch-yard",
+        "day": "Tuesday",
+        "quote": "“He just left Waco.<br>Empty?”",
+        "context": "A shipper needs a truck at three. Your carrier just left for Dallas without a load.",
+        "rewind": "Before Luis leaves",
+        "fix": "Catch the pickup <br>while he’s in town.",
+        "alert": 2,
+        "messages": [
+          [
+            "Shipper · 1:08 PM",
+            "Can you cover Waco to Dallas at 3? Dry van. $425."
+          ],
+          [
+            "Carrier · 1:54 PM",
+            "Luis just unloaded in Waco. Headed to Dallas."
+          ],
+          [
+            "Dispatch board · 1:54 PM",
+            "Truck T-17 matches the pickup. Luis is free at 2."
+          ],
+          [
+            "Broker · 1:55 PM",
+            "Hold on, Luis. Let me confirm that load before you leave."
+          ]
+        ],
+        "shop": "Rio Freight",
+        "question": "Could you catch the load before the driver heads home?",
+        "setup": "Check the request against available trucks. See why one fits, confirm the details with both sides and follow the load through delivery.",
+        "steps": [
+          [
+            "Find a truck",
+            "Compare your shipper’s request with the carriers you already work with. Check location, trailer and pickup time."
+          ],
+          [
+            "Check the rate",
+            "See what is left after the carrier rate. Confirm the pickup and delivery window before booking."
+          ],
+          [
+            "Book the load",
+            "Keep the agreed terms and contacts together. Make the change visible to dispatch and billing."
+          ],
+          [
+            "Close out",
+            "Collect the signed delivery receipt before putting the shipment in the billing queue."
+          ]
+        ]
+      },
+      {
+        "id": "dealer",
+        "name": "Auto dealership",
+        "title": "The truck that sold yesterday",
+        "image": "lot",
+        "day": "Saturday",
+        "quote": "“We drove an hour.<br>You sold it yesterday?”",
+        "context": "The Tacoma sold last night. This morning, your website still says it’s available.",
+        "rewind": "Back to Friday",
+        "fix": "Update the listing <br>when the truck sells.",
+        "alert": 1,
+        "messages": [
+          [
+            "Sales desk · Friday, 5:42 PM",
+            "The Tacoma just sold. Stock T-218."
+          ],
+          [
+            "Inventory · 5:42 PM",
+            "T-218 marked sold. Website listing removed."
+          ],
+          [
+            "Customer · Saturday, 9:12 AM",
+            "I saved that Tacoma. Is it still there?"
+          ],
+          [
+            "Sales desk · 9:13 AM",
+            "It sold last night. Let me send you another one before you drive over."
+          ]
+        ],
+        "shop": "Rio Auto Sales",
+        "question": "What if the listing changed the moment you sold the truck?",
+        "setup": "Mark the Tacoma sold below. Then try adding another vehicle and taking a buyer from the online listing to a lender.",
+        "steps": [
+          [
+            "Mark sold",
+            "When the sale is final, the public inventory should change with it. Keep the deal on file for your staff."
+          ],
+          [
+            "Add a vehicle",
+            "Start with the VIN. Fill in the details it identifies, then verify the mileage, trim and condition at the lot."
+          ],
+          [
+            "Publish photos",
+            "Set the asking price and choose a photo. The listing uses the same stock record your salespeople see."
+          ],
+          [
+            "Start financing",
+            "The buyer chooses the vehicle online. Their application follows that vehicle to the finance desk."
+          ],
+          [
+            "Send to lender",
+            "Review the buyer’s permission and the application before any credit request or lender submission."
+          ]
+        ]
+      }
+    ]
+  },
+  "es": {
+    "action": "En acción",
+    "ad": [
+      "Una base de datos a medida.",
+      "5 automatizaciones.",
+      "1 hora de consulta en tu negocio."
+    ],
+    "free": "GRATIS",
+    "invite": "Solicita tu consulta con Ivan.",
+    "items": [
+      {
+        "id": "broker",
+        "name": "Logística",
+        "title": "El regreso sin carga",
+        "image": "dispatch-yard",
+        "day": "Martes",
+        "quote": "«¿Ya salió de Waco?<br>¿Sin carga?»",
+        "context": "Un cliente necesita un camión a las tres. El tuyo acaba de salir vacío rumbo a Dallas.",
+        "rewind": "Antes de que salga Luis",
+        "fix": "Hay una carga <br>en su ruta.",
+        "alert": 2,
+        "messages": [
+          [
+            "Cliente · 1:08 p. m.",
+            "¿Tienes caja seca de Waco a Dallas a las 3? Pago $425."
+          ],
+          [
+            "Transportista · 1:54 p. m.",
+            "Luis ya descargó en Waco. Regresa a Dallas."
+          ],
+          [
+            "Despacho · 1:54 p. m.",
+            "El T-17 cubre esa ruta. Luis queda libre a las 2."
+          ],
+          [
+            "Agente · 1:55 p. m.",
+            "Espera, Luis. Déjame confirmar esa carga antes de que salgas."
+          ]
+        ],
+        "shop": "Rio Freight",
+        "question": "¿Y si encuentras la carga antes de que el camión regrese vacío?",
+        "setup": "Compara la solicitud con los camiones disponibles, confirma los detalles con ambas partes y sigue la carga hasta la entrega.",
+        "steps": [
+          [
+            "Buscar camión",
+            "Compara la ubicación, el tipo de remolque y el horario de recogida con las opciones de tus transportistas."
+          ],
+          [
+            "Revisar tarifa",
+            "Calcula la diferencia entre las tarifas y confirma los horarios antes de reservar."
+          ],
+          [
+            "Reservar carga",
+            "Guarda las condiciones acordadas y compártelas con despacho y facturación."
+          ],
+          [
+            "Cerrar entrega",
+            "Reúne el comprobante firmado antes de pasar la carga a facturación."
+          ]
+        ]
+      },
+      {
+        "id": "dealer",
+        "name": "Venta de autos",
+        "title": "La camioneta de ayer",
+        "image": "lot",
+        "day": "Sábado",
+        "quote": "«Manejamos una hora.<br>¿La vendieron ayer?»",
+        "context": "La Tacoma se vendió anoche. Esta mañana todavía aparece en tu página.",
+        "rewind": "Volvamos al viernes",
+        "fix": "Al vender el auto, <br>se retira el anuncio.",
+        "alert": 1,
+        "messages": [
+          [
+            "Ventas · Viernes, 5:42 p. m.",
+            "Se vendió la Tacoma. Unidad T-218."
+          ],
+          [
+            "Inventario · 5:42 p. m.",
+            "T-218 vendida. Anuncio retirado del sitio."
+          ],
+          [
+            "Cliente · Sábado, 9:12 a. m.",
+            "Guardé el anuncio de la Tacoma. ¿Sigue disponible?"
+          ],
+          [
+            "Ventas · 9:13 a. m.",
+            "Se vendió anoche. Te envío otra opción antes de que vengas."
+          ]
+        ],
+        "shop": "Rio Auto Sales",
+        "question": "¿Y si el anuncio se retirara en cuanto vendes la camioneta?",
+        "setup": "Marca la Tacoma como vendida. Luego agrega otro vehículo y simula una solicitud de financiamiento.",
+        "steps": [
+          [
+            "Registrar venta",
+            "Al cerrar la venta, retira el anuncio y conserva el registro para tu equipo."
+          ],
+          [
+            "Agregar vehículo",
+            "Consulta el VIN y verifica el kilometraje, la versión y el estado del vehículo."
+          ],
+          [
+            "Publicar fotos",
+            "La agencia y la página web comparten el precio y las fotos del mismo vehículo."
+          ],
+          [
+            "Iniciar solicitud",
+            "El comprador elige el vehículo en línea y su solicitud llega al equipo de financiamiento."
+          ],
+          [
+            "Enviar al banco",
+            "Revisa la autorización del comprador y la solicitud antes de consultar su crédito o enviar los datos."
+          ]
+        ]
+      }
+    ]
+  }
+}

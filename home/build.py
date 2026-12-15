@@ -7,6 +7,7 @@ LIVE = "https://peregrin3.com"
 EMAIL = "mailto:ivan@ivanadiaz.com?subject="
 from spaces import capabilities, spaces
 from command_center import dashboard
+from showcase import showcase
 
 cases = [
     (("Tax & multiservice", "Impuestos y multiservicios"), ("One tax return. A much bigger picture.", "Una declaración cuenta solo parte de la historia."),
@@ -124,12 +125,15 @@ def render(spanish, space=None):
         t("The signed change meets the original quote.", "El cambio firmado se vincula con la cotización."),
         t("Your teammate knows what to invoice.", "Tu compañero sabe qué facturar.")
     ]
-    database_request = mail(("Request my free business database and one-hour session", "Solicitud de mi base de datos gratuita y sesión de una hora"))
+    head = head.replace("</head>", f'<link rel="stylesheet" href="{prefix}home/showcase.css"><script defer src="{prefix}home/showcase.js"></script></head>')
+    database_request = mail(("Request my free business database, 5 automations and 1-hour on-site consultation", "Solicitud gratuita de base de datos, 5 automatizaciones y consulta de una hora en mi negocio"))
     hero = f'''<main id="main"><section class="platform-hero wrap">
       <div class="promise"><h1>{t("One connected platform.","Una plataforma conectada.")} <em>{t("Built around your business.","A la medida de tu negocio.")}</em></h1>
-      <div class="hero-offer"><p>{t("Start with a free database for your business. Learn to use it in a one-hour session with Ivan.","Empieza con una base de datos gratuita para tu negocio. Aprende a usarla en una sesión de una hora con Ivan.")}</p>
-      {cta(database_request,t("Request my free database","Solicitar mi base de datos gratis"),"button dark")}</div></div>
-      <div class="space-stage denim-stage">{dashboard(t, login, mark)}</div>
+      <div class="hero-offer"><p>{t("A custom database, 5 automations and a 1-hour on-site consultation. All free.","Una base de datos a medida, 5 automatizaciones y una hora de consulta en tu negocio. Todo gratis.")}</p>
+      {cta(database_request,t("Get the free offer","Solicitar la oferta gratuita"),"button dark")}</div></div>
+      {showcase(t, lang, prefix)}
+      <details class="fleet-demo"><summary>{t("Explore the full fleet dashboard","Explorar el panel completo de la flota")}</summary>
+      <div class="space-stage denim-stage">{dashboard(t, login, mark)}</div></details>
       <details class="handoff-demo"><summary>{t("Watch a five-second handoff","Ver el traspaso en cinco segundos")}</summary><figure class="platform-film"><video playsinline muted preload="none" data-src="{a}platform-handoff.mp4" poster="{a}platform-studio.webp" aria-hidden="true"></video>
       <div class="film-titles" aria-hidden="true"><small>{t("Illustrative film · The order change","Ejemplo ilustrativo · El cambio de pedido")}</small>{''.join(f'<strong data-beat{"" if i==2 else " hidden"}>{beat}</strong>' for i,beat in enumerate(beats))}</div>
       <button class="film-control" hidden type="button" data-play="{t('Play film','Reproducir video')}" data-pause="{t('Pause film','Pausar video')}" data-replay="{t('Replay film','Volver a ver')}">▶</button>
@@ -152,7 +156,7 @@ def render(spanish, space=None):
 '''
     work = f'''<section class="section wrap" id="fleet">{label(t('Selected work','Proyectos realizados'))}<h2>{t("See what we've built.","Conoce lo que hemos creado.")}</h2><div class="products">{''.join(f'<a class="product" href="{LIVE}/{key}/"><img loading="lazy" width="1050" height="665" src="{a}{key}.webp" alt="{t("Screenshot of","Captura de")} {name}"><div><small>{local(category)}</small><h3>{name} <span aria-hidden="true">↗</span></h3><p>{local(summary)}</p></div></a>' for key,name,category,summary in products)}</div></section>
 '''
-    architect = f'''<section data-header-tone="sand" class="sand-section" id="architect"><div class="wrap section architect"><img src="{a}ivan.webp" loading="lazy" width="230" height="250" alt="Ivan A. Diaz"><div>{label(t('Your systems architect','Tu arquitecto de sistemas'))}<h2>{t('Build it with Ivan.','Constrúyelo con Ivan.')}</h2><p>{t('Bring a sketch, a stubborn process or a question. Ivan mentors you through the choices and builds alongside you, from the first working screen to an implementation plan that fits your business.', 'Trae un boceto, un proceso que se atora o una pregunta. Ivan te orienta y construye contigo, desde la primera pantalla funcional hasta un plan de implementación pensado para tu negocio.')}</p><details class="starter"><summary>{t("Explore the starter offer","Conoce la oferta inicial")}</summary><p>{t("A database tailored to your business, five automated workflows and a one-hour hands-on session with Ivan. Discuss scope and availability when you get in touch.","Una base de datos a medida, cinco flujos automatizados y una sesión práctica de una hora con Ivan. Consulta el alcance y la disponibilidad al contactarnos.")}</p></details>{cta(contact,t("Let's build together.","Construyamos juntos."),'button dark')}</div></div></section>
+    architect = f'''<section data-header-tone="sand" class="sand-section" id="architect"><div class="wrap section architect"><img class="offer-logo" src="{a}peregrin3-p-copper.svg" loading="lazy" width="230" height="230" alt="Peregrin3"><div>{label(t("Build with Ivan","Crea con Ivan"))}<h2>{t("A database, 5 automations and a 1-hour on-site consultation. FREE.","Una base de datos, 5 automatizaciones y una hora de consulta en tu negocio. GRATIS.")}</h2><p>{t("Show me one task your team keeps doing by hand. We’ll start there.","Muéstrame una tarea que tu equipo sigue haciendo a mano. Empecemos por ahí.")}</p>{cta(database_request,t("Request my free consultation","Solicitar mi consulta gratuita"),'button dark')}</div></div></section>
 '''
     return head + hero + platform + industry + room + work + compare + architect + foot
 
