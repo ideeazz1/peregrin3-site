@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Peregrin3 · Review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f0eb;color:#fff;font:15px system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column}
+nav{display:flex;align-items:center;gap:8px;padding:9px 3vw;background:#171b1e}
+b{margin-right:auto;font-size:17px;letter-spacing:-.4px}
+button,select{color:white;background:#23272b;font:inherit;padding:7px 14px;border:1px solid #626466;border-radius:5px;min-height:40px;cursor:pointer}
+button[aria-pressed=true]{background:#d99065;color:#171b1e;border-color:#d99065;font-weight:600}
+iframe{width:100%;flex:1;border:0;min-height:0}
+#notice{position:absolute;top:45%;width:100%;text-align:center;color:#23272b}
+@media(max-width:660px){b{display:none}nav{gap:5px;padding:6px}button,select{padding:6px;font-size:14px}select{flex:1;min-width:0}}
+</style>
+</head>
+<body>
+<nav aria-label="Compare the two snapshots">
+<b>Peregrin3 &nbsp; / &nbsp; Design review</b>
+<button data-version="before" aria-pressed="false">Before</button>
+<button data-version="after" aria-pressed="true">After</button>
+<select id="section" aria-label="Section">
+<option value="top">Homepage</option>
+<option value="broker">Logistics</option>
+<option value="dealer">Dealership</option>
+<option value="build" selected>Platform</option>
+<option value="aerie">Client Room</option>
+<option value="industries">Industries</option>
+<option value="fleet">Our work</option>
+</select>
+<button id="language">ES</button>
+</nav>
+<div id="notice" role="status">Opening the GitHub snapshot…</div>
+<iframe title="Peregrin3 homepage"></iframe>
+<script>
+(() => {
+  const versions = {before:'cdcd39039000a76eeed160dbcc6ec5c767149d89', after:'3fabc9d02847e5f5292a714e22c589c90b3fe446'};
+  const frame=document.querySelector('iframe'), select=document.querySelector('select');
+  const notice=document.querySelector('#notice'), language=document.querySelector('#language');
+  const cache=new Map();
+  let version='after', lang='en', request=0;
+  async function read(url) {
+    if(!cache.has(url)) cache.set(url,fetch(url).then(r=>{
+      if(!r.ok) throw new Error(r.status+' '+url);
+      return r.text();
+    }));
+    return cache.get(url);
+  }
+  async function snapshot(ref,locale) {
+    const root='https://raw.githubusercontent.com/ideeazz1/peregrin3-site/'+ref+'/';
+    const file=locale==='es'?'es/index.html':'index.html';
+    const html=(await read(root+file)).replaceAll(locale==='es'?'../home/':'./home/',root+'home/');
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    const scripts=[...doc.querySelectorAll('script[src]')];
+    await Promise.all([...doc.querySelectorAll('link[rel="stylesheet"]')].map(async link=>{
+      const style=doc.createElement('style');
+      style.textContent=(await read(link.href)).replaceAll('url(assets/','url('+root+'home/assets/');
+      link.replaceWith(style);
+    }));
+    const code=await Promise.all(scripts.map(s=>read(s.src)));
+    scripts.forEach(s=>s.remove());
+    for(const source of code) {
+      const tag=doc.createElement('script');
+      tag.textContent=source;
+      doc.body.append(tag);
+    }
+    return '<!doctype html>'+doc.documentElement.outerHTML;
+  }
+  function jump() {
+    const doc=frame.contentDocument;
+    if(!doc?.querySelector('#screen h3')) return;
+    let target=select.value;
+    if(target==='broker'||target==='dealer') {
+      doc.querySelector('[data-story="'+(target==='dealer'?1:0)+'"]').click();
+      target='how';
+    }
+    const node=doc.getElementById(target);
+    const offset=target==='top'?0:doc.querySelector('header').offsetHeight;
+    if(node) frame.contentWindow.scrollTo({top:node.getBoundingClientRect().top+frame.contentWindow.scrollY-offset,behavior:'instant'});
+  }
+  async function show(){
+    const id=++request;
+    notice.hidden=false;
+    frame.style.visibility='hidden';
+    document.querySelectorAll('[data-version]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.version===version));
+    language.textContent=lang==='en'?'ES':'EN';
+    try {
+      const page=await snapshot(versions[version],lang);
+      if(id!==request) return;
+      frame.onload=async()=>{
+        const doc=frame.contentDocument;
+        if(!doc.querySelector('#screen h3')) return;
+        doc.querySelector('.language').onclick=e=>{e.preventDefault();language.click()};
+        for(const link of doc.querySelectorAll('a[href]')){
+          const path=link.getAttribute('href');
+          if(path.startsWith('#')){
+            link.addEventListener('click',event=>{
+              event.preventDefault();
+              doc.getElementById(path.slice(1))?.scrollIntoView({behavior:'instant'});
+            });
+          }else if(!link.matches('.language,#download')){
+            if(!/^(https?:|mailto:)/.test(path))link.href=new URL(path,'https://peregrin3.com/'+(lang==='es'?'es/':''));
+            link.target='_blank';link.rel='noopener';
+          }
+        }
+        await doc.fonts.ready;
+        if(id!==request) return;
+        jump();
+        notice.hidden=true;
+        frame.style.visibility='visible';
+      };
+      frame.srcdoc=page;
+    }catch(e){notice.textContent='Unable to open GitHub. Please reload or use the screenshot comparison.';console.error(e)}
+  }
+  document.querySelectorAll('[data-version]').forEach(btn=>btn.onclick=()=>{
+    if(version!==btn.dataset.version){version=btn.dataset.version;show()}
+  });
+  language.onclick=()=>{lang=lang==='en'?'es':'en';show()};
+  select.onchange=jump;
+  show();
+})();
+</script>
+</body></html>
