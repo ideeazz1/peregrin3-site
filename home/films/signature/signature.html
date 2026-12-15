@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Peregrin3 · Video signature</title>
+<style>
+@font-face{font-family:Manrope;src:url(manrope.ttf);font-weight:200 800}
+body{margin:0;background:#0B1118;overflow:hidden}
+#frame{position:absolute;left:50%;top:50%;width:1080px;height:1080px;transform:translate(-50%,-50%) scale(var(--size,1));}
+#signature{box-sizing:border-box}
+#signature{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0B1118;padding-bottom:62px}
+#signature svg{width:474px;height:474px;display:block}
+#url{font:550 72px/1.25 Manrope;letter-spacing:-.035em;color:#EDF5FA;margin-top:48px}
+
+</style>
+<div id="frame">
+<div id="signature" class="clip" data-start="0" data-duration="3" data-track-index="2">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Peregrin3 — P and falcon">
+  <g transform="translate(52 12) scale(0.92)">
+    <path id="ink" d="M 40 160 C 100 130, 175 100, 170 55 C 166 20, 120 12, 96 34 C 78 50, 76 90, 78 130 C 80 165, 86 190, 104 210" fill="none" stroke="#EDF5FA" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="falcon" transform="translate(104 210) rotate(48) scale(1.4) translate(26 0)">
+      <path d="M46 2 L40 -2 C36 -8 28 -10 20 -8 C6 -6 -10 -14 -40 -30 C-24 -12 -18 -6 -22 0 L-40 4 L-20 8 C-6 10 10 10 22 8 C32 6 40 6 46 2 Z" fill="#D99065"/>
+      <circle cx="32" cy="-1" r="2.6" fill="#0B1118"/>
+    </g>
+  </g>
+</svg>
+<div id="url">peregrin3.com</div>
+</div>
+</div>
+<script src="gsap.min.js"></script>
+<script>
+const tl=gsap.timeline({paused:true});
+function enter(s,t,d=.6,p={y:25},stagger=0){tl.from(s,{...p,opacity:0,duration:d,stagger,ease:'power3.out'},t)}
+// Trace the site's original P with its copper falcon. Land at the SVG's exact pose.
+const ink=document.getElementById('ink'), bird=document.getElementById('falcon');
+const pathLengthP=ink.getTotalLength(), hand={p:0};
+function drawSignature(){
+  const p=hand.p,d=p*pathLengthP,a=ink.getPointAtLength(d);
+  const b=ink.getPointAtLength(Math.max(0,d-2)),c=ink.getPointAtLength(Math.min(pathLengthP,d+2));
+  const angle=Math.atan2(c.y-b.y,c.x-b.x)*180/Math.PI;
+  const blend=gsap.utils.clamp(0,1,(p-.9)*10);
+  ink.style.strokeDasharray=pathLengthP+' '+(pathLengthP+2);
+  ink.style.strokeDashoffset=pathLengthP-d;
+  bird.setAttribute('transform','translate('+a.x+' '+a.y+') rotate('+(angle+(48-angle)*blend)+') scale('+(1.02+.38*p)+') translate(26 0)');
+}
+drawSignature();
+tl.from('#signature',{opacity:0,duration:.42,ease:'sine.inOut'},0);
+tl.from('#signature svg',{opacity:0,duration:.18,ease:'sine.out'},0.28);
+tl.to(hand,{p:1,duration:1.22,ease:'sine.inOut',onUpdate:drawSignature},0.32);
+enter('#url',0.92,.66,{y:20});
+
+tl.to({},{duration:3},0);
+function fit(){document.getElementById('frame').style.setProperty('--size',Math.min(innerWidth,innerHeight)/1080)}
+fit(); addEventListener('resize',fit);
+window.seekSignature=seconds=>{tl.pause().time(Math.min(3,Math.max(0,seconds)),false)};
+document.fonts.ready.then(()=>{if(window===parent&&!location.search.includes('capture'))tl.play()});
+</script></html>

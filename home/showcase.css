@@ -135,6 +135,53 @@ video{width:100%;height:100%;object-fit:contain;display:block;background:#1e2529
  .auction-channels{gap:14px}
  .auction-channels button{font-size:.87rem;padding:9px}
 }
+/* A client’s case file doubles as the activity history. */
+.showcase .choose:has(button:nth-child(4)){max-width:none;gap:15px}
+.showcase .choose:has(button:nth-child(4)) button{gap:9px}
+.showcase .choose:has(button:nth-child(4)) img{width:59px;height:42px}
+.showcase .choose:has(button:nth-child(4)) small{font-size:.79rem;line-height:1.25}
+@media(min-width:721px) and (max-width:1280px){
+ .showcase .choose:has(button:nth-child(4)) small{display:none}
+ .showcase .choose:has(button:nth-child(4)) button{font-size:1.03rem}
+}
+@media(min-width:721px) and (max-width:1000px){
+ .showcase .choose:has(button:nth-child(4)) img{display:none}
+ .showcase .choose:has(button:nth-child(4)) button{text-align:center;font-size:.92rem}
+}
+@media(max-width:720px){
+ .showcase .choose:has(button:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 7px}
+ .showcase .choose:has(button:nth-child(4)) button{min-height:49px;flex-direction:row;padding:6px 2px;gap:7px;text-align:left;font-size:clamp(.8rem,3.35vw,.99rem)}
+ .showcase .choose:has(button:nth-child(4)) img{width:clamp(35px,10vw,55px);height:32px}
+ .showcase .chapters button{white-space:nowrap;width:auto;flex:1 0 auto}
+}
+.case-name,.case-invoice .row,.case-inboxes section>div,.case-months{display:flex;align-items:center;justify-content:space-between}
+.case-name{background:#20343c;color:#f8f0e2;border-radius:6px;gap:10px;padding:13px 16px;margin-bottom:18px;font-size:.94rem}
+.case-name b{color:#f6b683;text-align:right;font-size:.89rem}
+.client-case .buttons{margin:18px 0 9px}
+.client-case h3{font-size:clamp(1.3rem,2.4vw,1.85rem)}
+.client-case .row{padding-block:12px;overflow-wrap:anywhere}
+.case-inboxes,.case-file{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 10px}
+.case-inboxes section,.case-invoice,.case-file{background:#faf7ee;border-radius:7px;border:1px solid #ded9ce;padding:17px;overflow-wrap:anywhere}
+.case-inboxes section>div{gap:10px;margin-top:10px;justify-content:flex-start;border-top:1px solid #ddd6cc;padding-top:10px;font-size:.95rem}
+.case-inboxes small,.case-file dt,.case-invoice small{display:block;font-size:.84rem;color:#626362}
+.case-inboxes i{font:630 .75rem Inter;letter-spacing:.04em;color:#913e20;display:grid;place-items:center;background:#f3dfce;width:42px;flex:none;height:48px;clip-path:polygon(0 0,75% 0,100% 23%,100% 100%,0 100%)}
+.case-inboxes section:first-child i{color:#21564e;background:#cde2db}
+.case-file dd{margin:1px 0;font-size:.97rem;font-weight:560}
+.case-update{border-left:3px solid #357369;background:#f1f6f4;border-radius:0 6px 6px 0;padding:15px;margin:14px 0;line-height:1.48}
+.case-update b{display:block;font-size:.85rem;color:#20574f;margin-bottom:6px}
+.case-invoice{margin-block:17px}
+.case-invoice>b{display:block;font:560 1.35rem Outfit;margin-top:8px}
+.case-invoice strong{display:block;margin:6px 0;font-size:.94rem;color:#964827}
+.case-months{gap:5px;margin-top:13px;flex-wrap:wrap}
+.case-months button{flex:auto;font-size:.91rem;padding:12px 6px;text-align:center;border:1px solid var(--rule);border-radius:6px}
+.case-months [aria-pressed=true]{background:#20574f;color:white}
+@media(max-width:960px){
+ .case-inboxes,.case-file{grid-template-columns:1fr}
+ .case-inboxes section,.case-invoice,.case-file{padding:12px}
+ .case-name,.case-name b{font-size:.82rem}
+ .case-name{padding:10px}
+ .case-months button{flex:1 0 40%}
+}
 .architect>img.offer-logo{aspect-ratio:1;height:auto;background:transparent;object-fit:contain}
 .fleet-demo>summary{text-align:center;color:#824727;cursor:pointer;padding:12px 0;font-weight:600}
 .fleet-demo[open] summary{margin-bottom:12px}

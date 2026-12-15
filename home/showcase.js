@@ -199,7 +199,102 @@ function advanceAuction(action,channel){
     step=action==='attach-photos'?3:s.phase;
   }
 }
-const examples={broker:freight,dealer,auction};
+// All source documents, replies, and permissions are fictional. No network access.
+function cpa(){
+  const story=stories[mode],s=state;
+  const {name,email,address,dob,code,total,invoice}=story.client;
+  const head=label=>'<h3>'+label+'</h3>';
+  const next=(label,a)=>group(act(label,a));
+  const to=i=>next(story.steps[i][0],String(i));
+  const alert=(from,line)=>'<div class="case-update"><b>'+from+'</b><span>'+line+'</span></div>';
+  const update=i=>alert(...story.messages[i]);
+  const sent=note(t('Sample client file. Nothing leaves this demo.','Expediente de ejemplo. Nada se envía fuera de esta demostración.'));
+  const docs=[
+    ['ID',t('ID photo','Foto del ID'),t('Identity','Identidad'),'JPG'],
+    ['W-2',t('Wage statement','Salarios'),t('Wages','Salarios'),'PDF'],
+    ['1099-INT',t('Interest statement','Intereses'),t('Interest','Intereses'),'PDF']
+  ];
+  const status=[t('New','Nuevo'),t('Sorted','Clasificado'),s.exported?t('With preparer','En el programa'):t('Reviewed','Revisado'),t('Processed','Procesado')];
+  const topics=[['books',t('Bookkeeping','Contabilidad')],['notary',t('Notary','Notaría')],['title',t('Title services','Títulos')]];
+  const months=t(['January','April','July','October'],['Enero','Abril','Julio','Octubre']);
+  const tips=t([
+    'Start a mileage log for your business trips.',
+    'Keep a folder for each month’s business receipts.',
+    'Match your receipts to your bank statements.',
+    'Check that your contact details are up to date before year-end.'
+  ],[
+    'Anota el kilometraje de los viajes de tu negocio.',
+    'Guarda los recibos del negocio en una carpeta por mes.',
+    'Compara tus recibos con tus estados de cuenta.',
+    'Actualiza tus datos de contacto antes de fin de año.'
+  ]);
+  function content(){
+    if(step>(s.phase===3?4:s.phase))return head(t('Finish this step first','Completa este paso primero'))+
+      '<p>'+story.steps[s.phase][1]+'</p>'+to(s.phase);
+    if(step===0){
+      const inbox=(title,items)=>'<section><b>'+title+'</b>'+items.map(([id,label,,type])=>
+        '<div><i>'+type+'</i><span>'+label+'<small>'+id+' · '+name+'</small></span></div>').join('')+'</section>';
+      return head(t('“Did you get my W-2?”','«¿Recibieron mi W-2?»'))+
+        '<div class="case-inboxes">'+inbox(t('Text message','Mensaje de texto'),docs.slice(0,1))+inbox(t('Email attachments','Adjuntos del correo'),docs.slice(1))+'</div>'+
+        (s.phase?to(1):next(t('Collect and sort 3 files','Recibir y clasificar 3 archivos'),'collect'));
+    }
+    if(step===1)return head(t('Client record','Ficha del cliente'))+
+      '<dl class="case-file">'+[[t('Name','Nombre'),name],[t('Date of birth','Nacimiento'),dob],[t('Email','Correo'),email],[t('Address','Domicilio'),address]].map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('')+'</dl>'+
+      docs.map(([id,,category,type])=>row(id+' · '+type,category)).join('')+update(0)+
+      (s.phase>1?to(2):next(t('Confirm client and documents','Confirmar cliente y documentos'),'review-file'));
+    if(step===2)return head(t('Tax software connection','Conexión al programa fiscal'))+
+      row(t('Reviewed record','Ficha revisada'),name+' · '+code)+
+      row(t('Documents','Documentos'),'ID · W-2 · 1099-INT')+
+      row(t('API status','Estado de la API'),s.phase>=3?t('Confirmed','Confirmado'):s.exported?t('Waiting for confirmation','En espera de confirmación'):t('Ready to export','Listo para exportar'))+
+      (s.exported?update(1):'')+
+      (s.phase>=3?to(3):s.exported?next(t('Simulate processing confirmation','Simular confirmación del programa'),'acknowledge'):next(t('Export via sample API','Exportar por API de ejemplo'),'export-file'))+
+      note(t('A real connection depends on the tax software and the office’s permissions.','La conexión real depende del programa y los permisos de la oficina.'));
+    if(step===3)return head(t('The tax software replied','El programa fiscal respondió'))+
+      row(t('Status','Estado'),t('Processed','Procesado'))+update(2)+
+      '<div class="case-invoice"><small>'+story.shop+' · '+email+'</small><b>'+t('Invoice','Factura')+' #'+invoice+'</b>'+
+      row(t('Tax preparation','Preparación fiscal'),money(total))+'</div>'+
+      note(t('The software confirmed processing. This is not a refund approval.','El programa confirmó el procesamiento. El reembolso aún no se ha aprobado.'))+
+      next(t('See Ana’s options','Ver opciones de Ana'),'4');
+    if(step===4)return head(t('Would Ana like funds sooner?','¿Ana necesita el dinero antes?'))+
+      '<p>'+t('She can ask about a refund advance loan. It’s optional and subject to lender approval.','Puede pedir información sobre un préstamo a cuenta de su reembolso. Es opcional y está sujeto a la aprobación del prestamista.')+'</p>'+
+      (s.phase===5?ok(s.loan?t('Ana requested information only.','Ana solo pidió información.'):t('Ana declined the offer.','Ana rechazó la oferta.'))+to(5):
+      group(act(t('Request details','Pedir información'),'loan-info'),act(t('No thanks','No, gracias'),'decline',true)))+
+      note(t('No application, credit check or transfer of tax data.','Sin solicitud, consulta de crédito ni envío de datos fiscales.'));
+    if(s.mailChoice==='off')return head(t('Quarterly email is off','Correos desactivados'))+
+      ok(t('Ana will receive case updates only.','Ana solo recibirá avisos sobre su expediente.'))+next(t('Edit preferences','Cambiar preferencias'),'preferences');
+    if(s.mailChoice==='on'){
+      const selected=topics.filter(([key])=>s[key]).map(([,label])=>label);
+      return head(t('Quarterly email preview','Vista previa trimestral'))+
+        '<div class="case-months">'+months.map((m,i)=>'<button data-act="month" data-month="'+i+'" aria-pressed="'+(s.month===i)+'">'+m+'</button>').join('')+'</div>'+
+        '<div class="case-invoice"><small>'+story.shop+' · '+email+'</small><b>'+t('Hi Ana,','Hola, Ana:')+'</b><p>'+tips[s.month]+'</p>'+
+        (selected.length?'<p>'+t('Can we help with anything else?','¿En qué más podemos ayudarte?')+'</p><strong>'+selected.join(' · ')+'</strong>':'')+'</div>'+
+        ok(t('Four sample emails scheduled.','Se programaron cuatro correos de ejemplo.'))+
+        group(act(t('Edit preferences','Cambiar preferencias'),'preferences'),act(t('Start over','Reiniciar'),'restart',true));
+    }
+    return head(t('What would Ana like to hear about?','¿Qué temas le interesan a Ana?'))+
+      '<p>'+t('Choose quarterly tips and any services Ana wants to explore.','Elige consejos trimestrales y los servicios de interés para Ana.')+'</p>'+
+      topics.map(([key,label])=>check(key,label)).join('')+
+      group(act(t('Opt in and preview tips','Suscribirse y ver ejemplo'),'opt-in'),act(t('Skip emails','Omitir correos'),'opt-out',true));
+  }
+  return '<section class="client-case" data-phase="'+s.phase+'"><div class="case-name"><span>'+name+' · '+code+'</span><b>'+status[Math.min(3,s.phase)]+'</b></div>'+content()+sent+'</section>';
+}
+function advanceCpa(action,button){
+  const s=state;
+  if(action==='collect'&&s.phase===0)s.phase=step=1;
+  if(action==='review-file'&&s.phase===1)s.phase=step=2;
+  if(action==='export-file'&&s.phase===2)s.exported=true;
+  if(action==='acknowledge'&&s.phase===2&&s.exported)s.phase=step=3;
+  if((action==='loan-info'||action==='decline')&&s.phase===3){
+    s.loan=action==='loan-info';s.phase=5;
+  }
+  if(s.phase!==5)return;
+  if(action==='month')s.month=Number(button.dataset.month);
+  if(action==='preferences')s.mailChoice='';
+  if(action==='opt-in'||action==='opt-out'){
+    s.mailChoice=action==='opt-in'?'on':'off';s.month=1;
+  }
+}
+const examples={broker:freight,dealer,auction,cpa};
 const readouts={broker:dispatchBoard,dealer:inventoryBoard,auction:arrivalBoard};
 function render(){
   $('choices').innerHTML=stories[mode].steps.map(([title,desc],i)=>'<button data-step="'+i+'" aria-pressed="'+(step===i)+'">'+title+(step===i?'<small>'+desc+'</small>':'')+'</button>').join('');
@@ -242,6 +337,7 @@ root.addEventListener('click',event=>{
   const field=$('screen').querySelector('[data-key]');if(field&&!field.reportValidity())return;
   if(dest!==undefined) step=Number(dest);
   else if(!isNaN(Number(a)))step=Number(a);
+  else if(stories[mode].id==='cpa')advanceCpa(a,b);
   else if(stories[mode].id==='auction')advanceAuction(a,b.dataset.channel);
   else switch(a){
     case 'sold':state.sold=!state.sold;break;
@@ -258,6 +354,8 @@ root.addEventListener('click',event=>{
   render();reveal();
 });
 const reel=$('reel'), chapters=[...root.querySelectorAll('[data-time]')];
+const originalChapters=chapters.map(btn=>[Number(btn.dataset.time),btn.textContent]);
+const originalDuration=root.dataset.duration;
 const phone=matchMedia('(max-width:720px)'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let running=!reduced.matches,visible=false,loadId=0;
 const sessions=[];
@@ -273,7 +371,8 @@ function progress(){
     btn.style.setProperty('--pct',Math.min(100,Math.max(0,100*(time-start)/(end-start)))+'%');
     if(time>=start&&time<end)btn.setAttribute('aria-current','step');else btn.removeAttribute('aria-current');
   });
-  $('endLink').hidden=time<Number(chapters.at(-1).dataset.time)+.3;
+  const offerEnds=Number(root.dataset.duration)-(stories[mode].signatureSeconds||0);
+  $('endLink').hidden=time<Number(chapters.at(-1).dataset.time)+.3||time>=offerEnds;
 }
 function sync(){
   if(!running||!visible||document.hidden){reel.pause();return}
@@ -284,6 +383,12 @@ function sync(){
 }
 function loadFilm(time=0){
   const id=++loadId;
+  const story=stories[mode];
+  root.dataset.duration=story.duration||originalDuration;
+  chapters.forEach((btn,i)=>{
+    btn.dataset.time=story.markers?.[i]??originalChapters[i][0];
+    btn.textContent=story.labels?.[i]??originalChapters[i][1];
+  });
   const base=assets+lang+'-'+stories[mode].id+(phone.matches?'-mobile':'');
   reel.poster=base+'.webp';reel.src=base+'.mp4';reel.muted=true;
   $('download').href=reel.src;
@@ -301,7 +406,7 @@ $('again').onclick=()=>{reel.currentTime=0;running=true;sync()};
 // A paused chapter opens on its readable frame. Playback starts at the transition.
 chapters.forEach((btn,i)=>btn.onclick=()=>{
   const start=Number(btn.dataset.time);
-  const still=[Number(chapters[1].dataset.time)-.6, start+1.25, Number(chapters[3].dataset.time)-1, start+.9];
+  const still=stories[mode].stills||[Number(chapters[1].dataset.time)-.6, start+1.25, Number(chapters[3].dataset.time)-1, start+.9];
   reel.currentTime=reel.paused?still[i]:start;
   progress();
 });

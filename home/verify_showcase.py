@@ -11,7 +11,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 def check(browser, url, lang, width):
     page=browser.new_page(viewport={"width":width,"height":900}, reduced_motion='reduce')
-    page.set_default_timeout(7000)
+    page.set_default_timeout(15000)
     errors=[]
     page.on("pageerror",lambda e: errors.append(str(e)))
     # SimpleHTTPRequestHandler lacks the byte-range support of the production CDN.
@@ -37,22 +37,38 @@ def check(browser, url, lang, width):
     assert page.locator('#reel').evaluate("v=>v.paused")
     assert page.locator('img[src*="ivan.webp"]').count()==0
     assert page.locator('.choose img[src*="tierra-"]').count()==3
+    assert page.locator('.choose img[src$="cpa-folder.webp"]').count()==1
     assert [int(c.get_attribute('data-time')) for c in page.locator('[data-time]').all()]==[0,7,10,22]
     assert page.locator('.choose').evaluate("el=>el.scrollWidth<=el.clientWidth+1")
     for tab in page.locator('[data-story]').all():
         tab.click()
         page.wait_for_function("document.querySelector('#reel').readyState>=1")
         info=page.locator('#reel').evaluate('v=>[v.videoWidth,v.videoHeight,v.duration,v.currentSrc]')
-        assert info[:3]==([800,1000,28] if width<=720 else [1280,664,28]),info
+        cpa='-cpa' in info[3]
+        length=40 if cpa else 28
+        assert info[:3]==([800,1000,length] if width<=720 else [1280,664,length]),info
+        marks=[int(c.get_attribute('data-time')) for c in page.locator('[data-time]').all()]
+        assert marks==([0,11,22,33] if cpa else [0,7,10,22])
+        if cpa:
+            assert page.locator('.playbar').evaluate("el=>el.scrollWidth<=el.clientWidth+1")
+            assert page.locator('#endLink').is_hidden()
+            assert '1099-INT' in page.text_content('#transcript')
+            page.locator('#reel').evaluate('v=>v.currentTime=27')
+            page.wait_for_function("!document.querySelector('#reel').seeking")
+            assert page.locator('#endLink').is_hidden()
         assert '/'+lang+'-' in info[3]
         assert info[3]==page.locator('#download').evaluate('el=>el.href')
-        for c,still in zip(page.locator('[data-time]').all(), [6.4,8.25,21,22.9]):
+        for c,still in zip(page.locator('[data-time]').all(), [4.4,15.2,31.8,35.5] if cpa else [6.4,8.25,21,22.9]):
             c.click()
             page.wait_for_function("!document.querySelector('#reel').seeking")
             assert abs(page.locator('#reel').evaluate('v=>v.currentTime')-still)<.02
             assert c.get_attribute('aria-current')=='step'
             screen()
         assert page.locator('#endLink').is_visible()
+        if cpa:
+            page.locator('#reel').evaluate('v=>v.currentTime=v.duration-.1')
+            page.wait_for_function("!document.querySelector('#reel').seeking")
+            page.locator('#endLink').wait_for(state='hidden')
         page.locator('.try').click()
         if 'dealer' in info[3]:
             assert page.locator('.listings img').get_attribute('src').endswith('tierra-pickup.webp')
@@ -99,6 +115,33 @@ def check(browser, url, lang, width):
             page.locator('#reset').click();phase(0)
             assert page.locator('.listings').count()==0
             continue
+        elif cpa:
+            page.locator('[data-step="5"]').click()
+            assert page.locator('[data-act="opt-in"]').count()==0
+            action('0');action('collect')
+            assert '1099-INT' in page.inner_text('#screen')
+            assert 'ana@example.com' in page.inner_text('.case-file')
+            action('review-file')
+            assert page.locator('[data-act="acknowledge"]').count()==0
+            action('export-file')
+            assert page.locator('.case-invoice').count()==0
+            action('acknowledge')
+            assert '$245' in page.inner_text('.case-invoice')
+            action('4');action('loan-info');action('5')
+            page.check('[data-check="books"]');action('opt-in')
+            assert page.locator('.case-months button').count()==4
+            assert page.locator('.case-invoice strong').count()==1
+            assert 'Notar' not in page.inner_text('.case-invoice')
+            april=page.inner_text('.case-invoice p')
+            page.locator('[data-month="2"]').click()
+            assert page.inner_text('.case-invoice p')!=april
+            action('preferences');action('opt-out')
+            assert page.locator('.case-months').count()==0
+            screen()
+            page.locator('#reset').click()
+            action('collect');action('review-file');action('export-file');action('acknowledge')
+            action('4');action('decline')
+            assert page.locator('.ok').is_visible()
         elif 'broker' in info[3]:
             action('match');action('1')
             assert page.inner_text('.skyline strong')=='T-17'
@@ -112,6 +155,7 @@ def check(browser, url, lang, width):
     page.emulate_media(reduced_motion='no-preference')
     page.locator('[data-story="0"]').click()
     page.wait_for_function("document.querySelector('#reel').currentTime>.1")
+    assert [int(c.get_attribute('data-time')) for c in page.locator('[data-time]').all()]==[0,7,10,22]
     page.locator('#reel').evaluate('v=>v.currentTime=27.7')
     page.wait_for_function("document.querySelectorAll('[data-story]')[1].getAttribute('aria-pressed')==='true'")
     page.locator('#play').click()

@@ -194,6 +194,92 @@
             "Keep track of replies and inquiries for this car. No results are assumed."
           ]
         ]
+      },
+      {
+        "id": "cpa",
+        "image": "cpa-folder",
+        "shop": "Mesa Tax & Accounting",
+        "client": {
+          "name": "Ana Rivera",
+          "dob": "•• / •• / 1989",
+          "email": "ana@example.com",
+          "address": "120 Sample Ave, El Paso, TX",
+          "code": "AR-204",
+          "invoice": "1048",
+          "total": 245
+        },
+        "duration": 40,
+        "signatureSeconds": 3,
+        "markers": [
+          0,
+          11,
+          22,
+          33
+        ],
+        "stills": [
+          4.4,
+          15.2,
+          31.8,
+          35.5
+        ],
+        "alert": 2,
+        "name": "CPA office",
+        "title": "The missing W-2",
+        "labels": [
+          "Intake",
+          "Tax prep",
+          "Follow-up",
+          "Free offer"
+        ],
+        "quote": "“I texted my ID.<br>Did you get my W-2?”",
+        "context": "Ana sent her ID by text and her tax forms by email. Someone has to find them before her appointment.",
+        "sequence": "The CRM retrieves the attachments and files them by type under Ana Rivera. Her preparer reviews the file, then exports it through a connected tax software API. The software sends back a processing confirmation. The CRM updates Ana and emails her invoice. Ana can request information about an optional refund advance loan, subject to lender approval, and choose quarterly tips and services.",
+        "messages": [
+          [
+            "Office · 9:05 AM",
+            "We received your ID, W-2 and 1099-INT."
+          ],
+          [
+            "Preparer · 9:18 AM",
+            "I reviewed your file and sent it to tax prep."
+          ],
+          [
+            "Office · 2:10 PM",
+            "Processing confirmed. Your invoice is in your email."
+          ],
+          [
+            "Quarterly email · April",
+            "Keep business receipts together each month. Would you like help with bookkeeping, notary or title services?"
+          ]
+        ],
+        "question": "“I sent those yesterday. Do you need them again?”",
+        "setup": "Follow Ana’s text and email into one client file. Review what goes to tax prep, then see the updates Ana gets and choose what she hears about next.",
+        "steps": [
+          [
+            "Collect files",
+            "Retrieve the sample attachments from the two connected inboxes."
+          ],
+          [
+            "Review client",
+            "Check Ana’s details and the document types before sharing anything with the tax preparer."
+          ],
+          [
+            "Tax prep",
+            "The office connects to compatible tax software through its API. Watch the confirmation come back."
+          ],
+          [
+            "Invoice",
+            "The processing confirmation triggers a client update and an invoice email."
+          ],
+          [
+            "Refund advance",
+            "Let Ana decide whether to request loan information. No application or financial information is sent."
+          ],
+          [
+            "Quarterly emails",
+            "Set Ana’s preferences and preview the first email."
+          ]
+        ]
       }
     ]
   },
@@ -380,6 +466,92 @@
           [
             "Resultados",
             "Consulta las respuestas y los mensajes sobre esta unidad cuando lleguen."
+          ]
+        ]
+      },
+      {
+        "id": "cpa",
+        "image": "cpa-folder",
+        "shop": "Mesa Tax & Accounting",
+        "client": {
+          "name": "Ana Rivera",
+          "dob": "•• / •• / 1989",
+          "email": "ana@example.com",
+          "address": "120 Sample Ave, El Paso, TX",
+          "code": "AR-204",
+          "invoice": "1048",
+          "total": 245
+        },
+        "duration": 40,
+        "signatureSeconds": 3,
+        "markers": [
+          0,
+          11,
+          22,
+          33
+        ],
+        "stills": [
+          4.4,
+          15.2,
+          31.8,
+          35.5
+        ],
+        "alert": 2,
+        "name": "Oficina fiscal",
+        "title": "¿Dónde quedó el W-2?",
+        "labels": [
+          "Archivos",
+          "Impuestos",
+          "Avisos",
+          "Gratis"
+        ],
+        "quote": "«Mandé mi identificación por mensaje.<br>¿Recibieron mi W-2?»",
+        "context": "Ana mandó su identificación por mensaje y sus formularios por correo. Hay que encontrarlos antes de su cita.",
+        "sequence": "El sistema reúne los archivos, los clasifica y los guarda en la ficha de Ana Rivera. El preparador revisa los datos y los exporta por API al programa de impuestos. Al recibir la confirmación de procesamiento, el sistema avisa a Ana y le envía la factura por correo. Ana puede pedir información sobre un préstamo opcional a cuenta de su reembolso, sujeto a la aprobación del prestamista, y elegir los temas de sus correos trimestrales.",
+        "messages": [
+          [
+            "Oficina · 9:05 a. m.",
+            "Recibimos tu identificación, tu W-2 y tu 1099-INT."
+          ],
+          [
+            "Preparador · 9:18 a. m.",
+            "Revisé tu expediente y lo envié al programa de impuestos."
+          ],
+          [
+            "Oficina · 2:10 p. m.",
+            "Se confirmó el procesamiento. Te enviamos la factura por correo."
+          ],
+          [
+            "Correo trimestral · Abril",
+            "Organiza cada mes los recibos de tu negocio. ¿Te interesan nuestros servicios de contabilidad, notaría o títulos?"
+          ]
+        ],
+        "question": "«Ya los mandé ayer. ¿Los necesitan otra vez?»",
+        "setup": "Sigue los documentos de Ana desde el mensaje y el correo hasta su expediente. Revisa lo que se exporta, los avisos que recibe y los servicios que le interesan.",
+        "steps": [
+          [
+            "Recibir archivos",
+            "Recupera los archivos de las dos bandejas de entrada."
+          ],
+          [
+            "Revisar ficha",
+            "Comprueba los datos de Ana y la clasificación de sus documentos."
+          ],
+          [
+            "Impuestos",
+            "La oficina se conecta por API con un programa compatible. Recibe su confirmación."
+          ],
+          [
+            "Factura",
+            "La confirmación activa el aviso al cliente y el envío de la factura."
+          ],
+          [
+            "Anticipo",
+            "Ana decide si quiere información sobre el préstamo. No se envía ninguna solicitud ni información financiera."
+          ],
+          [
+            "Correos",
+            "Elige los temas de los correos trimestrales de Ana y revisa el primero."
           ]
         ]
       }
