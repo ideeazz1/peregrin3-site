@@ -126,15 +126,19 @@ def render(spanish, space=None):
         t("The signed change meets the original quote.", "El cambio firmado se vincula con la cotización."),
         t("Your teammate knows what to invoice.", "Tu compañero sabe qué facturar.")
     ]
-    head = head.replace("</head>", f'<link rel="stylesheet" href="{prefix}home/showcase.css"><script defer src="{prefix}home/showcase.js"></script><link rel="stylesheet" href="{prefix}home/previews.css"></head>')
+    head = head.replace("</head>", f'<link rel="stylesheet" href="{prefix}home/showcase.css"><script defer src="{prefix}home/showcase.js"></script><link rel="stylesheet" href="{prefix}home/previews.css"><link rel="stylesheet" href="{prefix}home/instrument/story.css"><link rel="stylesheet" href="{prefix}home/instrument/dashboard.css"><script defer src="{prefix}home/instrument/story.js"></script><script defer src="{prefix}home/instrument/live.js"></script></head>')
     database_request = mail(("Request my free business database, 5 automations and 1-hour on-site consultation", "Solicitud gratuita de base de datos, 5 automatizaciones y consulta de una hora en mi negocio"))
     hero = f'''<main id="main"><section class="platform-hero wrap">
       <div class="promise"><h1>{t("One connected platform.","Una plataforma conectada.")} <em>{t("Built around your business.","A la medida de tu negocio.")}</em></h1>
       <div class="hero-offer"><p>{t("A custom database, 5 automations and a 1-hour on-site consultation. All free.","Una base de datos a medida, 5 automatizaciones y una hora de consulta en tu negocio. Todo gratis.")}</p>
       {cta(database_request,t("Get the free offer","Solicitar la oferta gratuita"),"button dark")}</div></div>
       {showcase(t, lang, prefix)}
-      <details class="fleet-demo"><summary>{t("Explore the full fleet dashboard","Explorar el panel completo de la flota")}</summary>
-      <div class="space-stage denim-stage">{dashboard(t, login, mark)}</div></details>
+      <details id="fleet-demo" class="fleet-demo"><summary>{t("Explore the full fleet dashboard","Explorar el panel completo de la flota")}</summary>
+      <div class="surface" data-assembly="{prefix}home/instrument/assembly.svg">
+        <noscript><div class="instrument-static"><img loading="lazy" src="{prefix}home/instrument/assembly.svg" alt=""/>
+        <p>{t("Fictional demo · T-17 is free in Waco at 2 PM. A shipper needs a dry van to Dallas at 3 PM. Review the $425 offer before booking.", "Demo ficticia · El T-17 queda libre en Waco a las 2. Un cliente necesita una caja seca para Dallas a las 3. Revisa la oferta de $425 antes de reservar.")}</p></div></noscript>
+        <div class="space-stage">{dashboard(t, login, mark)}</div>
+      </div></details>
       <details class="handoff-demo"><summary>{t("Watch a five-second handoff","Ver el traspaso en cinco segundos")}</summary><figure class="platform-film"><video playsinline muted preload="none" data-src="{a}platform-handoff.mp4" poster="{a}platform-studio.webp" aria-hidden="true"></video>
       <div class="film-titles" aria-hidden="true"><small>{t("Illustrative film · The order change","Ejemplo ilustrativo · El cambio de pedido")}</small>{''.join(f'<strong data-beat{"" if i==2 else " hidden"}>{beat}</strong>' for i,beat in enumerate(beats))}</div>
       <button class="film-control" hidden type="button" data-play="{t('Play film','Reproducir video')}" data-pause="{t('Pause film','Pausar video')}" data-replay="{t('Replay film','Volver a ver')}">▶</button>

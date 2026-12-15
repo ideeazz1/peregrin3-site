@@ -1,0 +1,4 @@
+interface:
+  display_name: "Peregrin3 Visual Pages"
+  short_description: "Build bilingual Peregrin3 pages and visual stories"
+  default_prompt: "Use $peregrin3-visual-pages to create a bilingual Peregrin3 page around a familiar business problem and a decision the owner can try."
