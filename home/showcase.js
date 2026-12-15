@@ -18,7 +18,7 @@ const check=(key,label)=>'<label class="option"><input type="checkbox" data-chec
 const num=(key,label,max)=>'<label class="field">'+label+'<input type="number" data-key="'+key+'" min="1" max="'+max+'" step="1" value="'+state[key]+'" required></label>';
 const vin='3TY•••••••••08219';
 function vehicle(first=false){
-  const url=first||!photo?assets+'lot.webp':photo;
+  const url=first||!photo?assets+'tierra-pickup.webp':photo;
   return '<div class="vehicle"><img src="'+url+t('" alt="Sample vehicle listing"><div><b>2022 Toyota Tacoma</b>','" alt="Ejemplo de anuncio"><div><b>2022 Toyota Tacoma</b>')+
     note(first?t('Stock T-218 · 42,310 mi','Unidad T-218 · 42,310 mi'):t('Stock T-219 · ','Unidad T-219 · ')+state.miles.toLocaleString('en-US')+' mi')+
     '<strong>'+money(first?31900:state.price)+'</strong></div></div>';
@@ -62,7 +62,7 @@ function dealer(){
   if(!s.lookup)return t('<h3>Start with the new arrival</h3><p>Pull in the vehicle details first so the listing and buyer’s file refer to the right truck.</p>','<h3>Empieza con el nuevo vehículo</h3><p>Consulta los datos para vincular el anuncio y el comprador al vehículo correcto.</p>')+group(act(t('Look up sample VIN','Consultar VIN de ejemplo'),'lookup'));
   if(step===2)return '<h3>'+(published?t('Dealer website · Available','Sitio web · Disponible'):t('Listing preview','Vista previa del anuncio'))+'</h3>'+vehicle()+
     (published?ok(t('T-219 is listed at ','La T-219 se anuncia en ')+money(s.price)+t('. The showroom and website use the same price and photos.','. La agencia y el sitio web comparten precio y fotos.'))+group(act(t('Start a buyer application','Iniciar solicitud'),'3'),...(!s.applied?[act(t('Edit listing','Editar anuncio'),'edit',true)]:[]),act(t('See inventory','Ver inventario'),'0',true)):
-    num('price',t('Asking price ($)','Precio de venta ($)'),999999)+t('<label class="field">Choose a vehicle photo<input type="file" accept="image/jpeg,image/png,image/webp" id="upload"></label>','<label class="field">Elige una foto del vehículo<input type="file" accept="image/jpeg,image/png,image/webp" id="upload"></label>')+note(t('Use the sample photo or choose your own. It stays in this tab.','Usa la foto de ejemplo o una propia. Solo se muestra en esta pestaña.'))+group(act(t('Publish sample listing','Publicar anuncio de ejemplo'),'publish')));
+    num('price',t('Asking price ($)','Precio de venta ($)'),999999)+t('<label class="field">Choose a vehicle photo<input type="file" accept="image/jpeg,image/png,image/webp" id="upload"></label>','<label class="field">Elige una foto del vehículo<input type="file" accept="image/jpeg,image/png,image/webp" id="upload"></label>')+note(t('Use the illustration or choose your own photo. It stays in this tab.','Usa la ilustración o elige tu foto. Solo se muestra en esta pestaña.'))+group(act(t('Publish sample listing','Publicar anuncio de ejemplo'),'publish')));
   if(!published)return t('<h3>The buyer needs a listing</h3><p>Set the price and publish the truck so the buyer can select it.</p>','<h3>Publica el vehículo</h3><p>Fija el precio y publica el anuncio para que el comprador pueda elegirlo.</p>')+group(act(t('Review the listing','Revisar anuncio'),'2'));
   if(step===3)return t('<h3>Buyer application</h3>','<h3>Solicitud del comprador</h3>')+row(t('Selected vehicle','Vehículo'),'Tacoma · T-219')+row(t('Price','Precio'),money(s.price))+row(t('Fictional buyer','Comprador ficticio'),'Alex Rivera')+
     row(t('Buyer details','Datos del comprador'),t('Sample file attached','Archivo de ejemplo adjunto'))+row(t('Credit permission','Autorización de crédito'),s.consent?t('Sample consent on file','Autorización simulada'):t('Awaiting sample consent','Autorización pendiente'))+
@@ -182,11 +182,11 @@ function playingState(){
 function progress(){
   const time=reel.currentTime;
   chapters.forEach((btn,i)=>{
-    const start=Number(btn.dataset.time),end=Number(chapters[i+1]?.dataset.time||28);
+    const start=Number(btn.dataset.time),end=Number(chapters[i+1]?.dataset.time||root.dataset.duration);
     btn.style.setProperty('--pct',Math.min(100,Math.max(0,100*(time-start)/(end-start)))+'%');
     if(time>=start&&time<end)btn.setAttribute('aria-current','step');else btn.removeAttribute('aria-current');
   });
-  $('endLink').hidden=time<22.3;
+  $('endLink').hidden=time<Number(chapters.at(-1).dataset.time)+.3;
 }
 function sync(){
   if(!running||!visible||document.hidden){reel.pause();return}
@@ -210,7 +210,13 @@ function loadFilm(time=0){
 function toggle(){running=reel.paused;sync()}
 $('play').onclick=toggle;reel.onclick=toggle;
 $('again').onclick=()=>{reel.currentTime=0;running=true;sync()};
-chapters.forEach(btn=>btn.onclick=()=>{reel.currentTime=Number(btn.dataset.time)+.43;progress()});
+// A paused chapter opens on its readable frame. Playback starts at the transition.
+chapters.forEach((btn,i)=>btn.onclick=()=>{
+  const start=Number(btn.dataset.time);
+  const still=[Number(chapters[1].dataset.time)-.6, start+1.25, Number(chapters[3].dataset.time)-1, start+.9];
+  reel.currentTime=reel.paused?still[i]:start;
+  progress();
+});
 reel.ontimeupdate=progress;reel.onplay=playingState;reel.onpause=playingState;
 reel.onended=()=>{if(!reduced.matches&&running&&visible)selectStory((mode+1)%stories.length);else running=false};
 document.addEventListener('visibilitychange',sync);
@@ -219,5 +225,6 @@ reduced.addEventListener('change',()=>{if(reduced.matches){running=false;sync()}
 $('textStory').ontoggle=()=>{if($('textStory').open){running=false;sync()}};
 root.querySelector('.work').addEventListener('focusin',()=>{running=false;sync()});
 new IntersectionObserver(entries=>{visible=entries[0].intersectionRatio>=.35;sync()},{threshold:[0,.35]}).observe(reel);
-selectStory(0);
+const initial=new URLSearchParams(location.search).get('story');
+selectStory(Math.max(0,stories.findIndex(item=>item.id===initial)));
 })();

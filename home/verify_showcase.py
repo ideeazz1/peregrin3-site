@@ -36,6 +36,8 @@ def check(browser, url, lang, width):
     page.wait_for_function("document.querySelector('#reel').readyState>=1")
     assert page.locator('#reel').evaluate("v=>v.paused")
     assert page.locator('img[src*="ivan.webp"]').count()==0
+    assert page.locator('.choose img[src*="tierra-"]').count()==2
+    assert [int(c.get_attribute('data-time')) for c in page.locator('[data-time]').all()]==[0,7,10,22]
     for tab in page.locator('[data-story]').all():
         tab.click()
         page.wait_for_function("document.querySelector('#reel').readyState>=1")
@@ -43,13 +45,16 @@ def check(browser, url, lang, width):
         assert info[:3]==([800,1000,28] if width<=720 else [1280,664,28]),info
         assert '/'+lang+'-' in info[3]
         assert info[3]==page.locator('#download').evaluate('el=>el.href')
-        for c in page.locator('[data-time]').all():
+        for c,still in zip(page.locator('[data-time]').all(), [6.4,8.25,21,22.9]):
             c.click()
             page.wait_for_function("!document.querySelector('#reel').seeking")
+            assert abs(page.locator('#reel').evaluate('v=>v.currentTime')-still)<.02
+            assert c.get_attribute('aria-current')=='step'
             screen()
         assert page.locator('#endLink').is_visible()
         page.locator('.try').click()
         if 'dealer' in info[3]:
+            assert page.locator('.listings img').get_attribute('src').endswith('tierra-pickup.webp')
             action('sold')
             assert page.locator('.listings .vehicle').count()==0
             assert page.locator('.inventory-board b').all_text_contents()[:2]==['0','0']

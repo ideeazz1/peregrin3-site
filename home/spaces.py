@@ -12,7 +12,7 @@ capabilities = [
 
 # Each Space uses the same page, localized labels, film player and evidence layout.
 spaces = [
-    dict(slug="transportation", case=6, film="dispatch", photo="dispatch-yard",
+    dict(slug="transportation", case=6, film="dispatch", photo="tierra-dispatch",
          name=("Transportation","Transporte"),
          hook=("Find work for the trip home.", "Encuentra carga para el regreso."),
          audience=("Dispatchers, haulers and fleet owners", "Coordinadores de transporte y dueños de flotas"),
@@ -22,7 +22,7 @@ spaces = [
          measure=("Track empty return miles and how many suggested loads the dispatcher can actually book.", "Mide las millas de regreso en vacío y cuántas cargas sugeridas logra contratar el equipo."),
          tools=("A dispatch board or transportation management system, shipper email and vehicle records. If the fleet uses Samsara, its route and stop data is one possible input to evaluate.", "Un tablero de despacho o sistema de transporte, correos de clientes y registros de vehículos. Si la flota usa Samsara, se podría evaluar el acceso a sus rutas y paradas."),
          difference=("Start with shippers the dispatcher already knows. Match their requests against return trips and flag the missing detail that could rule out a load.", "Empieza con los clientes que el equipo ya conoce. Cruza sus solicitudes con los viajes de regreso y señala el dato pendiente que podría descartar una carga.")),
-    dict(slug="accounting-tax", case=0, film="ana", photo="ana-office",
+    dict(slug="accounting-tax", case=0, film="ana", photo="tierra-ana",
          name=("Accounting & Tax","Contabilidad e impuestos"),
          hook=("See the business behind the return.", "Descubre el negocio detrás de la declaración."),
          audience=("Tax preparers, bookkeepers and multiservice firms", "Preparadores de impuestos, contadores y oficinas multiservicio"),
@@ -32,7 +32,7 @@ spaces = [
          measure=("Count duplicate document requests and time spent reconstructing a file before a client call.", "Cuenta las solicitudes duplicadas y el tiempo dedicado a reconstruir un expediente antes de llamar."),
          tools=("A tax preparation system, a practice manager such as TaxDome and QuickBooks Online. Review permitted client identifiers and request statuses before considering a document or billing connection.", "Un sistema de preparación de impuestos, un gestor como TaxDome y QuickBooks Online. Primero se revisan los identificadores y estados de solicitud autorizados antes de considerar documentos o facturación."),
          difference=("Keep the full relationship in view across household, business and vehicle while limiting each person’s access to the records they need.", "Conserva el contexto de la familia, la empresa y el vehículo, con acceso limitado a los registros que necesita cada persona.")),
-    dict(slug="builders-contractors", case=3, film="builder", photo="builder-kitchen",
+    dict(slug="builders-contractors", case=3, film="builder", photo="tierra-builder",
          name=("Builders & Contractors","Construcción y remodelación"),
          hook=("Get the extra work onto the invoice.", "Lleva el trabajo adicional a la factura."),
          audience=("Residential builders, remodelers and specialty trades", "Constructores de vivienda, remodeladores y contratistas especializados"),

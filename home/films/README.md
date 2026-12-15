@@ -1,35 +1,37 @@
-# Five-second business films
+# Tierra workflow films
 
-These silent studies use original AI-generated illustrative scenes, camera moves and editorial cuts. Each follows one decision. No customer data or testimonials appear.
+The homepage carousel shows two connected scenes for each incident. The first connects the records and reveals the existing dashboard. The second follows the decision alongside the four messages. Both finish with the Peregrin3 mark and the same free offer. These are fictional demonstrations.
 
-| Placement | Opening | Turn | Payoff |
-| --- | --- | --- | --- |
-| Optional homepage handoff | A customer changes an order. | Bring the signed change and original quote together. | The teammate billing the order knows what to invoice. |
-| Transportation | A dry van unloads in Waco. | An existing shipper has a 3 PM pickup on the Dallas return route. | The dispatcher has a specific match to check. |
-| Accounting & Tax | Ana visits a tax office, her truck visible through the window. | The truck registration comes due in June. | Ask Ana whether she would like help renewing. |
-| Builders & Contractors | A homeowner requests more tile. | The owner approves the scope change. | The office can review the approved change for the invoice. |
-
-The platform film is one shared wide MP4 with localized HTML titles, a photo fallback and a text equivalent. It plays once when the visitor opens the handoff disclosure and the film is in view. Each industry page has a manually playable English or Spanish MP4, localized titles embedded in the image and a localized still. The accompanying page describes the situation, decision and intended measure.
-
-## Editorial review
-
-These are subjective attention scores for a first-time visitor watching without sound. The commercial test is whether the owner recognizes a costly decision and wants to try it with their own records. No visitor or purchase-intent measurements have been collected.
-
-| Film | Attention | What earns the next few seconds | What an owner could test |
-| --- | --- | --- | --- |
-| Handoff film | 7/10 | A changed order raises a familiar question about what billing sees. The wide team shot needs the titles to carry the story. | Can a second teammate invoice correctly using the signed change? |
-| Transportation | 9/10 | The empty trailer creates an immediate question about the return trip. The pickup provides a concrete answer. | How many suggested return loads can dispatch book? |
-| Accounting & Tax | 8/10 | The truck at the tax office is a visual clue. The renewal gives the preparer a reason to call. | How many agreed follow-ups happen before their deadline? |
-| Builders & Contractors | 8/10 | An extra tile selection feels minor until the office has to bill it. | Which approved extras were still missing at closeout? |
-
-## Rebuild media
-
-Install Pillow, fonttools, brotli and imageio-ffmpeg. From the repo root run the renderer for the scene being edited.
-
-| Command | Source assets in `home/assets/` | Output |
+| Story | What goes wrong | What changes |
 | --- | --- | --- |
-| `python -B home/films/render_platform.py` | `platform-studio.webp`, `builder-kitchen.webp` | Platform film and both contractor films/posters |
-| `python -B home/films/render_dispatch.py` | `dispatch-yard.webp` | Both dispatcher films/posters |
-| `python -B home/films/render_ana.py` | `ana-office.webp` | Both tax films/posters |
+| Logistics | T-17 could leave Waco empty | Compare the available dry van at 2 PM to the $425 pickup at 3 PM. Call Luis before booking. |
+| Dealership | T-218 sold Friday but stayed online | Replay the sale. Retain the deal, retire the listing and reply to the saved inquiry. |
 
-The renderers use the checked-in Outfit font and encode H.264 MP4s. Preserve the final decision long enough to read it and keep all localized titles inside the mobile frame.
+The five-second films use the same projection, landscape and route drawing. Dispatch compares the times. Accounting links Ana’s vehicle with a June renewal. Contractors match approved tile work to its invoice. The optional homepage handoff links a quote to its signed change and adds a line on the invoice. Its localized captions stay in HTML.
+
+## Source and export
+
+Use Node with Playwright, Chrome, Sharp and GSAP, plus FFmpeg. Set `ANATOMY_KIT` to the kit directory described in the [instrument notes](../../.agents/skills/peregrin3-visual-pages/references/instrument.md). Set `FFMPEG_PATH` when needed. All tools run at build time. No scene library loads in the browser on the published site.
+
+- The editable models are in `../instrument/parts.mjs` and `tierra/objects.mjs`. The dashboard instrument keeps its own finishes.
+- `tierra/sierra.cjs` draws the atmospheric artwork. `tierra/film.cjs` and `tierra/conversation.cjs` define the two chapters. `tierra/boards/` contains localized dashboard crops. Keep them separate from the movie posters.
+- `series.json` owns the language pairs, story order and chapter markers. The chapter starts are 0, 7, 10 and 22 seconds. The four messages enter at 10, 13, 16 and 19 seconds. Check that the GSAP timing matches the markers when changing duration.
+- `tierra/short.cjs` creates the five-second studies. The handoff reserves space for page captions on the left. Industry cards are text-free frames from the final illustration.
+- The renderer writes HyperFrames-compatible HTML and local assets into a temporary review directory. Set `TIERRA_REVIEW` to keep them together. It seeks the paused GSAP timeline in Chrome and pipes frames to FFmpeg at 24 fps. Reading holds reuse identical frames. The site only needs the encoded MP4 and WebP files.
+
+Run from the checkout root.
+
+```sh
+node home/films/render-series.cjs --proof
+node home/films/render-series.cjs broker
+node home/films/render-series.cjs dealer
+node home/films/render-series.cjs --thumbnails
+node home/films/render-series.cjs --short
+python -B home/build.py
+python -B home/verify_showcase.py
+python -B home/verify.py
+```
+
+Use a single key such as `es-dealer-mobile` for a targeted export. Add `--proof` to review stills without replacing site assets. Check the encoded movies in Chrome, including full and limited color range handling. Desktop films are 1280×664 and portrait films are 800×1000. The homepage also supports `?story=dealer#stories` to review a specific example.
+
+For another opportunity, start with a real business decision and use fictional sample records. Adapt the objects, connecting paths, timing and conversation together. Add the new slug to the renderer only after it has its own scene and matching interactive exercise. Keep reduced-motion posters and the transcript useful on their own.
