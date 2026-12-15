@@ -1,0 +1,172 @@
+/* Shared homepage illustration and application details. */
+:root {
+  --sample-paper:#faf7f1;
+  --sample-edge:#d6ccc0;
+  --sample-gutter:clamp(16px,2vw,30px);
+  --sample-speed:220ms;
+}
+.platform-hero .promise h1 {letter-spacing:-.048em;line-height:1.06}
+.platform-hero .promise {margin-bottom:clamp(14px,1.6vw,24px)}
+.platform-hero .hero-offer p {text-wrap:balance}
+.platform-hero .showcase .choose button {min-height:54px}
+.showcase .intro h2 {font-weight:600;letter-spacing:-.038em;max-width:26ch}
+.showcase .intro p,.capability-layout p,.room-grid p {text-wrap:pretty}
+.showcase .work {gap:clamp(24px,5vw,72px);grid-template-columns:32% minmax(0,1fr)}
+.showcase .example,.showcase .web {border-radius:var(--surface-radius)}
+.showcase .appbar {padding:14px var(--sample-gutter)}
+.showcase .appbar strong {display:flex;align-items:center;gap:10px}
+.showcase .appbar strong:before {
+  content:"";display:block;width:14px;height:14px;flex:none;
+  background:linear-gradient(90deg,var(--copper) 42%,transparent 42% 58%,var(--copper) 58%);
+  mask:linear-gradient(#000 42%,transparent 42% 58%,#000 58%);
+}
+.showcase #screen {padding:var(--sample-gutter);font-variant-numeric:tabular-nums}
+.showcase #screen h3 {font:600 clamp(1.24rem,2vw,1.55rem)/1.2 var(--display);letter-spacing:-.02em}
+.showcase .steps button[data-step] {position:relative}
+.showcase .steps button[data-step]:before {
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  font:500 .78rem/1 var(--body);font-variant-numeric:tabular-nums;margin-right:12px
+}
+.showcase #choices {counter-reset:step}
+.showcase .steps small {margin-left:28px}
+.showcase #screen .row {padding-block:13px}
+.showcase .buttons button,.showcase #reset {min-height:44px}
+.showcase .dispatch-board,.showcase .inventory-board {
+  margin-bottom:var(--sample-gutter);background:var(--sample-paper);
+  border:1px solid var(--sample-edge);border-radius:4px;overflow:hidden
+}
+.skyline {position:relative;width:100%;background-size:100% auto;background-position:bottom;background-repeat:no-repeat;aspect-ratio:620/98}
+.skyline strong {
+  position:absolute;left:50%;bottom:38%;transform:translateX(-50%);
+  color:var(--bronze);font:600 clamp(.8rem,1.2vw,1.05rem)/1 var(--display)
+}
+.lane {position:absolute;inset:auto 10% 21% 10%;border-bottom:2px dashed #a59685}
+.lane:before,.lane:after,.lane i {
+  content:"";position:absolute;width:10px;height:10px;top:-4px;
+  border:2px solid var(--bronze);background:var(--sample-paper);border-radius:50%;transform:translateX(-50%)
+}
+.lane:after {left:100%}
+.lane i {left:0;z-index:1;background:var(--bronze)}
+[data-assigned=true] .lane {border-bottom:2px solid var(--bronze)}
+[data-delivered=true] .lane i {left:100%}
+.readout,.inventory-board {display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.readout {padding:2px 5% 10px;line-height:1.25;font-size:.92rem}
+.readout b:last-child {text-align:right}
+.readout span {color:var(--bronze);font-size:.85rem;font-weight:600}
+.inventory-board {grid-template-columns:1fr 1fr 1.35fr;text-align:center;padding:14px 0;font-size:.87rem;color:var(--grey)}
+.inventory-board div+div {border-left:1px solid var(--sample-edge)}
+.inventory-board b {display:block;font:600 1.2rem/1.3 var(--display);color:var(--ink);margin-top:3px}
+.inventory-board div:nth-child(2) b {color:var(--bronze)}
+.showcase .vehicle img {border-radius:4px}
+
+/* One dispatch record connects the seven existing capabilities. */
+.capability-layout {grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(34px,6vw,90px)}
+.capability-layout>div>p:not(.label) {max-width:46ch;margin-top:16px}
+.capabilities {align-self:center}
+.capabilities summary {min-height:76px;grid-template-columns:minmax(128px,.8fr) 1.2fr auto}
+.capabilities details[open] b,.capabilities summary:hover b {color:var(--copper)}
+.capability-band :focus-visible,.room-grid .button:focus-visible {outline-color:var(--copper)}
+.ecosystem {max-width:490px;margin-top:20px}
+.network {position:relative;width:100%;aspect-ratio:480/270;isolation:isolate}
+.network:before {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(#ddd3c838 .8px,transparent .9px) center/14px 14px;
+  mask-image:radial-gradient(ellipse,#000 28%,transparent 76%)
+}
+.traces {position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#96887d;stroke-width:1.4}
+.perimeter {stroke-dasharray:2 6;opacity:.55}
+.signal {stroke:var(--copper);stroke-width:2;opacity:0}
+.overview .signal,.signal.tracing {opacity:1}
+.network button {
+  display:grid;place-items:center;gap:3px;position:absolute;transform:translate(-50%,-50%);
+  background:none;border:0;padding:0;width:32%;min-height:44px;line-height:1.18;
+  color:var(--sand);font-size:clamp(.79rem,1.1vw,.91rem);font-weight:500
+}
+.network button svg,.project-pages svg {stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:1.5}
+.network button svg {width:42%;max-width:62px}
+.network .plinth {fill:var(--carbon);stroke:#827569}
+.network span {padding:1px 4px;background:#272b2e}
+.network button[data-node=Memory] svg {width:62%;max-width:88px;color:var(--copper)}
+.network button:is(:hover,:focus-visible,[aria-pressed=true]) {color:#ffb786}
+.network button[aria-pressed=true] {font-weight:700}
+.dispatch-example {
+  margin-top:12px;border-left:2px solid var(--copper);padding-left:15px;
+  font-size:.9rem;line-height:1.5;min-height:4.5em;color:var(--mist)
+}
+.dispatch-example strong {display:block;color:var(--copper);font-weight:600}
+
+/* Keep the original notebook and its four topics, with one sample open. */
+.room-preview {padding:clamp(20px,2.7vw,40px);min-width:0}
+.room-preview h3 {margin-top:7px;letter-spacing:-.035em}
+.project-pages {margin:18px 0}
+.project-pages details {border-color:var(--light-rule)}
+.project-pages summary {justify-content:flex-start;font-size:.94rem;line-height:1.4;min-height:50px}
+.project-pages summary:after {margin-left:auto;color:var(--bronze)}
+.project-pages svg {width:20px;flex:none;color:var(--bronze)}
+.project-pages details[open] summary,.project-pages summary:hover {color:var(--bronze)}
+.project-pages .entry {
+  background:var(--sample-paper);padding:14px 16px;margin:0 0 16px 32px;
+  border:1px solid var(--sample-edge);border-radius:4px;font-size:.88rem;line-height:1.45
+}
+.entry b {display:block;font-weight:620;margin-bottom:4px}
+.entry span {color:#505251}
+
+@media(min-width:741px) and (max-width:1060px) {
+  .platform-hero .promise h1 {font-size:4.25vw}
+}
+@media(max-width:980px) {
+  .capability-layout {gap:28px}
+  .capabilities summary {grid-template-columns:minmax(0,1fr) auto;gap:4px}
+  .capabilities summary:after {grid-column:2;grid-row:1/3}
+  .network button {font-size:.77rem}
+  .network {min-height:211px}
+  .network button {width:34%}
+  .room-grid {grid-template-columns:1fr 1.15fr;gap:32px}
+}
+@media(max-width:740px) {
+  .platform-hero .promise h1 {font-size:clamp(1.35rem,7.25vw,2.85rem);letter-spacing:-.035em}
+  .platform-hero .promise {gap:14px}
+  .platform-hero .hero-offer p {line-height:1.48;text-wrap:pretty}
+  .capability-layout,.room-grid {grid-template-columns:minmax(0,1fr);gap:26px}
+  .capabilities summary {min-height:63px;grid-template-columns:minmax(98px,.78fr) 1.22fr auto;gap:9px}
+  .capabilities summary:after {grid-column:3;grid-row:1}
+  .capabilities b {font-size:1.08rem}
+  .ecosystem {margin:22px auto 0}
+  .project-pages .entry {margin-left:0}
+}
+@media(max-width:720px) {
+  .showcase .intro h2 {font-size:clamp(1.85rem,7.9vw,2.4rem);margin:12px 0}
+  .showcase .steps button[data-step]:before {display:none}
+  .showcase .steps button[data-step]:not(#reset) {min-height:44px;padding:8px 10px}
+  .showcase #reset {margin:2px 0 8px}
+  .showcase .steps #choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .showcase .steps #choices button {text-align:center;justify-self:stretch}
+  .showcase .steps #choices button:last-child:nth-child(odd) {grid-column:1/-1}
+  .showcase .appbar {gap:6px}
+  .showcase .appbar span {text-align:right}
+  .showcase .appbar strong:before {display:none}
+  .showcase #screen .row {font-size:.9rem}
+  .showcase #screen .buttons button {width:100%}
+  .showcase .inventory-board,.showcase .readout {font-size:.79rem}
+  .showcase .inventory-board b {font-size:1rem}
+  .readout span {font-size:.75rem}
+  .skyline {min-height:52px}
+  .skyline strong {bottom:40%}
+  .showcase #play,.showcase #again {width:38px}
+}
+@media(max-width:365px) {
+  .capabilities summary {grid-template-columns:minmax(0,1fr) auto;gap:4px}
+  .capabilities summary:after {grid-column:2;grid-row:1/3}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .network button svg {transition:transform var(--sample-speed)}
+  .network button:is(:hover,:focus-visible) svg {transform:translateY(-3px)}
+  .overview .signal {animation:trace-record 1.2s ease-out}
+  .signal.tracing {animation:trace-record 1s ease-out, sample-selected 1s ease-out}
+  @keyframes sample-selected {from {stroke-width:4}}
+  .project-pages details[open] .entry,.capabilities details[open] p,.showcase #screen .ok {animation:sample-in var(--sample-speed) ease-out}
+  .dispatch-board[data-delivered=true] .lane i {animation:delivery .85s ease-in-out}
+  @keyframes trace-record {from {stroke-dasharray:6 165;stroke-dashoffset:0} to {stroke-dasharray:6 165;stroke-dashoffset:-162}}
+  @keyframes sample-in {from {opacity:.2;transform:translateY(4px)}}
+  @keyframes delivery {from {left:0}}
+}

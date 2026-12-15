@@ -105,6 +105,17 @@ def verify(browser, url):
             for cap in caps.all():
                 cap.locator("summary").click()
                 assert cap.locator("p").is_visible()
+                key = cap.get_attribute("id").split("-")[1]
+                page.wait_for_selector(f'[data-node="{key}"][aria-pressed="true"]')
+            for node in page.locator("[data-node]").all():
+                node.press("Enter")
+                assert page.locator("#" + node.get_attribute("aria-controls")).evaluate("d => d.open")
+                assert page.inner_text(".dispatch-example span") == node.get_attribute("data-example")
+                assert page.locator(".signal").first.evaluate("p => getComputedStyle(p).animationName") == "none"
+            for topic in page.locator(".project-pages summary").all()[1:]:
+                topic.click()
+                assert page.locator(".project-pages .entry:visible").count() == 1
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.locator(".myth-collection > summary").click()
             assert page.locator(".myths details").count() == 7
             for i in [1, 0]:

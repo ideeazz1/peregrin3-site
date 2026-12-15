@@ -8,6 +8,7 @@ EMAIL = "mailto:ivan@ivanadiaz.com?subject="
 from spaces import capabilities, spaces
 from command_center import dashboard
 from showcase import showcase
+from illustrations import ecosystem, notebook
 
 cases = [
     (("Tax & multiservice", "Impuestos y multiservicios"), ("One tax return. A much bigger picture.", "Una declaración cuenta solo parte de la historia."),
@@ -125,7 +126,7 @@ def render(spanish, space=None):
         t("The signed change meets the original quote.", "El cambio firmado se vincula con la cotización."),
         t("Your teammate knows what to invoice.", "Tu compañero sabe qué facturar.")
     ]
-    head = head.replace("</head>", f'<link rel="stylesheet" href="{prefix}home/showcase.css"><script defer src="{prefix}home/showcase.js"></script></head>')
+    head = head.replace("</head>", f'<link rel="stylesheet" href="{prefix}home/showcase.css"><script defer src="{prefix}home/showcase.js"></script><link rel="stylesheet" href="{prefix}home/previews.css"></head>')
     database_request = mail(("Request my free business database, 5 automations and 1-hour on-site consultation", "Solicitud gratuita de base de datos, 5 automatizaciones y consulta de una hora en mi negocio"))
     hero = f'''<main id="main"><section class="platform-hero wrap">
       <div class="promise"><h1>{t("One connected platform.","Una plataforma conectada.")} <em>{t("Built around your business.","A la medida de tu negocio.")}</em></h1>
@@ -140,8 +141,8 @@ def render(spanish, space=None):
       <figcaption class="sr">{' '.join(beats)}</figcaption></figure></details></section>'''
     platform = f'''<section data-header-tone="carbon" id="build" class="capability-band"><div class="wrap section capability-layout">
       <div>{label(t("The platform","La plataforma"))}<h2>{t("Give your team the whole picture.","Que tu equipo vea el panorama completo.")}</h2>
-      <p>{t("These are design options for your custom platform. Ivan works with your team to decide what to build and which tools to connect.","Estas son opciones para diseñar tu plataforma. Ivan trabaja con tu equipo para decidir qué crear y qué herramientas conectar.")}</p></div>
-      <div class="capabilities">{''.join(f'<details name="capability"><summary><b>{local(name)}</b><span>{local(tag)}</span></summary><p>{local(example)}</p></details>' for name,tag,example in capabilities)}</div></div></section>'''
+      <p>{t("These are design options for your custom platform. Ivan works with your team to decide what to build and which tools to connect.","Estas son opciones para diseñar tu plataforma. Ivan trabaja con tu equipo para decidir qué crear y qué herramientas conectar.")}</p>{ecosystem(t)}</div>
+      <div class="capabilities">{''.join(f'<details name="capability" id="feature-{name[0]}"><summary><b>{local(name)}</b><span>{local(tag)}</span></summary><p>{local(example)}</p></details>' for name,tag,example in capabilities)}</div></div></section>'''
     industry = f'''<section class="wrap section industry-section" id="industries">{label(t("Industry Spaces","Espacios por sector"))}
       <div class="section-head"><h2>{t("One foundation. Your way of working.","Una base común. Tu forma de trabajar.")}</h2>
       <p>{t("Explore how the same platform could fit three different teams.","Descubre cómo una misma plataforma puede adaptarse a tres equipos distintos.")}</p></div>
@@ -152,7 +153,7 @@ def render(spanish, space=None):
 <div class="compare-card"><div class="paper-label">{t("One client's file","El expediente de un cliente")}</div><div class="switch" hidden><button data-compare="0">{t('Before','Antes')}</button><button data-compare="1">{t('After','Después')}</button></div>
 {''.join(f'<div class="comparison view-{i}" data-view><h3>{text}</h3><ul>{comparison(i)}</ul><p>{note}</p></div>' for i,(text,note) in enumerate([(t('Three separate records.','Tres registros sueltos.'),t('Who needs a call? Someone has to piece it together.','¿A quién llamamos? Alguien tiene que reunir las pistas.')),(t('One clear next step.','Un siguiente paso claro.'),t('The owner can review the deadline and ask Ana whether she needs help renewing.','La persona a cargo puede revisar la fecha y preguntarle a Ana si necesita ayuda con la renovación.'))]))}</div></section>
 '''
-    room = f'''<section data-header-tone="carbon" class="room-section" id="aerie"><div class="wrap section room-grid"><div>{label(t('The Aerie · Client Room','The Aerie · Sala de clientes'))}<h2>{t('A place to work together.','Un espacio para trabajar juntos.')}</h2><p>{t('Bring a bid, a document or a new idea into the conversation with Ivan. This notebook illustrates the proposed Client Room. Existing account holders can use Client Login.', 'Revisa con Ivan una licitación, un documento o una idea nueva. Este cuaderno ilustra la sala de clientes propuesta. Si ya tienes cuenta, usa el acceso para clientes.')}</p>{cta(login,t('Client Login','Acceso para clientes'))}</div><div class="room-preview"><div class="paper-label">{t('Workspace concept','Concepto de la sala')}</div><h3>{t('Project notebook','Cuaderno del proyecto')}</h3><ul>{''.join('<li>'+local(x)+'</li>' for x in room_features)}</ul><small>{t('Proposed features · sample view','Funciones propuestas · vista de ejemplo')}</small></div></div></section>
+    room = f'''<section data-header-tone="carbon" class="room-section" id="aerie"><div class="wrap section room-grid"><div>{label(t('The Aerie · Client Room','The Aerie · Sala de clientes'))}<h2>{t('A place to work together.','Un espacio para trabajar juntos.')}</h2><p>{t('Bring a bid, a document or a new idea into the conversation with Ivan. This notebook illustrates the proposed Client Room. Existing account holders can use Client Login.', 'Revisa con Ivan una licitación, un documento o una idea nueva. Este cuaderno ilustra la sala de clientes propuesta. Si ya tienes cuenta, usa el acceso para clientes.')}</p>{cta(login,t('Client Login','Acceso para clientes'))}</div><div class="room-preview"><div class="paper-label">{t('Workspace concept','Concepto de la sala')}</div><h3>{t('Project notebook','Cuaderno del proyecto')}</h3>{notebook(t, room_features)}<small>{t('Proposed features · sample view','Funciones propuestas · vista de ejemplo')}</small></div></div></section>
 '''
     work = f'''<section class="section wrap" id="fleet">{label(t('Selected work','Proyectos realizados'))}<h2>{t("See what we've built.","Conoce lo que hemos creado.")}</h2><div class="products">{''.join(f'<a class="product" href="{LIVE}/{key}/"><img loading="lazy" width="1050" height="665" src="{a}{key}.webp" alt="{t("Screenshot of","Captura de")} {name}"><div><small>{local(category)}</small><h3>{name} <span aria-hidden="true">↗</span></h3><p>{local(summary)}</p></div></a>' for key,name,category,summary in products)}</div></section>
 '''
