@@ -52,7 +52,7 @@ h2{font-size:clamp(2.15rem,3.75vw,4.5rem);letter-spacing:-.045em;font-weight:550
 .selector{gap:18px}
 .choose{gap:46px}
 .choose button{font-size:1.2rem;gap:14px;font-weight:560;line-height:1.2;letter-spacing:-.025em;padding:19px 0;position:relative}
-.choose img{width:81px;height:51px;object-fit:cover;border-radius:6px;object-position:75% 45%}
+.choose img{width:81px;height:51px;object-fit:cover;border-radius:6px;object-position:center}
 .choose small{font:400 .89rem/1.5 Inter;color:var(--grey);letter-spacing:normal;display:block;margin-top:2px}
 .choose button[aria-pressed=true],.choose button:hover{color:var(--rust)}
 .choose button[aria-pressed=true]:before{content:'';position:absolute;background:#c56e3d;inset:auto 0 0;height:4px}
@@ -93,6 +93,7 @@ video{width:100%;height:100%;object-fit:contain;display:block;background:#1e2529
 #how,.example,#stories{scroll-margin-top:calc(var(--mast-height,80px) + 14px)}
 #screen .web{min-width:0}
 .vehicle img{display:block}
+.vehicle img[src$="tierra-pickup.webp"],.choose img{object-fit:contain;object-position:center;background:#f4f2ea}
 @media(max-width:720px){#stories{width:100%}.choose{flex-wrap:nowrap;overflow-x:auto}.choose button{flex:none;width:calc(50% - 5px)}.walkthrough{padding-block:36px}.steps button{line-height:1.2}}
 }
 .architect>img.offer-logo{aspect-ratio:1;height:auto;background:transparent;object-fit:contain}

@@ -15,12 +15,12 @@ def showcase(t, lang, prefix):
         f'<small>{escape(item["title"])}</small></span></button>'
         for i, item in enumerate(copy["items"])
     )
-    labels = t(("Dashboard", "In action", "Messages", "Free offer"),
-               ("Panel", "En acción", "Mensajes", "Gratis"))
+    labels = t(("Workflow", "Dashboard", "Messages", "Free offer"),
+               ("En acción", "Panel", "Mensajes", "Gratis"))
     chapters = "".join(f'<button data-time="{SERIES["starts"][i]}">{text}</button>'
                        for i, text in zip((0, 1, 2, 6), labels))
     payload = json.dumps(copy, ensure_ascii=False).replace("</", "<\\/")
-    return f'''<div class="showcase" data-assets="{assets}" hidden>
+    return f'''<div class="showcase" data-assets="{assets}" data-duration="{SERIES['starts'][-1]}" hidden>
 <script type="application/json" id="story-data">{payload}</script>
 <section id="stories" class="story-wrap" aria-label="{t('Business examples','Ejemplos de negocios')}" aria-roledescription="{t('carousel','carrusel')}">
 <div class="selector">

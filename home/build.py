@@ -70,7 +70,7 @@ def render(spanish, space=None):
     def space_card(item):
         href = f"spaces/{item['slug']}/index.html"
         return f'''<a class="space-card" id="case-{item['case']}" href="{href}">
-          <img src="{a}{item['photo']}.webp" loading="lazy" width="800" height="600" alt="">
+          <img src="{a}{item['photo']}.webp" loading="lazy" width="1120" height="680" alt="">
           <div><h3>{local(item['name'])}</h3><p>{local(item['hook'])}</p><span aria-hidden="true">↗</span></div></a>'''
 
     def secondary_case(i):
@@ -139,7 +139,7 @@ def render(spanish, space=None):
         <p>{t("Fictional demo · T-17 is free in Waco at 2 PM. A shipper needs a dry van to Dallas at 3 PM. Review the $425 offer before booking.", "Demo ficticia · El T-17 queda libre en Waco a las 2. Un cliente necesita una caja seca para Dallas a las 3. Revisa la oferta de $425 antes de reservar.")}</p></div></noscript>
         <div class="space-stage">{dashboard(t, login, mark)}</div>
       </div></details>
-      <details class="handoff-demo"><summary>{t("Watch a five-second handoff","Ver el traspaso en cinco segundos")}</summary><figure class="platform-film"><video playsinline muted preload="none" data-src="{a}platform-handoff.mp4" poster="{a}platform-studio.webp" aria-hidden="true"></video>
+      <details class="handoff-demo"><summary>{t("Watch a five-second handoff","Ver el traspaso en cinco segundos")}</summary><figure class="platform-film"><video playsinline muted preload="none" data-src="{a}platform-handoff.mp4" poster="{a}platform-handoff.webp" aria-hidden="true"></video>
       <div class="film-titles" aria-hidden="true"><small>{t("Illustrative film · The order change","Ejemplo ilustrativo · El cambio de pedido")}</small>{''.join(f'<strong data-beat{"" if i==2 else " hidden"}>{beat}</strong>' for i,beat in enumerate(beats))}</div>
       <button class="film-control" hidden type="button" data-play="{t('Play film','Reproducir video')}" data-pause="{t('Pause film','Pausar video')}" data-replay="{t('Replay film','Volver a ver')}">▶</button>
       <figcaption class="sr">{' '.join(beats)}</figcaption></figure></details></section>'''
