@@ -14,7 +14,8 @@ async function renderShot(page,job,out,proof){
   const output=short||phone?size:[1280,664];
   const tab=await ctx.newPage(),issues=[];
   tab.on('pageerror',e=>issues.push(String(e)));
-  const html=short?require('./short.cjs')(job):film(job);
+  const auction=job.id==='auction';
+  const html=short?require('./short.cjs')(job):auction?require('./auction.cjs')(job):film(job);
   const file=path.join(out,key+'.html');
   fs.writeFileSync(file,html);
   await tab.goto(pathToFileURL(file).href);
@@ -38,6 +39,11 @@ async function renderShot(page,job,out,proof){
     await sharp(image).resize(phone?320:short?480:580).png().toFile(path.join(out,key+'-'+time+'.png'));
     if(time===(short?4.75:6.6)&&!proof)await sharp(image).resize(...output).webp({quality:92}).toFile(path.join(assets,key+'.webp'));
   }
+  if(auction&&!proof){
+    await tab.evaluate(()=>{window.__timelines.tierra.seek(9,false)});
+    const board=await tab.locator('#board').screenshot();
+    await sharp(board).webp({quality:94}).toFile(path.join(__dirname,'boards',key+'.webp'));
+  }
   if(short&&!proof&&job.lang==='en'&&job.id!=='platform-handoff'){
     await tab.evaluate(()=>{document.querySelector('#words').style.display='none'});
     const image=await capture(4.75);
@@ -52,11 +58,14 @@ async function renderShot(page,job,out,proof){
        '-pix_fmt','yuv420p','-c:v','libx264','-crf','17','-threads','2','-g','48','-preset','veryfast','-movflags','+faststart',dest],
       {stdio:['pipe','ignore','inherit']});
     const done=once(ff,'close');
+    const motion=auction
+      ? [[0,11.12],[12.27,14.5],[15.38,17.92],[18.76,20.5],[21.89,22.7]]
+      : [[0,10.55],[12.27,14.25],[15.38,17.33],[18.99,19.44],[21.89,22.7]];
     let buffer;
     for(let frame=0;frame<(short?5:28)*fps;frame++){
       const time=frame/fps;
       // Reuse the identical frames during reading holds.
-      if(short||time<10.55||[[12.27,14.25],[15.38,17.33],[18.99,19.44],[21.89,22.7]].some(([a,b])=>time>=a&&time<=b))buffer=await capture(time);
+      if(motion.some(([a,b])=>time>=a&&time<=b))buffer=await capture(time);
       if(!ff.stdin.write(buffer))await once(ff.stdin,'drain');
     }
     ff.stdin.end();
@@ -69,7 +78,8 @@ async function renderShot(page,job,out,proof){
 module.exports=async function run(args){
   const art=(await import('./objects.mjs')).default;
   if(args.includes('--thumbnails')){
-    for(const [name,object,box] of [['freight',art.truckSvg,'128 -6 564 360'],['pickup',art.pickup,'92 82 516 330']]){
+    for(const [name,object,box] of [['freight',art.truckSvg,'128 -6 564 360'],['pickup',art.pickup,'92 82 516 330'],['civic',art.sedan,'82 77 536 342']]){
+      if(args.includes('auction')&&name!=='civic')continue;
       const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="840" height="536" viewBox="${box}" stroke-linejoin="round">${art.defs}${object}</svg>`;
       await sharp(Buffer.from(svg)).flatten({background:'#f4f2ea'}).webp({quality:93}).toFile(path.join(assets,'tierra-'+name+'.webp'));
     }
@@ -95,7 +105,7 @@ module.exports=async function run(args){
     const ids=series.en.items.map(x=>x.id);
     if(new Set(ids).size!==ids.length||ids.join()!==series.es.items.map(x=>x.id).join())throw Error('Check localized scenario ids');
     for(const lang of ['en','es'])for(const story of series[lang].items){
-      if(!['broker','dealer'].includes(story.id)||story.messages.length!==4)throw Error('Define the new workflow before rendering '+story.id);
+      if(!['broker','dealer','auction'].includes(story.id)||story.messages.length!==4)throw Error('Define the new workflow before rendering '+story.id);
       for(const phone of [false,true]){
         jobs.push({story,id:story.id,copy:series[lang],key:lang+'-'+story.id+(phone?'-mobile':''),phone,art,lang});
       }
