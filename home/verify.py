@@ -54,14 +54,19 @@ def verify(browser, url):
             check_corners(page, ".command-center, .login, .button, .cc-room a, .film-control, .switch button, .confirm-load, .rail-toggle", 5 * 96 / 72)
             assert page.locator("header").evaluate("el => getComputedStyle(el).borderBottomWidth === '0px'")
             assert page.locator(".mast nav").evaluate("el => getComputedStyle(el).borderTopWidth === '0px'")
-            assert "Montemayor Trucking, LLC" in page.locator("#cc-heading").inner_text()
+            assert "Montemayor Trucking, LLC" in page.locator("#cc-heading").text_content()
             offer = page.locator(".hero-offer a").get_attribute("href")
             assert offer.startswith("mailto:ivan@ivanadiaz.com?subject=")
             assert ("free" if code == "en" else "gratuita") in offer
+            assert page.locator(".architect img").get_attribute("src").endswith("peregrin3-p-copper.svg")
+            assert page.locator("#reel").evaluate("v => v.paused")
+            assert page.locator(".choose button").count() >= 2
             if width in [390, 1440]:
                 size = "mobile" if width == 390 else "desktop"
                 save_capture(page, f"{code}-{size}.webp")
                 save_capture(page, f"{code}-{size}-full.webp", True)
+            page.locator(".fleet-demo > summary").click()
+            if width in [390, 1440]:
                 frame = page.locator(".space-stage").screenshot(animations="disabled")
                 Image.open(BytesIO(frame)).save(REVIEW / f"{code}-{size}-dashboard.webp", quality=90, method=5)
             assert page.locator(".cc-grid > section").count() == 4
@@ -105,8 +110,7 @@ def verify(browser, url):
             for i in [1, 0]:
                 page.locator(f'[data-compare="{i}"]').click()
                 assert page.locator(f".view-{i}").is_visible()
-            page.locator(".starter summary").click()
-            assert page.locator(".starter p").is_visible()
+            assert page.locator("#architect .button").get_attribute("href") == offer
             for selector in [".login", ".cc-room a", "#aerie .button"]:
                 assert page.locator(selector).get_attribute("href") == "https://peregrin3-client-rooms.fly.dev/rooms/"
             assert page.locator(".promise h1 em").evaluate("el => getComputedStyle(el).color") == page.locator("#aerie .button").evaluate("el => getComputedStyle(el).backgroundColor")
@@ -147,22 +151,25 @@ def verify(browser, url):
     page = browser.new_page(viewport={"width":1440,"height":1000})
     page.goto(url)
     heading = page.locator("h1").inner_text()
+    page.wait_for_function("document.querySelector('#reel').currentTime > 0.1")
+    page.locator(".fleet-demo > summary").click()
     page.locator(".workflow-path").scroll_into_view_if_needed()
     page.wait_for_selector(".workflow-path.played")
     page.locator(".handoff-demo summary").click()
     page.locator(".platform-film").scroll_into_view_if_needed()
-    page.wait_for_function("document.querySelector('video').currentTime > 0.1")
+    page.wait_for_function("document.querySelector('.platform-film video').currentTime > 0.1")
     page.locator(".film-control").click()
-    assert page.locator("video").evaluate("v => v.paused")
+    assert page.locator(".platform-film video").evaluate("v => v.paused")
     page.locator(".film-control").click()
-    page.wait_for_function("document.querySelector('video').ended")
+    page.wait_for_function("document.querySelector('.platform-film video').ended")
     assert page.locator("h1").inner_text() == heading
     assert page.locator("[data-beat]").last.is_visible()
     page.locator(".film-control").click()
-    page.wait_for_function("document.querySelector('video').currentTime > 0.1 && !document.querySelector('video').ended")
+    page.wait_for_function("document.querySelector('.platform-film video').currentTime > 0.1 && !document.querySelector('.platform-film video').ended")
     page.close()
     page = browser.new_page(java_script_enabled=False)
     page.goto(url)
+    page.locator(".fleet-demo > summary").click()
     assert page.locator(".row-label:visible").count() == 4
     assert page.locator("[data-truck-view]:visible").count() == 2
     page.locator(".capabilities summary").first.click()

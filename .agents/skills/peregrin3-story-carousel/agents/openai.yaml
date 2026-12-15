@@ -1,0 +1,4 @@
+interface:
+  display_name: "Peregrin3 Story Carousel"
+  short_description: "Create consistent bilingual Peregrin3 demo films"
+  default_prompt: "Use $peregrin3-story-carousel to add a new industry example to the Peregrin3 carousel."

@@ -1,0 +1,89 @@
+"""Smoke-test both story players and local examples in an actual Chrome browser."""
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from pathlib import Path
+from threading import Thread
+from playwright.sync_api import sync_playwright
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+def check(browser, url, lang, width):
+    page=browser.new_page(viewport={"width":width,"height":900}, reduced_motion='reduce')
+    page.set_default_timeout(7000)
+    errors=[]
+    page.on("pageerror",lambda e: errors.append(str(e)))
+    # SimpleHTTPRequestHandler lacks the byte-range support of the production CDN.
+    def media(route):
+        path=Path(__file__).resolve().parent/'assets'/route.request.url.rsplit('/',1)[1]
+        data=path.read_bytes()
+        r=route.request.headers.get('range')
+        if r:
+            start=int(r.split('=')[1].split('-')[0])
+            route.fulfill(status=206, body=data[start:],content_type='video/mp4',
+                          headers={'Accept-Ranges':'bytes','Content-Range':f'bytes {start}-{len(data)-1}/{len(data)}'})
+        else:
+            route.fulfill(body=data,content_type='video/mp4')
+    page.route('**/assets/*.mp4',media)
+    page.goto(url+('/es/' if lang=='es' else '/'))
+    def action(a):
+        page.locator(f'[data-act="{a}"]').click()
+    def screen():
+        assert page.evaluate('document.body.scrollWidth<=innerWidth')
+        assert not errors, errors
+    page.locator('#reel').scroll_into_view_if_needed()
+    page.wait_for_function("document.querySelector('#reel').readyState>=1")
+    assert page.locator('#reel').evaluate("v=>v.paused")
+    assert page.locator('img[src*="ivan.webp"]').count()==0
+    for tab in page.locator('[data-story]').all():
+        tab.click()
+        page.wait_for_function("document.querySelector('#reel').readyState>=1")
+        info=page.locator('#reel').evaluate('v=>[v.videoWidth,v.videoHeight,v.duration,v.currentSrc]')
+        assert info[:3]==([800,1000,28] if width<=720 else [1280,664,28]),info
+        assert '/'+lang+'-' in info[3]
+        assert info[3]==page.locator('#download').evaluate('el=>el.href')
+        for c in page.locator('[data-time]').all():
+            c.click()
+            page.wait_for_function("!document.querySelector('#reel').seeking")
+            screen()
+        assert page.locator('#endLink').is_visible()
+        page.locator('.try').click()
+        if 'dealer' in info[3]:
+            action('sold')
+            assert page.locator('.listings .vehicle').count()==0
+            action('1');action('lookup');action('2')
+            page.fill('[data-key=price]', '33000');action('publish')
+            assert '$33,000' in page.inner_text('#screen')
+            action('3');action('apply');action('4');action('credit');action('submit')
+        elif 'broker' in info[3]:
+            action('match');action('1')
+            page.fill('[data-key=rate]', '345')
+            assert page.inner_text('#margin')=='$80'
+            page.check('[data-check=carrier]');page.check('[data-check=shipper]')
+            action('2');action('book');action('3');page.check('[data-check=receipt]');action('invoice')
+        assert page.locator('#screen .ok').is_visible()
+        screen()
+    page.emulate_media(reduced_motion='no-preference')
+    page.locator('[data-story="0"]').click()
+    page.wait_for_function("document.querySelector('#reel').currentTime>.1")
+    page.locator('#reel').evaluate('v=>v.currentTime=27.7')
+    page.wait_for_function("document.querySelectorAll('[data-story]')[1].getAttribute('aria-pressed')==='true'")
+    page.locator('#play').click()
+    assert page.locator('#reel').evaluate('v=>v.paused')
+    screen()
+    page.close()
+    print(lang,width,'passed',flush=True)
+
+if __name__=='__main__':
+    server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(Path(__file__).resolve().parents[1])))
+    Thread(target=server.serve_forever,daemon=True).start()
+    try:
+        with sync_playwright() as p:
+            b=p.chromium.launch(channel='chrome')
+            for lang in ['en','es']:
+                for width in [390,1440,320,768]:
+                    check(b,'http://127.0.0.1:'+str(server.server_port),lang,width)
+            b.close()
+    finally:
+        server.shutdown()
