@@ -13,8 +13,10 @@ function followup({story,copy,art,dealer,t,customIntro}){
   return `<div id="conversation">
     ${customIntro||`<div class="intro"><div class="kicker">${story.rewind}</div><h2>${story.fix}</h2>${timeline}</div>`}
     <div class="chat">${story.messages.map(([who,line],i)=>`<div class="bubble msg${i} ${i===story.alert?'alert':i===3?'mine':''}"><small>${who}</small>${line}</div>`).join('')}</div>
-  </div>
-  <div id="offer"><div><div class="wordmark"><img src="mark.svg">Peregrin3</div>
+  </div>${offer(copy)}`;
+}
+function offer(copy){
+  return `<div id="offer"><div><div class="wordmark"><img src="mark.svg">Peregrin3</div>
     <h2>${copy.ad.join('<br>')}</h2><strong>${copy.free}</strong><p>${copy.invite}<br>ivan@ivanadiaz.com</p>
     </div><img class="falcon" src="mark.svg"></div>`;
 }
@@ -63,4 +65,4 @@ h2,p{margin:0}.intro h2{font:570 61px/1.04 Outfit;letter-spacing:-.042em;margin:
  .falcon{display:none}#offer h2{font-size:49px}#offer p{font-size:33px}.wordmark{font-size:48px}.wordmark img{width:75px}
 }
 `;
-module.exports={followup,extraCSS,animateConversation};
+module.exports={followup,extraCSS,animateConversation,offer};

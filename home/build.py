@@ -126,7 +126,7 @@ def render(spanish, space=None):
         t("The signed change meets the original quote.", "El cambio firmado se vincula con la cotización."),
         t("Your teammate knows what to invoice.", "Tu compañero sabe qué facturar.")
     ]
-    head = head.replace("</head>", f'<link rel="stylesheet" href="{prefix}home/showcase.css"><script defer src="{prefix}home/showcase.js"></script><link rel="stylesheet" href="{prefix}home/previews.css"><link rel="stylesheet" href="{prefix}home/instrument/story.css"><link rel="stylesheet" href="{prefix}home/instrument/dashboard.css"><script defer src="{prefix}home/instrument/story.js"></script><script defer src="{prefix}home/instrument/live.js"></script></head>')
+    head = head.replace("</head>", f'<link rel="stylesheet" href="{prefix}home/showcase.css?v=cpa1"><script defer src="{prefix}home/showcase.js?v=cpa1"></script><link rel="stylesheet" href="{prefix}home/previews.css"><link rel="stylesheet" href="{prefix}home/instrument/story.css"><link rel="stylesheet" href="{prefix}home/instrument/dashboard.css"><script defer src="{prefix}home/instrument/story.js"></script><script defer src="{prefix}home/instrument/live.js"></script></head>')
     database_request = mail(("Request my free business database, 5 automations and 1-hour on-site consultation", "Solicitud gratuita de base de datos, 5 automatizaciones y consulta de una hora en mi negocio"))
     hero = f'''<main id="main"><section class="platform-hero wrap">
       <div class="promise"><h1>{t("One connected platform.","Una plataforma conectada.")} <em>{t("Built around your business.","A la medida de tu negocio.")}</em></h1>

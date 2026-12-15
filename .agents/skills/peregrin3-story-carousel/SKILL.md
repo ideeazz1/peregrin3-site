@@ -10,7 +10,8 @@ Work in the current `ideeazz1/peregrin3-site` checkout. Find the production temp
 - Ask what happened the last time the business had this problem if no specific incident can be inferred. Use fictional details. Pick one ordinary moment someone would recognize, a visible cost or inconvenience, and a specific task that would have prevented it.
 - Give the customer or owner a line they could actually say. Keep it short enough for two lines. Explain the situation in a sentence. Avoid promises of increased revenue, invented testimonials and stock AI slogans.
 - Show how the outcome changes. Use four short, timed messages from identifiable participants. Show the record or alert that connects them, then a person acting on the information. Keep names, times, prices, IDs and the ending consistent across the dashboard, captions, transcript and interactive demo.
-- End with the supplied Peregrin3 falcon logo and the same free offer in both languages. The package includes a custom business database, five automations and a one-hour on-site consultation. Keep Ivan’s portrait out of the spot and contact section. Change the offer only on explicit direction.
+- Show the free offer before the signature in both languages. The package includes a custom business database, five automations and a one-hour on-site consultation. Keep Ivan’s portrait out of the spot and contact section. Change the offer only on explicit direction.
+- Reserve the final three seconds of every finished film for the [Peregrin3 signature](../../../home/films/README.md#video-signature). The copper falcon traces the P, then the completed mark and lowercase **peregrin3.com** hold together on one clean frame. Use the shared renderer in every language and format. Set `signatureSeconds` to 3 for both localized entries so the offer link ends before the flight.
 
 ## Produce
 
@@ -23,6 +24,6 @@ Work in the current `ideeazz1/peregrin3-site` checkout. Find the production temp
 
 ## Verify
 
-Run `python -B home/verify_showcase.py` and `python -B home/verify.py` with Python Playwright, Chrome and Pillow. The latter writes review captures. Check at 320, 390, 768 and 1440 pixels. Confirm autoplay, manual selection, poster, chapter seeking, pause, reduced motion, download, transcript and contact link, plus no state loss or layout overflow as scenarios change. Confirm each actual encoded file ends in the branded offer. Compare existing files for unintended drift.
+Run `python -B home/verify_showcase.py` and `python -B home/verify.py` with Python Playwright, Chrome and Pillow. The latter writes review captures. Check at 320, 390, 768 and 1440 pixels. Confirm autoplay, manual selection, poster, chapter seeking, pause, reduced motion, download, transcript and contact link, plus no state loss or layout overflow as scenarios change. Inspect the opening second and play the closing seconds of each encoded file. Decode its final frame and verify the P and domain remain visible without a fade. Compare existing files for unintended drift.
 
 Use the user's requested review or release scope. A reusable skill alone does not authorize publishing. For an authorized release, verify the live localized HTML and media against the approved build. Provide real clickable links.
