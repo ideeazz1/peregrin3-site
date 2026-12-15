@@ -1,5 +1,5 @@
 // Replay the decision. Each advance in the illustration corresponds to one message.
-function followup({story,copy,art,dealer,t}){
+function followup({story,copy,art,dealer,t,customIntro}){
   const icon=(picture,x,y,z,cx,cy)=>`<g transform="translate(${x} ${y}) scale(${z}) translate(${-cx} ${-cy})">${picture.replace(/ id="[^"]+"/g,'')}</g>`;
   const start=dealer?icon(art.signed,109,145,.81,350,252):icon(art.palletSvg,111,141,.8,177,257);
   const action=dealer?icon(art.site,365,143,.73,350,222):icon(art.truckSvg,357,143,.475,409,172);
@@ -11,7 +11,7 @@ function followup({story,copy,art,dealer,t}){
     ${[start,action,end].map((part,i)=>`<g class="step${i}">${part}<text x="${[109,360,620][i]}" y="270" text-anchor="middle" class="caption" font-size="26">${captions[i]}</text></g>`).join('')}
   </svg>`;
   return `<div id="conversation">
-    <div class="intro"><div class="kicker">${story.rewind}</div><h2>${story.fix}</h2>${timeline}</div>
+    ${customIntro||`<div class="intro"><div class="kicker">${story.rewind}</div><h2>${story.fix}</h2>${timeline}</div>`}
     <div class="chat">${story.messages.map(([who,line],i)=>`<div class="bubble msg${i} ${i===story.alert?'alert':i===3?'mine':''}"><small>${who}</small>${line}</div>`).join('')}</div>
   </div>
   <div id="offer"><div><div class="wordmark"><img src="mark.svg">Peregrin3</div>
@@ -20,10 +20,10 @@ function followup({story,copy,art,dealer,t}){
 }
 function animateConversation(tl,fade,set){
   const dealer=!!document.querySelector('.mini .listing');
+  if(document.querySelector('.mini-road')){
   set('.mini-road',{attr:{'stroke-dasharray':'1 1','stroke-dashoffset':1}});
   tl.to('.mini-road',{attr:{'stroke-dashoffset':.5},duration:1,ease:'sine.inOut'},12.32);
   tl.to('.mini-road',{attr:{'stroke-dashoffset':0},duration:1,ease:'sine.inOut'},dealer?15.42:16.22);
-  for(let i=0;i<4;i++)fade('.msg'+i,10+3*i,.37,14);
   for(let i=1;i<=2;i++){
     set('.step'+i,{opacity:.21});
     tl.to('.step'+i,{opacity:1,duration:.44},i===1?12.85:dealer?15.85:16.8);
@@ -32,6 +32,8 @@ function animateConversation(tl,fade,set){
     tl.to('.mini .listing',{opacity:0,y:6,duration:.38},13.4);
     fade('.mini .removed',13.82,.36,5);
   }
+  }
+  for(let i=0;i<4;i++)fade('.msg'+i,10+3*i,.37,14);
   tl.to('#conversation',{opacity:0,duration:.38},21.93);
   fade('#offer',22,.4);
   fade('#offer strong',22.21,.42,8);

@@ -33,7 +33,7 @@ function website(){
 function restart(){
   if(photo) URL.revokeObjectURL(photo);
   photo='';step=0;
-  state={sold:false,lookup:false,miles:38120,price:32500,published:false,applied:false,consent:false,credit:false,submitted:false,matched:false,rate:350,carrier:false,shipper:false,booked:false,receipt:false,billed:false};
+  state={phase:0,channels:[],sold:false,lookup:false,miles:38120,price:32500,published:false,applied:false,consent:false,credit:false,submitted:false,matched:false,rate:350,carrier:false,shipper:false,booked:false,receipt:false,billed:false};
   render();
 }
 function selectStory(index){
@@ -113,8 +113,94 @@ function inventoryBoard(){
     <div>${t('Application','Solicitud')}<b>${file}</b></div>
   </div>`;
 }
-const examples={broker:freight,dealer};
-const readouts={broker:dispatchBoard,dealer:inventoryBoard};
+// Keep the auction demo local. The only simulated events are the completed
+// handoffs. Listing visibility and notifications follow the stock state.
+function arrivalBoard(){
+  const {stock}=stories[mode].car;
+  const phase=state.phase;
+  return '<div class="inventory-board arrival-board"><div>'+t('Stock','Unidad')+'<b>'+(phase?stock:'—')+'</b></div><div>'+t('Inventory','Inventario')+'<b>'+
+    (phase>=4?t('Ready','Listo'):phase>=2?t('In prep','En proceso'):phase?t('In transit','En camino'):'—')+
+    '</b></div><div>'+t('Website','Página web')+'<b>'+(phase>=4?t('Listed','Publicado'):t('Off','Sin publicar'))+'</b></div></div>';
+}
+function auction(){
+  const story=stories[mode],{year,make,model,stock,vin,price,miles,photos}=story.car;
+  const name=year+' '+make+' '+model;
+  const {phase,channels}=state;
+  const social=['Instagram','Facebook'];
+  const platforms=[...social,'Google Ads'];
+  const chosen=platforms.filter(label=>channels.includes(label));
+  const ad=chosen.includes('Google Ads');
+  const channelText=chosen.join(t(' and ',' y '));
+  const listing='<div class="vehicle"><img src="'+assets+story.image+'.webp" alt=""><div><b>'+name+'</b>'+
+      note(stock+' · '+miles.toLocaleString('en-US')+' mi')+'<strong>'+money(price)+'</strong></div></div>';
+  const task=(who,time,msg)=>'<div class="arrival-alert"><b>'+who+' · '+time+'</b><span>'+msg+'</span></div>';
+  const hint=note(t('This is a simulation. No notifications, posts or ads leave this page.','Es una simulación. Los avisos, las publicaciones y los anuncios se quedan en esta página.'));
+  const next=(label,action)=>group(act(label,action));
+  const move=dest=>next(story.steps[dest][0],String(dest));
+  const heading=label=>'<h3>'+label+'</h3>';
+  const content=()=>{
+    if(step>phase)return heading(t('First, finish this step','Primero completa este paso'))+
+      '<p>'+story.steps[phase][1]+'</p>'+move(phase);
+    if(step===0){
+      const receipt='<div class="auction-bill"><div><b>'+t('Auction bill of sale','Factura de subasta')+'</b><small>Rio Auto Sales</small></div><div class="serial">VIN '+vin+'</div></div>';
+      return heading(t('A car just sold at auction','Compra en la subasta'))+receipt+
+        (phase?row(t('VIN match','Datos del VIN'),name)+row(t('Stock number','Unidad'),stock)+move(1):
+        next(t('Scan sample VIN','Escanear VIN de ejemplo'),'scan-vin')+note(t('Try the sample bill. No camera or upload needed.','Usa la factura de ejemplo. No necesitas cámara ni archivos.')));
+    }
+    if(step===1)return heading(t('VIN matched','VIN identificado'))+row(t('Year','Año'),year)+row(t('Make','Marca'),make)+row(t('Model','Modelo'),model)+
+      row(t('Stock number','Unidad'),stock)+note(t('The VIN fills in the vehicle details. The dealership assigns the stock number.','El VIN proporciona los datos del auto. La agencia asigna el número de unidad.'))+
+      (phase===1?next(t('Confirm arrival at the lot','Confirmar llegada al lote'),'arrive'):ok(t('Checked in at 9:00 AM.','Recibido a las 9:00 a. m.'))+move(2));
+    if(step===2)return heading(t('Detailing task','Tarea de limpieza'))+
+      task('Luis',t('9:00 AM','9:00 a. m.'),t('The Civic just arrived. Pick up the keys at the front desk and detail C-231.','Llegó el Civic. Recoge las llaves en recepción y limpia la unidad C-231.'))+
+      (phase===2?note(t('Check-in added the Civic to inventory and sent Luis this notification.','Al registrar la llegada, se agregó el Civic al inventario y se avisó a Luis.'))+
+      next(t('Mark detailing complete','Terminar limpieza'),'detail'):ok(t('Luis finished at 10:15 AM. Maya was notified.','Luis terminó a las 10:15 a. m. Se le avisó a Maya.'))+move(3));
+    if(step===3&&phase===3)return heading(t('Photo task','Tarea de fotografía'))+
+      task('Maya',t('10:15 AM','10:15 a. m.'),t('C-231 is clean. Take the listing photos and save them to this stock number.','La unidad C-231 ya está limpia. Toma las fotos y guárdalas en su ficha.'))+
+      row(t('Verified mileage','Millas verificadas'),miles.toLocaleString('en-US')+' mi')+
+      row(t('Approved price','Precio autorizado'),money(price))+
+      next(t('Save 12 sample photos','Guardar 12 fotos de ejemplo'),'attach-photos')+note(t('The website will publish automatically once the photo set is saved.','El sitio publicará el auto automáticamente al guardar las fotos.'));
+    if(step===3)return heading(t('Now on the website','Ya está en la página'))+
+      '<div class="web"><div class="address">Rio Auto Sales · '+t('Public inventory','Inventario en línea')+'</div><div class="listings">'+listing+'</div></div>'+
+      row(t('10:35 AM · Stock file','10:35 a. m. · Ficha'),photos+t(' photos saved',' fotos guardadas'))+
+      row(t('10:36 AM · Website','10:36 a. m. · Sitio web'),t('Published','Publicado'))+
+      next(t('Choose where to promote it','Elegir dónde promocionarlo'),'4');
+    if(step===4){
+      const choice=label=>'<button data-act="channel" data-channel="'+label+'" aria-pressed="'+chosen.includes(label)+'"><i aria-hidden="true">'+(chosen.includes(label)?'✓':'')+'</i>'+label+'</button>';
+      const channelsUI='<div class="auction-channels"><div><b>'+t('Social post','Publicación en redes')+'</b>'+social.map(choice).join('')+'</div><div><b>'+t('Or a search ad','O un anuncio')+'</b>'+choice('Google Ads')+'</div></div>';
+      const preview=ad?'<div class="search-ad">'+note(t('Sponsored · Rio Auto Sales','Patrocinado · Rio Auto Sales'))+'<b>'+name+' · '+money(price)+'</b><p>'+t('See 12 photos and request a test drive.','Mira las 12 fotos y solicita una prueba de manejo.')+' '+stock+'</p></div>':
+        listing+'<p>'+t('Just in at Rio Auto Sales. Want a test drive? Message us about ','Acaba de llegar a Rio Auto Sales. ¿Quieres probarlo? Pregunta por la unidad ')+stock+'.</p>';
+      return heading(t('Where should buyers see it?','¿Dónde quieres anunciarlo?'))+channelsUI+
+        (chosen.length?'<div class="web"><div class="address">'+channelText+t(' · Preview',' · Vista previa')+'</div><div class="auction-preview">'+preview+'</div></div>'+
+         next(ad?t('Simulate Google ad','Simular anuncio de Google'):t('Simulate post','Simular publicación'),'promote'):
+         note(t('Choose one or both social networks, or select Google Ads.','Elige una o ambas redes sociales, o selecciona Google Ads.')))+hint;
+    }
+    return heading(t('Waiting for the first inquiry','En espera de la primera consulta'))+
+      ok(channelText+' · '+(ad?t('Sample ad created','Anuncio simulado creado'):t('Sample post published','Publicación simulada')))+
+      row(t('Listing','Anuncio'),name+' · '+stock)+row(t('Inquiries','Consultas'),t('Pending','Pendientes'))+
+      note(t('New responses would appear here under the same stock number.','Las respuestas aparecerían aquí bajo el mismo número de unidad.'))+
+      group(act(t('Try another channel','Probar otro canal'),'another'),act(t('Start over','Reiniciar'),'restart',true))+hint;
+  };
+  return '<div class="arrival" data-phase="'+phase+'">'+content()+'</div>';
+}
+function advanceAuction(action,channel){
+  const s=state;
+  const moves=['scan-vin','arrive','detail','attach-photos','promote'];
+  if(action==='another'){s.phase=step=4;s.channels=[];return}
+  if(action==='channel'){
+    const prior=s.channels;
+    if(prior.includes(channel))s.channels=prior.filter(name=>name!==channel);
+    else s.channels=channel==='Google Ads'?[channel]:[...prior.filter(name=>name!=='Google Ads'),channel];
+    s.phase=4;
+    return;
+  }
+  if(action===moves[s.phase]&&(action!=='promote'||s.channels.length)){
+    s.phase++;
+    // Leave the newly published website visible before asking about promotion.
+    step=action==='attach-photos'?3:s.phase;
+  }
+}
+const examples={broker:freight,dealer,auction};
+const readouts={broker:dispatchBoard,dealer:inventoryBoard,auction:arrivalBoard};
 function render(){
   $('choices').innerHTML=stories[mode].steps.map(([title,desc],i)=>'<button data-step="'+i+'" aria-pressed="'+(step===i)+'">'+title+(step===i?'<small>'+desc+'</small>':'')+'</button>').join('');
   const id=stories[mode].id;
@@ -156,6 +242,7 @@ root.addEventListener('click',event=>{
   const field=$('screen').querySelector('[data-key]');if(field&&!field.reportValidity())return;
   if(dest!==undefined) step=Number(dest);
   else if(!isNaN(Number(a)))step=Number(a);
+  else if(stories[mode].id==='auction')advanceAuction(a,b.dataset.channel);
   else switch(a){
     case 'sold':state.sold=!state.sold;break;
     case 'lookup':state.lookup=true;step=1;break;
@@ -202,6 +289,7 @@ function loadFilm(time=0){
   $('download').href=reel.src;
   reel.setAttribute('aria-label',stories[mode].name+t(' · Illustrated story',' · Historia ilustrada'));
   $('transcript').innerHTML='<p><strong>'+stories[mode].shop+t(' · Fictional dashboard</strong></p><p>',' · Panel ficticio</strong></p><p>')+stories[mode].quote.replace('<br>',' ')+' '+stories[mode].context+'</p>'+
+    (stories[mode].sequence?'<p>'+stories[mode].sequence+'</p>':'')+
     stories[mode].messages.map(([a,b])=>'<p><strong>'+a+'</strong> '+b+'</p>').join('')+
     '<p>'+copy.ad.join(' ')+' '+copy.free+' · ivan@ivanadiaz.com</p>';
   reel.onloadedmetadata=()=>{if(id===loadId&&time>0)reel.currentTime=time};

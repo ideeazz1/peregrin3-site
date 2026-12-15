@@ -36,8 +36,9 @@ def check(browser, url, lang, width):
     page.wait_for_function("document.querySelector('#reel').readyState>=1")
     assert page.locator('#reel').evaluate("v=>v.paused")
     assert page.locator('img[src*="ivan.webp"]').count()==0
-    assert page.locator('.choose img[src*="tierra-"]').count()==2
+    assert page.locator('.choose img[src*="tierra-"]').count()==3
     assert [int(c.get_attribute('data-time')) for c in page.locator('[data-time]').all()]==[0,7,10,22]
+    assert page.locator('.choose').evaluate("el=>el.scrollWidth<=el.clientWidth+1")
     for tab in page.locator('[data-story]').all():
         tab.click()
         page.wait_for_function("document.querySelector('#reel').readyState>=1")
@@ -63,6 +64,41 @@ def check(browser, url, lang, width):
             assert '$33,000' in page.inner_text('#screen')
             assert page.locator('.inventory-board b').all_text_contents()[:2]==['1','1']
             action('3');action('apply');action('4');action('credit');action('submit')
+        elif 'auction' in info[3]:
+            def phase(n):
+                assert page.locator('.arrival').get_attribute('data-phase')==str(n)
+                screen()
+            def channel(name):
+                page.locator(f'[data-channel="{name}"]').click()
+            phase(0)
+            page.locator('[data-step="5"]').click()
+            assert page.locator('[data-act="promote"]').count()==0
+            action('0');action('scan-vin');phase(1)
+            assert all(item in page.inner_text('#screen') for item in ['2023','Honda','Civic','C-231'])
+            action('arrive');phase(2)
+            assert 'Luis' in page.inner_text('.arrival-alert')
+            assert page.locator('.listings').count()==0
+            action('detail');phase(3)
+            assert 'Maya' in page.inner_text('.arrival-alert')
+            assert page.locator('.listings').count()==0
+            action('attach-photos');phase(4)
+            assert '$21,900' in page.inner_text('.listings')
+            action('4')
+            assert page.locator('[data-act="promote"]').count()==0
+            channel('Instagram');channel('Facebook')
+            assert page.locator('[data-channel][aria-pressed=true]').count()==2
+            action('promote');phase(5)
+            assert all(item in page.inner_text('.ok') for item in ['Instagram','Facebook'])
+            action('another');channel('Facebook');channel('Google Ads')
+            assert page.locator('[data-channel][aria-pressed=true]').count()==1
+            assert page.locator('.search-ad').is_visible()
+            action('promote');phase(5)
+            assert 'Google Ads' in page.inner_text('.ok')
+            page.locator('[data-story="0"]').click();tab.click()
+            phase(5)
+            page.locator('#reset').click();phase(0)
+            assert page.locator('.listings').count()==0
+            continue
         elif 'broker' in info[3]:
             action('match');action('1')
             assert page.inner_text('.skyline strong')=='T-17'

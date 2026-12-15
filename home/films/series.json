@@ -124,6 +124,76 @@
             "Review the buyer’s permission and the application before any credit request or lender submission."
           ]
         ]
+      },
+      {
+        "id": "auction",
+        "image": "tierra-civic",
+        "alert": 1,
+        "shop": "Rio Auto Sales",
+        "car": {
+          "year": 2023,
+          "make": "Honda",
+          "model": "Civic",
+          "stock": "C-231",
+          "vin": "••••••••••••03231",
+          "price": 21900,
+          "miles": 28410,
+          "photos": 12
+        },
+        "name": "Auction arrival",
+        "sequence": "The VIN on the auction bill of sale fills in 2023 Honda Civic. Check-in at 9 AM creates a detailing task for Luis. At 10:15 AM he marks C-231 clean, and Maya gets a photo request. Sales can choose Instagram and Facebook or a Google ad.",
+        "title": "From the auction to the website",
+        "day": "Friday",
+        "quote": "“It’s on the lot.<br>Why isn’t it online?”",
+        "context": "A Civic just arrived from auction. The keys are at the front desk, but nobody told the detailer.",
+        "rewind": "Rio Auto Sales · C-231",
+        "fix": "Ready for a buyer.",
+        "messages": [
+          [
+            "Maya · Photos · 10:35 AM",
+            "All 12 photos are in the Civic’s file."
+          ],
+          [
+            "Inventory · 10:36 AM",
+            "C-231 updated. The listing is live on our website."
+          ],
+          [
+            "Sales · 10:40 AM",
+            "Let’s share it on Instagram and Facebook."
+          ],
+          [
+            "Sales desk · 10:41 AM",
+            "Both posts are up. Waiting for the first inquiry."
+          ]
+        ],
+        "question": "The Civic just arrived. Who tells the detailer?",
+        "setup": "Scan the auction bill of sale and follow the Civic from check-in to its first listing. Then choose where you’d promote it.",
+        "steps": [
+          [
+            "Scan VIN",
+            "Use the VIN on the auction bill of sale to fill in the year, make and model."
+          ],
+          [
+            "Check in",
+            "Confirm the car is on the lot. The stock record updates and the detailer gets a task."
+          ],
+          [
+            "Detailing",
+            "When the car is clean, mark the job done. The photographer gets the keys and a notification."
+          ],
+          [
+            "Photos",
+            "Add the photos to this stock number. The website uses the same approved price and photos as inventory."
+          ],
+          [
+            "Promote",
+            "Preview a social post or a Google ad. Choose a channel before starting a simulation."
+          ],
+          [
+            "Results",
+            "Keep track of replies and inquiries for this car. No results are assumed."
+          ]
+        ]
       }
     ]
   },
@@ -240,6 +310,76 @@
           [
             "Enviar al banco",
             "Revisa la autorización del comprador y la solicitud antes de consultar su crédito o enviar los datos."
+          ]
+        ]
+      },
+      {
+        "id": "auction",
+        "image": "tierra-civic",
+        "alert": 1,
+        "shop": "Rio Auto Sales",
+        "car": {
+          "year": 2023,
+          "make": "Honda",
+          "model": "Civic",
+          "stock": "C-231",
+          "vin": "••••••••••••03231",
+          "price": 21900,
+          "miles": 28410,
+          "photos": 12
+        },
+        "name": "De la subasta",
+        "sequence": "Al leer el VIN de la factura se identifica un Honda Civic 2023. A las 9 a. m., al recibir el auto, se asigna la limpieza a Luis. A las 10:15 a. m. Luis termina y Maya recibe la tarea de fotografiar la unidad C-231. Ventas puede elegir Instagram y Facebook o un anuncio de Google.",
+        "title": "Del lote al sitio web",
+        "day": "Viernes",
+        "quote": "«Ya está en el lote.<br>¿Por qué no sale en la página?»",
+        "context": "Acaba de llegar un Civic de la subasta. Las llaves están en recepción, pero nadie avisó al equipo de limpieza.",
+        "rewind": "Rio Auto Sales · C-231",
+        "fix": "Listo para la venta.",
+        "messages": [
+          [
+            "Maya · Fotos · 10:35 a. m.",
+            "Ya guardé las 12 fotos en la ficha del Civic."
+          ],
+          [
+            "Inventario · 10:36 a. m.",
+            "Ficha C-231 actualizada. El auto ya aparece en la página."
+          ],
+          [
+            "Ventas · 10:40 a. m.",
+            "Vamos a compartirlo en Instagram y Facebook."
+          ],
+          [
+            "Ventas · 10:41 a. m.",
+            "Ya se publicó en ambas redes. Esperamos la primera consulta."
+          ]
+        ],
+        "question": "Ya llegó el Civic. ¿Quién avisa al equipo de limpieza?",
+        "setup": "Escanea el VIN de la factura de subasta y sigue el Civic hasta que aparezca en tu página. Luego elige dónde promocionarlo.",
+        "steps": [
+          [
+            "Escanear VIN",
+            "El VIN de la factura de subasta permite consultar el año, la marca y el modelo."
+          ],
+          [
+            "Recibir auto",
+            "Al confirmar la llegada, se actualiza el inventario y se avisa al equipo de limpieza."
+          ],
+          [
+            "Limpieza",
+            "Al terminar la limpieza, se le asigna la tarea a la fotógrafa."
+          ],
+          [
+            "Fotos",
+            "Guarda las fotos en la ficha del auto. La página usa el precio aprobado y las fotos del inventario."
+          ],
+          [
+            "Promoción",
+            "Elige entre una publicación en redes o un anuncio de Google."
+          ],
+          [
+            "Resultados",
+            "Consulta las respuestas y los mensajes sobre esta unidad cuando lleguen."
           ]
         ]
       }
