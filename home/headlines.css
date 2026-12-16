@@ -1,0 +1,32 @@
+.headlines {
+  position: relative;
+  min-width: 0;
+  padding-right: 42px;
+  container-type: inline-size;
+}
+.platform-hero .headlines h1 {
+  font-size: min(4.25vw, 8.2cqw, 4.45rem);
+  max-width: none;
+}
+.headlines h1 > span {display: block}
+.headline-toggle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--light-rule);
+  border-radius: 50%;
+  color: var(--carbon);
+  background: transparent;
+}
+.headline-toggle:hover {border-color: var(--copper)}
+.headline-toggle:focus-visible {outline-color: var(--carbon)}
+@media(max-width: 740px) {
+  .platform-hero .headlines h1 {font-size: min(8.15cqw, 2.85rem)}
+  .platform-hero .headlines h1:lang(es) {font-size: min(7.9cqw, 2.85rem)}
+}

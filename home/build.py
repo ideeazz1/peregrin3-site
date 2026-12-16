@@ -1,5 +1,6 @@
 """Render both static homepages. Run with Python 3 from any directory."""
 from pathlib import Path
+from html import escape
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -128,8 +129,30 @@ def render(spanish, space=None):
     ]
     head = head.replace("</head>", f'<link rel="stylesheet" href="{prefix}home/showcase.css?v=cpa1"><script defer src="{prefix}home/showcase.js?v=cpa1"></script><link rel="stylesheet" href="{prefix}home/previews.css"><link rel="stylesheet" href="{prefix}home/instrument/story.css"><link rel="stylesheet" href="{prefix}home/instrument/dashboard.css"><script defer src="{prefix}home/instrument/story.js"></script><script defer src="{prefix}home/instrument/live.js"></script></head>')
     database_request = mail(("Request my free business database, 5 automations and 1-hour on-site consultation", "Solicitud gratuita de base de datos, 5 automatizaciones y consulta de una hora en mi negocio"))
+    head = head.replace("</head>", f'<link rel="stylesheet" href="{prefix}home/headlines.css"><script defer src="{prefix}home/headlines.js"></script></head>')
+    headlines = [
+        t(("Stop adapting to software.", "Make it adapt to you."), ("¿Adaptarte al software?", "Que se adapte a ti.")),
+        t(("Own your data.", "Decide what it does."), ("Tus datos son tuyos.", "Tú decides cómo usarlos.")),
+        t(("A client is due for renewal.", "Your system follows up."), ("¿Ya toca renovar?", "Tu sistema avisa al cliente.")),
+        t(("Your business. Your rules.", "Your own platform."), ("Tu negocio. Tus reglas.", "Tu propia plataforma.")),
+        t(("Imagine how it should work.", "We’ll build it."), ("Imagina cómo funcionaría.", "Nosotros lo creamos.")),
+        t(("If you took tomorrow off,", "what would stop?"), ("Si mañana te tomaras el día,", "¿qué se detendría?")),
+        t(("That quote you sent Friday.", "Who followed up?"), ("La cotización del viernes.", "¿Quién le dio seguimiento?")),
+        t(("What if your software", "handled the follow-up?"), ("¿Y si tu sistema", "le diera seguimiento?")),
+        t(("What if your next sale", "is in last year’s client list?"), ("¿Y si tu próxima venta", "está en tu lista de clientes?")),
+        t(("Finish this sentence.", "“I wish my software could…”"), ("Completa la frase.", "«Ojalá mi sistema pudiera…»")),
+        t(("You bring the idea.", "We’ll build it around you."), ("Tú pones la idea.", "La hacemos a tu medida.")),
+    ]
+    messages = ''.join(
+        f'<span{"" if i == 0 else " hidden"}>{escape(first)} <em>{escape(second)}</em></span>'
+        for i, (first, second) in enumerate(headlines)
+    )
     hero = f'''<main id="main"><section class="platform-hero wrap">
-      <div class="promise"><h1>{t("One connected platform.","Una plataforma conectada.")} <em>{t("Built around your business.","A la medida de tu negocio.")}</em></h1>
+      <div class="promise"><div class="headlines">
+      <h1 aria-live="off">{messages}</h1>
+      <button type="button" class="headline-toggle" hidden data-pause="{t('Pause headlines','Pausar titulares')}" data-play="{t('Play headlines','Reproducir titulares')}">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path/></svg>
+      </button></div>
       <div class="hero-offer"><p>{t("A custom database, 5 automations and a 1-hour on-site consultation. All free.","Una base de datos a medida, 5 automatizaciones y una hora de consulta en tu negocio. Todo gratis.")}</p>
       {cta(database_request,t("Get the free offer","Solicitar la oferta gratuita"),"button dark")}</div></div>
       {showcase(t, lang, prefix)}

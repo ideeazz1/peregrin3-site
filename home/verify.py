@@ -46,7 +46,9 @@ def verify(browser, url):
             page.goto(url + path)
             heading = page.locator("h1").inner_text()
             assert page.locator("html").get_attribute("lang") == code
-            assert ("platform" in heading.lower() if code == "en" else "plataforma" in heading.lower())
+            assert heading.startswith("Stop adapting to software." if code == "en" else "¿Adaptarte al software?")
+            assert page.locator(".headlines h1 > span:visible").count() == 1
+            assert page.locator(".headline-toggle").get_attribute("aria-label") == ("Play headlines" if code == "en" else "Reproducir titulares")
             assert page.locator(".platform-film video").get_attribute("src") is None
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             check_corners(page, ".cc-panel", 4)
@@ -138,7 +140,7 @@ def verify(browser, url):
             assert page.locator("#architect .button").get_attribute("href") == offer
             for selector in [".login", ".cc-room a", "#aerie .button"]:
                 assert page.locator(selector).get_attribute("href") == "https://peregrin3-client-rooms.fly.dev/rooms/"
-            assert page.locator(".promise h1 em").evaluate("el => getComputedStyle(el).color") == page.locator("#aerie .button").evaluate("el => getComputedStyle(el).backgroundColor")
+            assert page.locator(".promise h1 em:visible").evaluate("el => getComputedStyle(el).color") == page.locator("#aerie .button").evaluate("el => getComputedStyle(el).backgroundColor")
             assert [el.get_attribute("href") for el in page.locator(".product").all()] == [
                 "https://peregrin3.com/" + product + "/" for product in ["nido", "jobswoop", "bid-flight"]]
             hrefs = [a.get_attribute("href") for a in page.locator(".space-card").all()]
@@ -175,6 +177,9 @@ def verify(browser, url):
 
     page = browser.new_page(viewport={"width":1440,"height":1000})
     page.goto(url)
+    heading = page.locator("h1").inner_text()
+    page.wait_for_function("initial => document.querySelector('h1').innerText !== initial", arg=heading)
+    page.locator(".headline-toggle").click()
     heading = page.locator("h1").inner_text()
     page.wait_for_function("document.querySelector('#reel').currentTime > 0.1")
     page.locator(".fleet-demo > summary").click()
