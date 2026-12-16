@@ -103,7 +103,8 @@ def render(spanish, space=None):
 <body id="top"><a class="skip" href="#main">{t("Skip to content","Saltar al contenido")}</a>
 <header><div class="wrap mast"><a class="brand" href="{section_home or '#top'}">{brand}</a><nav aria-label="{t('Main navigation','Navegación principal')}"><a href="{section_home}#build">{t('Platform','Plataforma')}</a><a href="{section_home}#industries">{t('Industries','Sectores')}</a><a href="{section_home}#fleet">{t('Our work','Proyectos')}</a><a href="{section_home}#architect">{t('Build with Ivan','Crea con Ivan')}</a></nav>
 <div class="head-actions"><a class="language" lang="{t('es','en')}" hreflang="{t('es','en')}" href="{peer}">{t('Español','English')}</a><a class="login" href="{login}">{t('Client Login','Acceso clientes')} <span aria-hidden="true">↗</span></a></div></div></header>'''
-    foot = f'''</main><footer id="contact"><div class="wrap foot"><a class="brand" href="#top">{brand}</a><p>{t('Your business. Your data. Your intelligence. Your opportunities.','Tu negocio. Tus datos. Tu inteligencia. Tus oportunidades.')}</p><a href="{contact}">{t('Contact Ivan','Contacta a Ivan')} ↗</a></div></footer></body></html>'''
+    lending = '<a href="/commercial-lending/">Commercial Lending · Coming soon</a>' if not spanish and not space else ''
+    foot = f'''</main><footer id="contact"><div class="wrap foot"><a class="brand" href="#top">{brand}</a><p>{t('Your business. Your data. Your intelligence. Your opportunities.','Tu negocio. Tus datos. Tu inteligencia. Tus oportunidades.')}</p>{lending}<a href="{contact}">{t('Contact Ivan','Contacta a Ivan')} ↗</a></div></footer></body></html>'''
     if space:
         steps = [
             (t("Bring together", "Qué reunir"), local(space["inputs"])),
