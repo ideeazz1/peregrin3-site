@@ -138,14 +138,19 @@ def check_text(page):
 
 
 def check_palette(page):
-    # Cross the kitchen / steps boundary in both directions.
-    for selector, tone in [("#sample-kitchen", "dark"), ("#how", "light"), ("#sample-kitchen", "dark")]:
+    # The three films share a light surface with their own tint in both scroll directions.
+    for selector, tone in [("#film", "light"), ("#samples", "samples"), ("#sample-kitchen", "samples"),
+                           ("#how", "light"), ("#sample-kitchen", "samples"), ("#try", "dark")]:
         page.locator(selector).evaluate("el => el.scrollIntoView({behavior:'instant'})")
         page.wait_for_function("""tone => {
             const body = document.body;
+            const mast = document.querySelector('.mast');
+            const tint = getComputedStyle(body, '::before');
             return body.dataset.surface === tone &&
-                getComputedStyle(body).getPropertyValue('--daylight').trim() === (tone === 'light' ? '1' : '0') &&
-                getComputedStyle(body).backgroundColor === getComputedStyle(document.querySelector('.mast')).backgroundColor;
+                getComputedStyle(body).getPropertyValue('--daylight').trim() === (tone === 'dark' ? '0' : '1') &&
+                tint.opacity === (tone === 'samples' ? '1' : '0') &&
+                tint.opacity === getComputedStyle(mast, '::before').opacity &&
+                getComputedStyle(body).backgroundColor === getComputedStyle(mast).backgroundColor;
         }""", arg=tone)
         assert page.locator(".how").evaluate("el => getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)'")
     page.evaluate("scrollTo({top:0, behavior:'instant'})")
