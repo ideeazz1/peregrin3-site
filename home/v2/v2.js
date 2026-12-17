@@ -7,16 +7,34 @@
   const ease = t => 1 - Math.pow(1 - t, 3);
   const inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-  /* Header tone follows the section under it */
-  const mast = $('.mast');
-  const tone = () => {
-    const y = mast.offsetHeight / 2;
-    const sec = $$('main > section, footer').find(s => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
-    const light = sec && sec.dataset.tone === 'light';
-    mast.classList.toggle('on-light', !!light);
-    mast.classList.toggle('scrolled', scrollY > 10 && !light);
-  };
-  addEventListener('scroll', tone, { passive: true }); tone();
+  /* One palette for the entire viewport. Follow the incoming content,
+     ignoring small reversals around the crossing point. */
+  const stops = $$('main > section, #samples').map(section => ({
+    start: section.querySelector('.wrap') || section,
+    tone: section.dataset.tone
+  }));
+  const page = document.body;
+  let current = -1;
+  function updateTone() {
+    const trigger = Math.min(innerHeight * .65, 550);
+    let next = 0;
+    for (let i = 1; i < stops.length; i++) {
+      const top = stops[i].start.getBoundingClientRect().top;
+      if (top > trigger + (i <= current ? 12 : 0)) break;
+      next = i;
+    }
+    // A short final section may never reach the trigger on a tall screen.
+    if (scrollY + innerHeight >= doc.scrollHeight - (current === stops.length - 1 ? 68 : 56)) next = stops.length - 1;
+    if (next !== current) {
+      current = next;
+      page.dataset.surface = stops[next].tone;
+    }
+  }
+  updateTone();
+  addEventListener('scroll', updateTone, { passive: true });
+  addEventListener('resize', updateTone);
+  addEventListener('pageshow', updateTone);
+  new ResizeObserver(updateTone).observe(page);
 
   /* Hero field: drifting dust and thin arcs */
   const cv = $('.field');
@@ -75,15 +93,6 @@
       requestAnimationFrame(step);
     }
   }
-
-  /* Start the next section just before it enters so a quick scroll never lands on a blank panel. */
-  const reveal = $$('.film-in > *, .samples-head, .sample, .how > .wrap > .label, .how h2, .step, .try-in > div:first-child, .console, .offer-in > *, .op-in > *, .foot-in');
-  reveal.forEach(el => el.classList.add('rv'));
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } }), { rootMargin: "0px 0px 56px", threshold: 0 });
-  reveal.forEach(el => {
-    if (still) el.classList.add('in-view');
-    else io.observe(el);
-  });
 
   /* Step demos */
   const type = (el, text, done) => {

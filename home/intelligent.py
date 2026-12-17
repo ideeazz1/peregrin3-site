@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LIVE = "https://peregrin3.com"
 LOGIN = "https://peregrin3-client-rooms.fly.dev/rooms/"
 CONTACT = "ivan@ivanadiaz.com"
-V = "v2e"
+V = "v2f"
 
 MARK = ('<svg class="mark" viewBox="0 0 320 320" aria-hidden="true"><rect width="320" height="320" rx="72" fill="#0B1118"/>'
         '<g transform="translate(52 12) scale(0.92)"><path d="M 40 160 C 100 130, 175 100, 170 55 C 166 20, 120 12, 96 34 C 78 50, 76 90, 78 130 C 80 165, 86 190, 104 210" fill="none" stroke="#EDF5FA" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -81,7 +81,7 @@ def render(es):
 <p class="meta">{t("32 seconds · with sound", "32 segundos · con sonido · en inglés")}</p></div>
 <div class="phone"><video controls muted playsinline loop preload="metadata" poster="{a}v2/launch-reel.webp" aria-label="{t('Peregrin3 launch film', 'Video de lanzamiento de Peregrin3')}"><source src="{a}v2/launch-reel.mp4" type="video/mp4"></video>
 <button class="sound" hidden type="button" aria-pressed="false">{t("Sound on", "Activar sonido")}</button></div></div>
-<div class="wrap samples" id="samples"><div class="samples-head"><p class="label">{t("Sample client films", "Videos de muestra")}</p><h3>{t("Every client gets a film made for their business.", "Cada cliente recibe un video hecho para su negocio.")}</h3>
+<div class="wrap samples" id="samples" data-tone="dark"><div class="samples-head"><p class="label">{t("Sample client films", "Videos de muestra")}</p><h3>{t("Every client gets a film made for their business.", "Cada cliente recibe un video hecho para su negocio.")}</h3>
 <p>{t("See how a contractor fills a crew’s schedule, a tax office tracks returns and a remodeler protects the profit on a kitchen project.", "Vea cómo un contratista encuentra trabajo para su cuadrilla, una oficina controla las declaraciones y un remodelador protege su ganancia.")}</p></div>
 {''.join(f'''<figure class="sample" id="sample-{k}"><div class="phone sm"><video controls playsinline preload="none" aria-label="{name} · {meta}" poster="{a}v2/sample-{k}.webp"><source src="{a}v2/sample-{k}.mp4" type="video/mp4"></video></div><figcaption><b>{name}</b><span>{meta}</span></figcaption></figure>''' for k, name, meta in [
     ("electrical", t("Electrical contractor", "Contratista eléctrico"), t("Spanish · 42 s · Illustrative example", "Español · 42 s · Ejemplo ilustrativo")),
@@ -159,7 +159,7 @@ def render(es):
 <small>{t("Opens your email app with the message ready to send to Ivan.", "Abre tu correo con el mensaje listo para Ivan.")}</small></form></div></section>'''
 
     products = [("nido", "Nido", t("Tax checklist", "Lista para impuestos")), ("jobswoop", "JobSwoop", t("Job search", "Búsqueda de empleo")), ("bid-flight", "Bid Flight", t("Public bids", "Licitaciones"))]
-    operator = f'''<section class="operator" data-tone="light"><div class="wrap op-in">
+    operator = f'''<section class="operator" data-tone="dark"><div class="wrap op-in">
 <p class="quote">{t("I'm an operator, not a marketer. I run my own business on the same system I build for clients.",
                     "Soy operador, no vendedor. Mi propio negocio funciona con el mismo sistema que construyo para mis clientes.")}<span>Ivan Diaz · Peregrin3</span></p>
 <div class="built"><small>{t("Also built on Peregrin3", "También creados con Peregrin3")}</small>{''.join(f'<a href="{LIVE}/{k}/"><b>{n}</b><span>{d}</span></a>' for k, n, d in products)}</div></div></section>'''

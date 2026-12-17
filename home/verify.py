@@ -137,11 +137,22 @@ def check_text(page):
     assert not hidden, hidden
 
 
+def check_palette(page):
+    # Cross the kitchen / steps boundary in both directions.
+    for selector, tone in [("#sample-kitchen", "dark"), ("#how", "light"), ("#sample-kitchen", "dark")]:
+        page.locator(selector).evaluate("el => el.scrollIntoView({behavior:'instant'})")
+        page.wait_for_function("""tone => {
+            const body = document.body;
+            return body.dataset.surface === tone &&
+                getComputedStyle(body).getPropertyValue('--daylight').trim() === (tone === 'light' ? '1' : '0') &&
+                getComputedStyle(body).backgroundColor === getComputedStyle(document.querySelector('.mast')).backgroundColor;
+        }""", arg=tone)
+        assert page.locator(".how").evaluate("el => getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)'")
+    page.evaluate("scrollTo({top:0, behavior:'instant'})")
+
+
 def check_still(page, code, width):
-    # Run the real intersection observers before capturing the entire page.
-    for el in page.locator(".rv").all():
-        el.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
-        page.wait_for_function("el => el.classList.contains('in-view')", arg=el.element_handle())
+    assert page.evaluate("getComputedStyle(document.body).transitionDuration === '0s'")
     page.wait_for_selector(".answer.show")
     page.wait_for_selector(".case.shown")
     assert page.locator(".sig.done .p-line").evaluate("line => parseFloat(line.style.strokeDashoffset) === 0")
@@ -153,7 +164,6 @@ def check_still(page, code, width):
     if width in (390, 1440):
         size = "mobile" if width == 390 else "desktop"
         page.evaluate("scrollTo({top:0, behavior:'instant'})")
-        page.wait_for_function("!document.querySelector('.mast').matches('.scrolled,.on-light')")
         save_capture(page, f"{code}-{size}.webp")
         save_capture(page, f"{code}-{size}-full.webp", True)
 
@@ -175,6 +185,7 @@ def verify(browser, url):
                 page.goto(url + path)
                 check_header(page, code, width)
                 if mode == "normal":
+                    check_palette(page)
                     check_films(page)
                     check_console(page, code, url)
                     check_booking(page, code)
