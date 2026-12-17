@@ -70,7 +70,7 @@ def render(es):
 <div class="cta-row"><a class="btn light" href="#offer">{t("Book 15 minutes", "Agenda 15 minutos")} {icon("send")}</a><a class="btn ghost" href="#film">{t("Watch the film", "Ver el video")}</a></div></div>
 <figure class="sig" aria-hidden="true"><svg viewBox="0 0 320 320"><defs><linearGradient id="cu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2C29B"/><stop offset="1" stop-color="#B86E43"/></linearGradient></defs>
 <g transform="translate(52 12) scale(0.92)"><path class="p-ghost" d="{P_PATH}"/><path class="p-line" d="{P_PATH}"/>
-<g class="falcon"><path d="{FALCON}" fill="url(#cu)" transform="scale(1.4)"/></g></g></svg>
+<g class="falcon"><g transform="scale(1.4)"><path d="{FALCON}" fill="url(#cu)"/><circle cx="32" cy="-1" r="2.6" fill="#0B1118"/></g></g></g></svg>
 <figcaption>peregrin3.com</figcaption></figure></div>
 <div class="wrap hero-foot"><span>{t("Built by Ivan Diaz in Texas", "Creado por Ivan Diaz en Texas")}</span><span>{t("English · Español", "Español · English")}</span></div></section>'''
 
