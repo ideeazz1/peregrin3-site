@@ -112,7 +112,7 @@
   </main>
 
 <section class="next" id="opportunities"><div class="wrap">
-  <h2 data-i="oppT">Find work your business does.</h2><p data-i="oppSub">Explore public contracts in Central Texas and the Houston area.</p>
+  <h2 data-i="oppT">Find work your business does.</h2><p data-i="oppSub">Explore public contracts in Central Texas, Houston, El Paso County and Dallas–Fort Worth.</p>
   <p id="bid-freshness" role="status"></p>
   <label for="bid-search" data-i="oppLabel">Search by service, buyer or location</label><input id="bid-search" type="search" placeholder="Try recycling, staffing or Austin">
   <label for="bid-region" id="region-label">Location</label>
@@ -164,6 +164,8 @@
   function add(parent,tag,value){const node=document.createElement(tag);node.textContent=value;parent.append(node);return node}
   const region=byId('bid-region'), near=byId('near-me');
   const metros=[
+    {id:'el-paso',label:'El Paso County',lat:31.76,lon:-106.49,places:/el paso|socorro|horizon city|san elizario|anthony,? tx|clint,? tx/i},
+    {id:'dfw',label:'Dallas–Fort Worth',lat:32.86,lon:-97.04,places:/dallas|fort worth|ft\.? worth|\bdfw\b|tarrant|collin county|denton|irving|arlington|plano|frisco|mckinney|garland|grand prairie|grapevine|richardson/i},
     {id:'houston',label:'Houston metro',lat:29.76,lon:-95.37,places:/houston|harris county|harris health|fort bend|sugar land|pasadena|baytown|pearland|brazoria|league city|woodlands|missouri city|rosenberg|katy|conroe|richmond,? tx/i},
     {id:'austin',label:'Austin metro',lat:30.27,lon:-97.74,places:/austin|georgetown|round rock|hays|travis county|williamson county|san marcos|cedar park|pflugerville/i},
     {id:'san-antonio',label:'San Antonio metro',lat:29.42,lon:-98.49,places:/san antonio|bexar|new braunfels|comal/i}
