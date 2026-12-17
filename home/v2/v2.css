@@ -206,6 +206,13 @@ footer nav{display:flex;gap:24px;flex-wrap:wrap}footer nav a{font-size:14px;text
   .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{white-space:normal;line-height:1.2;padding:10px 6px;font-size:13px}
   .rows li{flex-direction:column;align-items:flex-start;gap:4px}.rows li small{text-align:left}
 }
+@media (scripting:none){
+  .sig figcaption{opacity:1}
+  .case[hidden]{display:block;margin-top:32px}
+  .case .q{white-space:normal}
+  .hero-foot{flex-wrap:wrap;gap:8px}
+  .hero-foot span:last-child{display:inline}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
   .rv{opacity:1;transform:none}

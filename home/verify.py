@@ -4,6 +4,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
 from pathlib import Path
 from threading import Thread
+from urllib.parse import parse_qs, urlsplit
 
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -36,115 +37,159 @@ def check_corners(page, selectors, expected_px):
     assert all(value.endswith("px") and abs(float(value[:-2]) - expected_px) < .01 for value in corners), (selectors, set(corners))
 
 
+HEADINGS = {"en": "Your business, made intelligent.", "es": "Tu negocio, ahora inteligente."}
+SLUGS = ["transportation", "accounting-tax", "builders-contractors"]
+
+
+def check_header(page, code, width):
+    assert page.locator("html").get_attribute("lang") == code
+    assert " ".join(page.locator(".hero h1").inner_text().split()) == HEADINGS[code]
+    for target in ("#how", "#try", "#offer"):
+        assert page.locator(f'header nav a[href="{target}"]').count() == 1
+        assert page.locator(target).is_visible()
+    assert page.locator(".login").get_attribute("href") == "https://peregrin3-client-rooms.fly.dev/rooms/"
+    page.evaluate("document.fonts.ready")
+    assert page.evaluate("document.documentElement.scrollWidth === innerWidth && innerWidth === " + str(width))
+
+
+def check_films(page):
+    films = page.locator("#film video")
+    assert films.count() == 3
+    for video, name in zip(films.all(), ("launch-reel", "sample-electrical", "sample-tax")):
+        # The samples use preload=none. Decode a frame, not just the poster.
+        src = video.evaluate("""async v => {
+            v.muted = true;
+            await v.play();
+            v.pause();
+            if (v.error || !v.videoWidth || !(v.duration > 0)) throw Error(v.currentSrc);
+            return new URL(v.currentSrc).pathname;
+        }""")
+        assert src == f"/home/v2/{name}.mp4", src
+    sound = page.locator(".sound")
+    assert sound.inner_text() in ("Sound on", "Activar sonido")
+    assert sound.get_attribute("aria-pressed") == "false"
+    for pressed in (True, False):
+        sound.click()
+        assert sound.get_attribute("aria-pressed") == str(pressed).lower()
+        assert films.first.evaluate("v => v.muted") != pressed
+
+
+def check_console(page, code, url):
+    tabs = page.get_by_role("tab")
+    assert tabs.count() == 3
+    tabs.first.focus()
+    for index, key in [(1, "ArrowRight"), (0, "ArrowLeft"), (2, "ArrowLeft"), (0, "ArrowRight")]:
+        page.keyboard.press(key)
+        tab = tabs.nth(index)
+        assert tab.evaluate("t => t === document.activeElement && t.ariaSelected === 'true'")
+        assert page.get_by_role("tabpanel").get_attribute("id") == tab.get_attribute("aria-controls")
+
+    for tab, slug in zip(tabs.all(), SLUGS):
+        tab.click()
+        panel = page.get_by_role("tabpanel")
+        assert panel.get_attribute("id") == tab.get_attribute("aria-controls")
+        panel.get_by_role("button", name="Ask" if code == "en" else "Preguntar").click()
+        assert panel.locator(".rows li").count() == 3
+        label = "Suggested next step" if code == "en" else "Siguiente paso sugerido"
+        assert panel.locator(".next small").text_content() == label
+        page.wait_for_function("""() => {
+            const results = document.querySelectorAll('.case:not([hidden]) :is(.rows li,.next)');
+            return results.length === 4 && [...results].every(el =>
+                el.checkVisibility({opacityProperty:true}) && getComputedStyle(el).opacity === '1');
+        }""")
+        assert panel.locator(".more").evaluate("a => a.href") == f"{url}/spaces/{slug}/index.html"
+        assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+
+
+def intercept_booking(route):
+    # Scope a fake location to the original script so mailto never reaches the OS.
+    script = (ROOT / "home/v2/v2.js").read_text(encoding="utf-8")
+    route.fulfill(content_type="application/javascript",
+                  body="(location => {\n" + script + "\n})(window.bookingLocation = {});")
+
+
+def check_booking(page, code):
+    form = page.locator(".book")
+    values = {"name": "Test", "business": "Illustrative example", "task": "Review A & B + café"}
+    for name, value in values.items():
+        field = form.locator(f'[name="{name}"]')
+        assert field.evaluate("el => el.required && el.validity.valueMissing")
+        field.fill(value)
+    assert form.evaluate("f => f.checkValidity()")
+    form.locator("button[type=submit]").click()
+    mail = urlsplit(page.evaluate("window.bookingLocation.href"))
+    assert (mail.scheme, mail.path) == ("mailto", "ivan@ivanadiaz.com")
+    params = parse_qs(mail.query)
+    assert params["subject"] == ["Book 15 minutes with Ivan" if code == "en" else "Agendar 15 minutos con Ivan"]
+    assert all(value in params["body"][0] for value in values.values())
+
+
+def check_text(page):
+    # Playwright's :visible alone considers fully transparent text visible.
+    hidden = page.locator("main *").evaluate_all("""els => els.filter(el =>
+        [...el.childNodes].some(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim())
+        && !(document.documentElement.classList.contains('js') && el.closest('.case[hidden],.hero-foot span:last-child'))
+        && !el.checkVisibility({opacityProperty:true, visibilityProperty:true})
+    ).map(el => el.textContent.trim())""")
+    assert not hidden, hidden
+
+
+def check_still(page, code, width):
+    # Run the real intersection observers before capturing the entire page.
+    for el in page.locator(".rv").all():
+        el.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
+        page.wait_for_function("el => el.classList.contains('in-view')", arg=el.element_handle())
+    page.wait_for_selector(".answer.show")
+    page.wait_for_selector(".case.shown")
+    assert page.locator(".sig.done .p-line").evaluate("line => parseFloat(line.style.strokeDashoffset) === 0")
+    assert page.locator(".step.in").count() == 3
+    assert page.locator(".typed").evaluate("el => el.textContent === el.dataset.text")
+    assert page.locator(".phone video").first.evaluate("v => v.paused && v.controls")
+    check_text(page)
+    if width in (390, 1440):
+        size = "mobile" if width == 390 else "desktop"
+        page.evaluate("scrollTo({top:0, behavior:'instant'})")
+        page.wait_for_function("!document.querySelector('.mast').matches('.scrolled,.on-light')")
+        save_capture(page, f"{code}-{size}.webp")
+        save_capture(page, f"{code}-{size}-full.webp", True)
+
+
 def verify(browser, url):
     REVIEW.mkdir(exist_ok=True)
     for code, path in [("en", "/"), ("es", "/es/")]:
         for width in [320, 390, 768, 1440]:
-            page = browser.new_page(viewport={"width": width, "height": 844 if width < 800 else 1000}, reduced_motion="reduce")
+            print(f"Checking {code} at {width}px", flush=True)
+            viewport = {"width": width, "height": 844 if width < 800 else 1000}
             errors = []
-            page.on("pageerror", lambda err: errors.append(str(err)))
-            page.goto(url + path)
-            heading = page.locator("h1").inner_text()
-            assert page.locator("html").get_attribute("lang") == code
-            assert heading.startswith("Stop adapting to software." if code == "en" else "¿Adaptarte al software?")
-            assert page.locator(".headlines h1 > span:visible").count() == 1
-            assert page.locator(".headline-toggle").get_attribute("aria-label") == ("Play headlines" if code == "en" else "Reproducir titulares")
-            assert page.locator(".platform-film video").get_attribute("src") is None
-            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            check_corners(page, ".cc-panel", 4)
-            check_corners(page, ".space-stage, .product, .room-grid, .room-preview, .compare-card, .comparison li, .architect img, .space-card img, .platform-film, .cc-rail nav a", 4 * 96 / 72)
-            check_corners(page, ".command-center, .login, .button, .cc-room a, .film-control, .switch button, .confirm-load, .rail-toggle", 5 * 96 / 72)
-            assert page.locator("header").evaluate("el => getComputedStyle(el).borderBottomWidth === '0px'")
-            assert page.locator(".mast nav").evaluate("el => getComputedStyle(el).borderTopWidth === '0px'")
-            assert "Montemayor Trucking, LLC" in page.locator("#cc-heading").text_content()
-            offer = page.locator(".hero-offer a").get_attribute("href")
-            assert offer.startswith("mailto:ivan@ivanadiaz.com?subject=")
-            assert ("free" if code == "en" else "gratuita") in offer
-            assert page.locator(".architect img").get_attribute("src").endswith("peregrin3-p-copper.svg")
-            assert page.locator("#reel").evaluate("v => v.paused")
-            assert page.locator(".choose button").count() >= 2
-            if width in [390, 1440]:
-                size = "mobile" if width == 390 else "desktop"
-                save_capture(page, f"{code}-{size}.webp")
-                save_capture(page, f"{code}-{size}-full.webp", True)
-            assert not page.locator(".fleet-demo").evaluate("d => d.open")
-            page.locator(".fleet-demo > summary").click()
-            assert page.locator(".fleet-meter i").count() == 24
-            assert page.locator(".fleet-meter .occupied").count() == 18
-            assert page.locator(".instrument [data-record]").count() == 4
-            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            for beat in range(4):
-                page.locator(f'.instrument [data-record="{beat}"]').press("Enter")
-                assert page.locator(f'.instrument [data-line="{beat}"]').get_attribute("aria-hidden") == "false"
-            assert page.locator(".workflow-path.booked").count() == 0
-            if width in [390, 1440]:
-                frame = page.locator(".space-stage").screenshot(animations="disabled")
-                Image.open(BytesIO(frame)).save(REVIEW / f"{code}-{size}-dashboard.webp", quality=90, method=5)
-            assert page.locator(".cc-grid > section").count() == 4
-            assert page.locator(".cc-room a").get_attribute("href") == page.locator(".login").get_attribute("href")
-            assert page.locator(".fleet-table tbody tr").count() == 4
-            assert page.locator(".fleet-table th").count() == 5
-            assert page.locator(".workflow-path li").count() == 4
-            if width < 640:
-                assert page.locator(".fleet-table").evaluate("el => el.scrollWidth <= el.clientWidth + 1")
-            assert page.locator(".workflow-path i").first.evaluate("el => getComputedStyle(el).animationName") == "none"
-            for index in ["08", "12", "21", "17"]:
-                page.locator(f'[data-truck="{index}"]').click()
-                assert page.locator(f'[data-truck-view="{index}"]:visible').count() == 2
-                assert page.locator('[data-truck][aria-pressed=true]').count() == 1
-            for key in ["fleet", "room", "registry", "workflow", "overview"]:
-                if width <= 740:
-                    page.locator(".rail-toggle").click()
-                link = page.locator(f'[data-pane="{key}"]')
-                link.click()
-                assert link.get_attribute("aria-current") == "true"
-                assert page.locator(".cc-panel:visible").count() == (4 if key == "overview" else 1)
-            page.locator('[data-truck="08"]').click()
-            page.locator(".inspect-load").press("Enter")
-            assert page.locator('.load-review').evaluate("d => d.open")
-            assert page.locator('[data-truck="17"]').get_attribute("aria-pressed") == "true"
-            assert page.locator(".workflow-path.booked").count() == 0
-            for booked in [True, False]:
-                page.locator(".confirm-load").click()
-                state = "data-booked" if booked else "data-pending"
-                pickup = page.locator("[data-pickup]")
-                assert pickup.inner_text() == pickup.get_attribute(state)
-                assert page.locator(".decision").inner_text() == (("Confirmed" if booked else "Review needed") if code == "en" else ("Confirmada" if booked else "Por revisar"))
-            page.locator(".load-review summary").click()
-            for selector, tone in [("#build", "carbon"), ("#industries", "mist"), ("body", "sand")]:
-                page.locator(selector).evaluate("el => window.scrollTo(0, el === document.body ? 0 : scrollY + el.getBoundingClientRect().top - 12)")
-                page.wait_for_function("tone => document.querySelector('header').dataset.tone === tone", arg=tone)
-                assert page.locator("header").bounding_box()["y"] == 0
-                assert page.locator("header").evaluate("el => getComputedStyle(el).backgroundColor.endsWith(', 0.95)') && getComputedStyle(el).opacity === '1'")
-            caps = page.locator(".capabilities details")
-            assert caps.count() == 7
-            for cap in caps.all():
-                cap.locator("summary").click()
-                assert cap.locator("p").is_visible()
-                key = cap.get_attribute("id").split("-")[1]
-                page.wait_for_selector(f'[data-node="{key}"][aria-pressed="true"]')
-            for node in page.locator("[data-node]").all():
-                node.press("Enter")
-                assert page.locator("#" + node.get_attribute("aria-controls")).evaluate("d => d.open")
-                assert page.inner_text(".dispatch-example span") == node.get_attribute("data-example")
-                assert page.locator(".signal").first.evaluate("p => getComputedStyle(p).animationName") == "none"
-            for topic in page.locator(".project-pages summary").all()[1:]:
-                topic.click()
-                assert page.locator(".project-pages .entry:visible").count() == 1
-            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            page.locator(".myth-collection > summary").click()
-            assert page.locator(".myths details").count() == 7
-            for i in [1, 0]:
-                page.locator(f'[data-compare="{i}"]').click()
-                assert page.locator(f".view-{i}").is_visible()
-            assert page.locator("#architect .button").get_attribute("href") == offer
-            for selector in [".login", ".cc-room a", "#aerie .button"]:
-                assert page.locator(selector).get_attribute("href") == "https://peregrin3-client-rooms.fly.dev/rooms/"
-            assert page.locator(".promise h1 em:visible").evaluate("el => getComputedStyle(el).color") == page.locator("#aerie .button").evaluate("el => getComputedStyle(el).backgroundColor")
-            assert [el.get_attribute("href") for el in page.locator(".product").all()] == [
-                "https://peregrin3.com/" + product + "/" for product in ["nido", "jobswoop", "bid-flight"]]
-            hrefs = [a.get_attribute("href") for a in page.locator(".space-card").all()]
-            assert len(hrefs) == 3
+            for mode in ("normal", "static", "reduce"):
+                page = browser.new_page(viewport=viewport, java_script_enabled=mode != "static",
+                                        reduced_motion="reduce" if mode == "reduce" else "no-preference")
+                page.on("pageerror", lambda err: errors.append(str(err)))
+                page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
+                if mode == "normal":
+                    page.route("**/home/v2/v2.js*", intercept_booking)
+                page.goto(url + path)
+                check_header(page, code, width)
+                if mode == "normal":
+                    check_films(page)
+                    check_console(page, code, url)
+                    check_booking(page, code)
+                    other = "es" if code == "en" else "en"
+                    for selector in ("header .lang", "footer [lang]"):
+                        page.locator(selector).click()
+                        check_header(page, other, width)
+                        page.go_back()
+                elif mode == "static":
+                    check_text(page)
+                    assert page.locator(".case:visible").count() == 3
+                else:
+                    check_still(page, code, width)
+                assert not errors, (code, width, mode, errors)
+                if mode != "reduce":
+                    page.close()
+
+            # Exercise the three Space pages in each language independently.
+            hrefs = [f"spaces/{slug}/index.html" for slug in SLUGS]
             board = []
             for href in hrefs:
                 page.goto(url + path + href)
@@ -170,44 +215,9 @@ def verify(browser, url):
                     image.paste(frame, (0,y))
                     y += frame.height + 20
                 image.save(REVIEW / f"{code}-stories.webp",quality=88)
-            page.goto(url + path + "#case-4")
-            assert page.locator("#case-4").is_visible()
             assert not errors, errors
             page.close()
 
-    page = browser.new_page(viewport={"width":1440,"height":1000})
-    page.goto(url)
-    heading = page.locator("h1").inner_text()
-    page.wait_for_function("initial => document.querySelector('h1').innerText !== initial", arg=heading)
-    page.locator(".headline-toggle").click()
-    heading = page.locator("h1").inner_text()
-    page.wait_for_function("document.querySelector('#reel').currentTime > 0.1")
-    page.locator(".fleet-demo > summary").click()
-    page.locator(".workflow-path").scroll_into_view_if_needed()
-    page.wait_for_selector(".workflow-path.played")
-    page.locator(".handoff-demo summary").click()
-    page.locator(".platform-film").scroll_into_view_if_needed()
-    page.wait_for_function("document.querySelector('.platform-film video').currentTime > 0.1")
-    page.locator(".film-control").click()
-    assert page.locator(".platform-film video").evaluate("v => v.paused")
-    page.locator(".film-control").click()
-    page.wait_for_function("document.querySelector('.platform-film video').ended")
-    assert page.locator("h1").inner_text() == heading
-    assert page.locator("[data-beat]").last.is_visible()
-    page.locator(".film-control").click()
-    page.wait_for_function("document.querySelector('.platform-film video').currentTime > 0.1 && !document.querySelector('.platform-film video').ended")
-    page.close()
-    page = browser.new_page(java_script_enabled=False)
-    page.goto(url)
-    page.locator(".fleet-demo > summary").click()
-    assert page.locator(".row-label:visible").count() == 4
-    assert page.locator("[data-truck-view]:visible").count() == 2
-    page.locator(".capabilities summary").first.click()
-    assert page.locator(".capabilities p").first.is_visible()
-    assert all(v.is_visible() for v in page.locator(".comparison").all())
-    page.locator(".space-card").first.click()
-    assert page.locator("video[controls]").is_visible()
-    page.close()
 
 if __name__ == "__main__":
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT)))

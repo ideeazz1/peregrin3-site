@@ -2,24 +2,26 @@
 
 Since the December 2026 redesign, `/` and `/es/` are rendered by `home/intelligent.py` with `home/v2/v2.css` and `home/v2/v2.js`. There are five sections: a dark hero with the P signature, the launch film, three steps (Map, Build, Ask), an interactive "Try it" console with three fictional industry examples, and the founding-client offer with a booking form that composes an email to Ivan. Run `python -B home/intelligent.py` from the repository root. `home/build.py` still renders the six industry Space pages. The earlier connected-platform homepage notes below describe the previous version and the Space pages.
 
-# Connected-platform homepage
+## Previous connected-platform homepage
 
 The bilingual homepage offers a free business database, five automations and a one-hour on-site consultation. Its carousel plays the logistics and dealership films with transcripts, scene controls and interactive local exercises. The logo closes both films and the consultation section. See the [reusable story workflow](../.agents/skills/peregrin3-story-carousel/SKILL.md). The full fleet dashboard is available below the exercise. The optional Montemayor Trucking, LLC fleet demo shows the truck, shipment and clock on a graphite stage. The review action opens the T-17 record and leaves booking to the visitor. The [Tierra films](films/README.md) show each workflow, the dashboard and a second illustrated sequence alongside the messages. See the [visual page skill](../.agents/skills/peregrin3-visual-pages/SKILL.md) for the shared design and editable source. Select a fictional truck owner to see the linked Cloud Room and registry records. The four-step example follows T-17 from an empty trailer in Waco to a dispatcher’s confirmation. Existing clients can follow the real sign-in link. A separate five-second handoff film is available beneath the sample. Seven expandable capabilities describe what a tailored platform can do. Transportation, Accounting & Tax, and Builders & Contractors share a reusable Space layout with a film, possible inputs, an owner decision and a way to measure the result.
 
-## Review captures
+## Current homepage review captures
 
-| Language | 1440 px desktop | 390 px mobile | Industry films |
+| Language | 1440 px desktop | 390 px mobile | Industry Space pages |
 | --- | --- | --- | --- |
-| English | [First screen](review/en-desktop.webp) · [Full page](review/en-desktop-full.webp) | [First screen](review/en-mobile.webp) · [Full page](review/en-mobile-full.webp) | [Three Spaces](review/en-stories.webp) |
-| Español | [Primera pantalla](review/es-desktop.webp) · [Página completa](review/es-desktop-full.webp) | [Primera pantalla](review/es-mobile.webp) · [Página completa](review/es-mobile-full.webp) | [Tres espacios](review/es-stories.webp) |
+| English | [Hero](review/en-desktop.webp) · [Full homepage](review/en-desktop-full.webp) | [Hero](review/en-mobile.webp) · [Full homepage](review/en-mobile-full.webp) | [Three Spaces](review/en-stories.webp) |
+| Español | [Portada](review/es-desktop.webp) · [Página completa](review/es-desktop-full.webp) | [Portada](review/es-mobile.webp) · [Página completa](review/es-mobile-full.webp) | [Tres espacios](review/es-stories.webp) |
 
-Dashboard close-ups: [English desktop](review/en-desktop-dashboard.webp) · [English mobile](review/en-mobile-dashboard.webp) · [Escritorio](review/es-desktop-dashboard.webp) · [Móvil](review/es-mobile-dashboard.webp).
+The homepage captures show the final reduced-motion states. The full pages include the launch film, both illustrative samples, the three steps, the interactive example and the booking form.
 
 ## Editing and local review
 
-1. Edit shared page markup and bilingual copy in `home/build.py`. Edit the capabilities and industry records in `home/spaces.py`. Run `python -B home/build.py` from the repository root to regenerate the two homepages and six Space pages.
-2. Run `python -m http.server 8000` and open `http://localhost:8000/` or `http://localhost:8000/es/`. The committed HTML, CSS, JavaScript and media are the served files.
-3. With Python Playwright, Pillow and Google Chrome installed, run `python -B home/verify.py` to exercise both languages at 320, 390, 768 and 1440 px and regenerate the captures. Checks cover navigation, product destinations, the comparison, disclosures, static reading, playback and reduced-motion behavior.
+1. Run `python -B home/intelligent.py` for the two homepages. Run `python -B home/build.py` for the six Space pages.
+2. Run `python -m http.server 8000` and open [English](http://localhost:8000/) or [Spanish](http://localhost:8000/es/).
+3. With Python Playwright, Pillow and Google Chrome installed, run `python -B home/verify.py` to check both languages at 320, 390, 768 and 1440 px and regenerate these captures. The verifier exercises navigation, all three videos, sound, tab and keyboard interaction, form validation, reduced motion, static text and the Space pages. It intercepts the booking link locally so the mail client stays closed.
+
+## Earlier homepage implementation
 
 `home/home.css` owns the shared typography and layouts. `home/home.js` manages hero playback and the before-and-after control. Opening the handoff disclosure brings the supporting film into view with pause and replay. Reduced motion defaults to a still and offers manual play. The three industry films use native manual playback. Login, language navigation, capability disclosures and Space pages work with JavaScript disabled.
 
