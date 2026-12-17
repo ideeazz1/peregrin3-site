@@ -54,8 +54,8 @@ def check_header(page, code, width):
 
 def check_films(page):
     films = page.locator("#film video")
-    assert films.count() == 3
-    for video, name in zip(films.all(), ("launch-reel", "sample-electrical", "sample-tax")):
+    assert films.count() == 4
+    for video, name in zip(films.all(), ("launch-reel", "sample-electrical", "sample-tax", "sample-kitchen")):
         # The samples use preload=none. Decode a frame, not just the poster.
         src = video.evaluate("""async v => {
             v.muted = true;
@@ -145,6 +145,7 @@ def check_still(page, code, width):
     page.wait_for_selector(".answer.show")
     page.wait_for_selector(".case.shown")
     assert page.locator(".sig.done .p-line").evaluate("line => parseFloat(line.style.strokeDashoffset) === 0")
+    assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior === 'auto'")
     assert page.locator(".step.in").count() == 3
     assert page.locator(".typed").evaluate("el => el.textContent === el.dataset.text")
     assert page.locator(".phone video").first.evaluate("v => v.paused && v.controls")
@@ -185,7 +186,7 @@ def verify(browser, url):
                 elif mode == "static":
                     check_text(page)
                     assert page.locator(".case:visible").count() == 3
-                    assert page.locator("#film video[controls]").count() == 3
+                    assert page.locator("#film video[controls]").count() == 4
                     assert page.locator(".sound").is_hidden()
                     form = page.locator(".book")
                     action = urlsplit(form.get_attribute("action"))

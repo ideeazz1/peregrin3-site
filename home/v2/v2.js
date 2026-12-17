@@ -76,11 +76,14 @@
     }
   }
 
-  /* Reveal on scroll */
-  const reveal = $$('.film-in > *, .how h2, .step, .try-in > div:first-child, .console, .offer-in > *, .op-in > *');
+  /* Start the next section just before it enters so a quick scroll never lands on a blank panel. */
+  const reveal = $$('.film-in > *, .samples-head, .sample, .how > .wrap > .label, .how h2, .step, .try-in > div:first-child, .console, .offer-in > *, .op-in > *, .foot-in');
   reveal.forEach(el => el.classList.add('rv'));
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } }), { threshold: .18 });
-  reveal.forEach(el => io.observe(el));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } }), { rootMargin: "0px 0px 56px", threshold: 0 });
+  reveal.forEach(el => {
+    if (still) el.classList.add('in-view');
+    else io.observe(el);
+  });
 
   /* Step demos */
   const type = (el, text, done) => {
@@ -97,19 +100,34 @@
       if (s.dataset.step === 'ask') { const tx = $('.typed', s); type(tx, tx.dataset.text, () => $('.answer', s).classList.add('show')); }
     }, still ? 0 : 450);
   }), { threshold: .45 });
-  $$('.step').forEach(s => stepIO.observe(s));
+  $$('.step').forEach(s => {
+    if (!still) return stepIO.observe(s);
+    s.classList.add('in');
+    const prompt = $('.typed', s);
+    if (prompt) {
+      prompt.textContent = prompt.dataset.text;
+      $('.answer', s).classList.add('show');
+    }
+  });
 
   /* Film: plays muted while in view; sound toggle */
-  const vid = $('.phone video'), snd = $('.sound');
+  const vid = $('.film-in video'), snd = $('.sound');
+  const samples = $$('.sample video');
+  samples.forEach(sample => sample.addEventListener('play', () => {
+    [vid, ...samples].forEach(other => { if (other && other !== sample) other.pause(); });
+  }));
   if (vid) {
     if (!still) {
       vid.controls = false;
       snd.hidden = false;
-      new IntersectionObserver(e => { e[0].isIntersecting ? vid.play().catch(() => {}) : vid.pause(); }, { threshold: .5 }).observe(vid);
+      new IntersectionObserver(([entry]) => {
+        if (entry.intersectionRatio >= .5 && samples.every(sample => sample.paused)) vid.play().catch(() => {});
+        else vid.pause();
+      }, { threshold: .5 }).observe(vid);
     }
     snd.addEventListener('click', () => {
       vid.muted = !vid.muted; snd.setAttribute('aria-pressed', String(!vid.muted));
-      if (!vid.muted) { vid.currentTime = 0; vid.play().catch(() => {}); }
+      if (!vid.muted) { samples.forEach(sample => sample.pause()); vid.currentTime = 0; vid.play().catch(() => {}); }
       const es = doc.lang === 'es'; snd.textContent = vid.muted ? (es ? 'Activar sonido' : 'Sound on') : (es ? 'Silenciar' : 'Mute');
     });
   }
@@ -135,7 +153,8 @@
   });
   $$('.case .ask').forEach(b => b.addEventListener('click', () => show(b.closest('.case'), true)));
   const con = $('.console');
-  if (con) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); setTimeout(() => show($('.case:not([hidden])'), true), still ? 0 : 500); } }, { threshold: .4 }).observe(con);
+  if (con && still) show($('.case:not([hidden])'), false);
+  else if (con) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); setTimeout(() => show($('.case:not([hidden])'), true), still ? 0 : 500); } }, { threshold: .4 }).observe(con);
 
   /* Booking form composes an email to Ivan */
   const f = $('.book');
