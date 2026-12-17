@@ -102,8 +102,11 @@
   /* Film: plays muted while in view; sound toggle */
   const vid = $('.phone video'), snd = $('.sound');
   if (vid) {
-    if (!still) new IntersectionObserver(e => { e[0].isIntersecting ? vid.play().catch(() => {}) : vid.pause(); }, { threshold: .5 }).observe(vid);
-    else vid.controls = true;
+    if (!still) {
+      vid.controls = false;
+      snd.hidden = false;
+      new IntersectionObserver(e => { e[0].isIntersecting ? vid.play().catch(() => {}) : vid.pause(); }, { threshold: .5 }).observe(vid);
+    }
     snd.addEventListener('click', () => {
       vid.muted = !vid.muted; snd.setAttribute('aria-pressed', String(!vid.muted));
       if (!vid.muted) { vid.currentTime = 0; vid.play().catch(() => {}); }
@@ -142,6 +145,6 @@
     const body = es
       ? `Hola Ivan,\n\nMe gustaría agendar 15 minutos.\n\nNombre: ${d.get('name')}\nNegocio: ${d.get('business')}\nUna tarea que aún hacemos a mano: ${d.get('task')}\n`
       : `Hi Ivan,\n\nI'd like to book 15 minutes.\n\nName: ${d.get('name')}\nBusiness: ${d.get('business')}\nOne task we still do by hand: ${d.get('task')}\n`;
-    location.href = `mailto:${f.dataset.to}?subject=${f.dataset.subject}&body=${encodeURIComponent(body)}`;
+    location.href = `${f.action}&body=${encodeURIComponent(body)}`;
   });
 })();

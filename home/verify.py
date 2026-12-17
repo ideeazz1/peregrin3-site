@@ -97,7 +97,9 @@ def check_console(page, code, url):
             return results.length === 4 && [...results].every(el =>
                 el.checkVisibility({opacityProperty:true}) && getComputedStyle(el).opacity === '1');
         }""")
-        assert panel.locator(".more").evaluate("a => a.href") == f"{url}/spaces/{slug}/index.html"
+        example = panel.locator(".more")
+        language_path = "/es" if code == "es" else ""
+        assert example.evaluate("a => a.href") == f"{url}{language_path}/spaces/{slug}/index.html"
         assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
 
 
@@ -128,6 +130,7 @@ def check_text(page):
     # Playwright's :visible alone considers fully transparent text visible.
     hidden = page.locator("main *").evaluate_all("""els => els.filter(el =>
         [...el.childNodes].some(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim())
+        && !el.matches('.sound[hidden]')
         && !(document.documentElement.classList.contains('js') && el.closest('.case[hidden],.hero-foot span:last-child'))
         && !el.checkVisibility({opacityProperty:true, visibilityProperty:true})
     ).map(el => el.textContent.trim())""")
@@ -182,6 +185,13 @@ def verify(browser, url):
                 elif mode == "static":
                     check_text(page)
                     assert page.locator(".case:visible").count() == 3
+                    assert page.locator("#film video[controls]").count() == 3
+                    assert page.locator(".sound").is_hidden()
+                    form = page.locator(".book")
+                    action = urlsplit(form.get_attribute("action"))
+                    assert (action.scheme, action.path) == ("mailto", "ivan@ivanadiaz.com")
+                    assert form.get_attribute("method") == "post"
+                    assert form.get_attribute("enctype") == "text/plain"
                 else:
                     check_still(page, code, width)
                 assert not errors, (code, width, mode, errors)
