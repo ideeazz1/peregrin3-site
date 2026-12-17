@@ -190,11 +190,6 @@ def render(spanish, space=None):
     return head + hero + platform + industry + room + work + compare + architect + foot
 
 if __name__ == "__main__":
-    for directory, spanish in [(ROOT, False), (ROOT / "es", True)]:
-        directory.mkdir(exist_ok=True)
-        # Homepages are rendered by home/intelligent.py since the 2026-12 redesign.
-
-        for item in spaces:
-            space_dir = directory / "spaces" / item["slug"]
-            space_dir.mkdir(parents=True, exist_ok=True)
-            (space_dir / "index.html").write_text(render(spanish, item), encoding="utf-8")
+    # Homepages are rendered by home/intelligent.py and the industry Space pages by
+    # home/space_pages.py since the 2026-12 redesign. render() is kept for reference only.
+    print("Nothing to do: run home/intelligent.py and home/space_pages.py")

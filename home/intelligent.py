@@ -1,7 +1,7 @@
 """Render the two homepages (/ and /es/). Run with Python 3 from any directory.
 
 Sophisticated simplicity: one message, one film, three steps, one live example, one offer.
-Industry Space pages are still rendered by build.py.
+Industry Space pages are rendered by space_pages.py.
 """
 from pathlib import Path
 from html import escape
