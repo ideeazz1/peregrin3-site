@@ -20,7 +20,7 @@ a{color:inherit}
 .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .label{font:600 12px/1 Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--cu-d);margin-bottom:22px;display:flex;align-items:center;gap:12px}
 .label::before{content:"";width:24px;height:1px;background:currentColor}
-[data-tone=dark] .label{color:var(--cu)}
+.hero .label,.try .label{color:var(--cu)}
 .meta,.note{font-size:13px;color:var(--muted);letter-spacing:.01em}
 :focus-visible{outline:2px solid var(--cu);outline-offset:3px;border-radius:6px}
 
@@ -32,10 +32,7 @@ a{color:inherit}
 .btn.dark{background:var(--ink);color:var(--white)}
 
 /* Header */
-.mast{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,border-color .4s,color .4s;border-bottom:1px solid transparent;color:var(--white)}
-.mast.scrolled{background:rgba(11,12,18,.78);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-color:var(--line-d)}
-.mast.on-light{background:rgba(245,246,249,.82);color:var(--text);border-color:var(--line)}
-html:not(.js) .mast{background:var(--ink)}
+.mast{position:fixed;inset:0 0 auto;z-index:50;color:var(--white);background:var(--ink)}
 .mast-in{height:68px;display:flex;align-items:center;gap:40px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 21px/1 Outfit;letter-spacing:-.01em}
 .brand .mark{width:30px;height:30px}.brand b{font-weight:500;color:var(--cu)}
@@ -44,7 +41,7 @@ html:not(.js) .mast{background:var(--ink)}
 .mast nav a:hover,.lang:hover{opacity:1}
 .mast-act{display:flex;align-items:center;gap:22px}
 .login{white-space:nowrap;font:600 14px/1 Inter;text-decoration:none;padding:10px 16px;border-radius:999px;border:1px solid currentColor;opacity:.9}
-.mast.on-light .login{border-color:var(--line)}
+
 
 /* Hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;background:radial-gradient(120% 90% at 72% 40%,#1E1A22 0%,#12131C 42%,var(--ink) 78%);color:var(--white);display:flex;flex-direction:column;overflow:hidden}
@@ -180,24 +177,46 @@ footer .brand{color:var(--white)}
 footer p{margin-right:auto;font-size:14px}
 footer nav{display:flex;gap:24px;flex-wrap:wrap}footer nav a{font-size:14px;text-decoration:none}footer nav a:hover{color:#fff}
 
-/* Carry each section's background into the next section's empty gutter. */
-.film,.try,.offer,footer{position:relative}
-.film::before,.try::before,.offer::before,footer::before{
-  content:"";position:absolute;pointer-events:none;inset:0 0 auto;
-  height:clamp(54px,8vw,110px);
-  background:linear-gradient(to bottom,var(--from),color-mix(in srgb,var(--from) 90%,transparent) 18%,transparent);
-}
-.film{--from:#060609;background:linear-gradient(180deg,var(--pearl),var(--pearl2) 78%,var(--pearl))}
-.try{--from:var(--pearl)}
-.offer,footer{--from:var(--ink)}
-footer::before{height:72px;top:-72px;background:linear-gradient(to top,var(--ink),transparent)}
-
-/* Reveal */
-.js .rv{opacity:0;transform:translateY(16px);transition:opacity .65s ease-out,transform .85s var(--ease)}
-.js .rv.in-view,.js .rv:focus-within,.js .rv:target{opacity:1;transform:none}
-@media (min-width:681px) and (prefers-reduced-motion:no-preference){
-  .samples .sample:nth-of-type(2){transition-delay:70ms}
-  .samples .sample:nth-of-type(3){transition-delay:140ms}
+/* A single surface extends behind all sections and the fixed mast.
+   Motion off or scripts disabled: keep each section's own static palette. */
+@property --daylight{syntax:"<number>";inherits:true;initial-value:0}
+@media (prefers-reduced-motion:no-preference){
+  @supports (color:color-mix(in srgb,black,white)){
+    body[data-surface]{
+      --daylight:0;
+      --paper:color-mix(in srgb,var(--ink),var(--pearl) calc(100% * var(--daylight)));
+      /* Change ink at the contrast crossover, including on a mid-flight reversal. */
+      --dark-ink:clamp(0%,(var(--daylight) - .45) * 100000%,100%);
+      --contrast:color-mix(in srgb,white,black var(--dark-ink));
+      --full:clamp(0%,(max(var(--daylight),1 - var(--daylight)) - .59) * 250%,100%);
+      --copy:color-mix(in srgb,var(--contrast),color-mix(in srgb,var(--white),var(--text) var(--dark-ink)) var(--full));
+      --secondary:color-mix(in srgb,var(--copy),color-mix(in srgb,#B9BACA,var(--muted) var(--dark-ink)) var(--full));
+      --accent:color-mix(in srgb,var(--copy),color-mix(in srgb,var(--cu),#99532E var(--dark-ink)) var(--full));
+      --rule:color-mix(in srgb,var(--copy) 16%,transparent);
+      background:var(--paper);color:var(--copy);
+      transition:--daylight .5s cubic-bezier(.42,0,.58,1);
+    }
+    body[data-surface=light]{--daylight:1}
+    [data-surface] .film{padding-bottom:clamp(72px,8vw,112px)}
+    [data-surface] .how{padding-top:0}
+    [data-surface] .how>.wrap::before{
+      content:"";display:block;border-top:1px solid var(--rule);margin-bottom:clamp(24px,4vw,56px);
+    }
+    [data-surface] .mast{background:var(--paper);color:inherit}
+    [data-surface] :is(main>section,footer){background:transparent;color:inherit}
+    [data-surface] .hero::after{background:radial-gradient(ellipse at 65% 42%,#ce96651a,transparent 58%)}
+    [data-surface] .hero h1 em{background-image:linear-gradient(100deg,color-mix(in srgb,var(--accent),var(--copy) 30%),var(--accent))}
+    [data-surface] .p-line{stroke:var(--copy)}
+    [data-surface] :is(.label,.offer h2 em,.gets .ic,.brand b){color:var(--accent)}
+    [data-surface] :is(.kicker,.lede,.sig figcaption,.hero-foot,.meta,.note,.terms,.quote span,.built small,.built a span,.sample figcaption span,.samples-head p:not(.label),.film-in p:not(.label,.meta),.try-in>div:first-child>p:not(.label)){color:var(--secondary)}
+    [data-surface] :is(.quote,footer .brand,.btn.ghost){color:inherit}
+    [data-surface] :is(.hero-foot,.samples,.op-in,.gets li,.built a,.btn.ghost){border-color:var(--rule)}
+    [data-surface] .btn.ghost:hover{border-color:currentColor}
+    [data-surface] .btn.light{background:var(--copy);color:var(--paper);transition:transform .3s var(--ease)}
+    /* Media, controls and demo panels keep their own local contrast. */
+    [data-surface] :is(.step,.book){color:var(--text)}
+    [data-surface] .console{color:var(--white)}
+  }
 }
 
 @media (max-width:1060px){
@@ -243,5 +262,4 @@ footer::before{height:72px;top:-72px;background:linear-gradient(to top,var(--ink
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
   html{scroll-behavior:auto}
-  .js .rv{opacity:1;transform:none}
 }
