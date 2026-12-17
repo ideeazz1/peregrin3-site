@@ -192,7 +192,7 @@ def render(spanish, space=None):
 if __name__ == "__main__":
     for directory, spanish in [(ROOT, False), (ROOT / "es", True)]:
         directory.mkdir(exist_ok=True)
-        (directory / "index.html").write_text(render(spanish), encoding="utf-8")
+        # Homepages are rendered by home/intelligent.py since the 2026-12 redesign.
 
         for item in spaces:
             space_dir = directory / "spaces" / item["slug"]
