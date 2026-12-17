@@ -82,12 +82,13 @@ def render(es):
 <div class="phone"><video controls muted playsinline loop preload="metadata" poster="{a}v2/launch-reel.webp" aria-label="{t('Peregrin3 launch film', 'Video de lanzamiento de Peregrin3')}"><source src="{a}v2/launch-reel.mp4" type="video/mp4"></video>
 <button class="sound" hidden type="button" aria-pressed="false">{t("Sound on", "Activar sonido")}</button></div></div>
 <div class="wrap samples" id="samples" data-tone="samples"><div class="samples-head"><p class="label">{t("Sample client films", "Videos de muestra")}</p><h3>{t("Every client gets a film made for their business.", "Cada cliente recibe un video hecho para su negocio.")}</h3>
-<p>{t("See how a contractor fills a crew’s schedule, a tax office tracks returns and a remodeler protects the profit on a kitchen project.", "Vea cómo un contratista encuentra trabajo para su cuadrilla, una oficina controla las declaraciones y un remodelador protege su ganancia.")}</p></div>
-{''.join(f'''<figure class="sample" id="sample-{k}"><div class="phone sm"><video controls playsinline preload="none" aria-label="{name} · {meta}" poster="{a}v2/sample-{k}.webp"><source src="{a}v2/sample-{k}.mp4" type="video/mp4"></video></div><figcaption><b>{name}</b><span>{meta}</span></figcaption></figure>''' for k, name, meta in [
+<p>{t("See how a restoration company runs every wet room from one file, a contractor fills a crew’s schedule, a tax office tracks returns and a remodeler protects the profit on a kitchen project.", "Vea cómo una empresa de restauración controla cada cuarto mojado desde un solo archivo, un contratista encuentra trabajo para su cuadrilla, una oficina controla las declaraciones y un remodelador protege su ganancia.")}</p></div>
+<div class="sample-track" tabindex="0" role="region" aria-label="{t('Sample client films', 'Videos de muestra')}">{''.join(f'''<figure class="sample" id="sample-{k}"><div class="phone sm"><video controls playsinline preload="none" aria-label="{name} · {meta}" poster="{a}v2/sample-{k}.webp"><source src="{a}v2/sample-{k}.mp4" type="video/mp4"></video></div><figcaption><b>{name}</b><span>{meta}</span></figcaption></figure>''' for k, name, meta in [
+    ("restoration", t("Water restoration", "Restauración por agua"), t("English · 46 s · Illustrative example", "Inglés · 46 s · Ejemplo ilustrativo")),
     ("electrical", t("Electrical contractor", "Contratista eléctrico"), t("Spanish · 42 s · Illustrative example", "Español · 42 s · Ejemplo ilustrativo")),
     ("tax", t("Tax office", "Oficina de impuestos"), t("Spanish · 43 s · Illustrative example", "Español · 43 s · Ejemplo ilustrativo")),
     ("kitchen", t("Kitchen remodeling", "Remodelación de cocinas"), t("Spanish · 50 s · Illustrative example", "Español · 50 s · Ejemplo ilustrativo")),
-])}</div></section>'''
+])}</div></div></section>'''
 
     drawers = [t("Clients", "Clientes"), t("Jobs", "Trabajos"), t("Quotes", "Cotizaciones"), t("Invoices", "Facturas"), t("Crews", "Equipos"), t("Vendors", "Proveedores"), t("Files", "Archivos"), t("Follow-ups", "Seguimiento"), t("Renewals", "Renovaciones")]
     tools = ["Gmail", "Outlook", "Excel", "QuickBooks", "Drive", "WhatsApp"]

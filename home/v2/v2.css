@@ -82,10 +82,12 @@ a{color:inherit}
 .sound[aria-pressed=true]{background:rgba(255,255,255,.85);color:var(--ink)}
 
 /* Samples */
-.samples{display:grid;grid-template-columns:minmax(0,1.46fr) repeat(3,minmax(0,1fr));gap:clamp(20px,2.5vw,36px);align-items:start;margin-top:110px;padding-top:70px;border-top:1px solid var(--line)}
+.samples{display:grid;grid-template-columns:minmax(0,1.46fr) minmax(0,3.2fr);gap:clamp(20px,2.5vw,36px);align-items:start;margin-top:110px;padding-top:70px;border-top:1px solid var(--line)}
 .samples-head h3{font-size:clamp(26px,2.6vw,34px);line-height:1.12;margin-bottom:16px;max-width:460px}
 .samples-head p:not(.label){color:var(--muted);font-size:16px;max-width:440px}
-.sample{margin:0;min-width:0}
+.sample{margin:0;min-width:0;scroll-snap-align:start}
+.sample-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2*clamp(20px,2.5vw,36px))/3.25);gap:clamp(20px,2.5vw,36px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0;padding:4px 2px 18px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.sample-track:focus-visible{outline:3px solid var(--cu-d);outline-offset:4px;border-radius:12px}
 .samples-head{align-self:center}
 .sample video:focus-visible{outline:3px solid var(--cu-d);outline-offset:3px}
 .phone.sm{width:100%;border-radius:26px;padding:7px}.phone.sm video{border-radius:20px}
@@ -238,14 +240,13 @@ footer nav{display:flex;gap:24px;flex-wrap:wrap}footer nav a{font-size:14px;text
 }
 
 @media (max-width:1060px){
-  .samples{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 18px;margin-top:80px}
-  .samples-head{grid-column:1/-1}
+  .samples{grid-template-columns:minmax(0,1fr);gap:28px 18px;margin-top:80px}
+  .sample-track{grid-auto-columns:calc((100% - 2*18px)/3.25);gap:18px}
   .samples-head h3,.samples-head p:not(.label){max-width:680px}
 }
 @media (max-width:680px){
-  .samples{grid-template-columns:minmax(0,1fr);row-gap:38px;padding-top:48px}
-  .sample{width:min(100%,310px);justify-self:center}
-  .sample figcaption{text-align:center}
+  .samples{row-gap:30px;padding-top:48px}
+  .sample-track{grid-auto-columns:min(72%,280px)}
 }
 @media (max-width:980px){
   .hero-in,.film-in,.try-in,.offer-in,.op-in{grid-template-columns:1fr;gap:50px}
