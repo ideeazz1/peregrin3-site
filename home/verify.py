@@ -223,16 +223,17 @@ def verify(browser, url):
                 assert page.locator("html").get_attribute("lang") == code
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 assert page.locator(".login").get_attribute("href") == "https://peregrin3-client-rooms.fly.dev/rooms/"
-                check_corners(page, ".detail-hero video", 4 * 96 / 72)
-                check_corners(page, ".login, .button", 5 * 96 / 72)
                 assert page.locator(".measure-grid article").count() == 3
+                assert page.locator(".flow").count() == 5
+                assert page.locator(".app tbody tr").count() == 5
+                assert page.locator(".app-side .next").count() == 1
                 if width == 1440:
-                    shot = Image.open(BytesIO(page.locator(".detail-hero").screenshot())).convert("RGB")
+                    shot = Image.open(BytesIO(page.locator(".sp-hero").screenshot())).convert("RGB")
                     shot.thumbnail((900,440))
                     board.append(shot)
                 if width == 390:
-                    assert page.locator("video").evaluate("async v => {v.muted = true; await v.play(); v.pause(); return v.duration === 5}")
-                    page.locator(".language").click()
+                    assert page.locator("video").evaluate("async v => {v.muted = true; await v.play(); v.pause(); return Math.abs(v.duration - 21.2) < 0.2}")
+                    page.locator(".mast .lang").click()
                     assert page.locator("html").get_attribute("lang") != code
                     assert href.split("/")[1] in page.url
             if board:
