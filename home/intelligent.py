@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LIVE = "https://peregrin3.com"
 LOGIN = "https://peregrin3-client-rooms.fly.dev/rooms/"
 CONTACT = "ivan@ivanadiaz.com"
-V = "v2d"
+V = "v2e"
 
 MARK = ('<svg class="mark" viewBox="0 0 320 320" aria-hidden="true"><rect width="320" height="320" rx="72" fill="#0B1118"/>'
         '<g transform="translate(52 12) scale(0.92)"><path d="M 40 160 C 100 130, 175 100, 170 55 C 166 20, 120 12, 96 34 C 78 50, 76 90, 78 130 C 80 165, 86 190, 104 210" fill="none" stroke="#EDF5FA" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -81,9 +81,13 @@ def render(es):
 <p class="meta">{t("32 seconds · with sound", "32 segundos · con sonido · en inglés")}</p></div>
 <div class="phone"><video controls muted playsinline loop preload="metadata" poster="{a}v2/launch-reel.webp" aria-label="{t('Peregrin3 launch film', 'Video de lanzamiento de Peregrin3')}"><source src="{a}v2/launch-reel.mp4" type="video/mp4"></video>
 <button class="sound" hidden type="button" aria-pressed="false">{t("Sound on", "Activar sonido")}</button></div></div>
-<div class="wrap samples"><div class="samples-head"><p class="label">{t("Sample client films", "Videos de muestra")}</p><h3>{t("Every client gets a film made for their business.", "Cada cliente recibe un video hecho para su negocio.")}</h3>
-<p>{t("Each one has its own look, the client's own records and a free offer with clear terms. These two show a fictional electrical contractor and a fictional tax office.", "Cada uno tiene su propio estilo, los registros del cliente y una oferta sin costo con términos claros. Estos dos muestran una empresa eléctrica y una oficina de impuestos ficticias.")}</p></div>
-{''.join(f'''<figure class="sample"><div class="phone sm"><video controls playsinline preload="none" poster="{a}v2/sample-{k}.webp"><source src="{a}v2/sample-{k}.mp4" type="video/mp4"></video></div><figcaption><b>{name}</b><span>{meta}</span></figcaption></figure>''' for k, name, meta in [("electrical", t("Electrical contractor", "Contratista eléctrico"), t("Spanish · 42 s · Illustrative example", "Español · 42 s · Ejemplo ilustrativo")), ("tax", t("Tax office", "Oficina de impuestos"), t("Spanish · 43 s · Illustrative example", "Español · 43 s · Ejemplo ilustrativo"))])}</div></section>'''
+<div class="wrap samples" id="samples"><div class="samples-head"><p class="label">{t("Sample client films", "Videos de muestra")}</p><h3>{t("Every client gets a film made for their business.", "Cada cliente recibe un video hecho para su negocio.")}</h3>
+<p>{t("See how a contractor fills a crew’s schedule, a tax office tracks returns and a remodeler protects the profit on a kitchen project.", "Vea cómo un contratista encuentra trabajo para su cuadrilla, una oficina controla las declaraciones y un remodelador protege su ganancia.")}</p></div>
+{''.join(f'''<figure class="sample" id="sample-{k}"><div class="phone sm"><video controls playsinline preload="none" aria-label="{name} · {meta}" poster="{a}v2/sample-{k}.webp"><source src="{a}v2/sample-{k}.mp4" type="video/mp4"></video></div><figcaption><b>{name}</b><span>{meta}</span></figcaption></figure>''' for k, name, meta in [
+    ("electrical", t("Electrical contractor", "Contratista eléctrico"), t("Spanish · 42 s · Illustrative example", "Español · 42 s · Ejemplo ilustrativo")),
+    ("tax", t("Tax office", "Oficina de impuestos"), t("Spanish · 43 s · Illustrative example", "Español · 43 s · Ejemplo ilustrativo")),
+    ("kitchen", t("Kitchen remodeling", "Remodelación de cocinas"), t("Spanish · 50 s · Illustrative example", "Español · 50 s · Ejemplo ilustrativo")),
+])}</div></section>'''
 
     drawers = [t("Clients", "Clientes"), t("Jobs", "Trabajos"), t("Quotes", "Cotizaciones"), t("Invoices", "Facturas"), t("Crews", "Equipos"), t("Vendors", "Proveedores"), t("Files", "Archivos"), t("Follow-ups", "Seguimiento"), t("Renewals", "Renovaciones")]
     tools = ["Gmail", "Outlook", "Excel", "QuickBooks", "Drive", "WhatsApp"]

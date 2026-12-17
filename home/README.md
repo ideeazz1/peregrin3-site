@@ -13,13 +13,13 @@ The bilingual homepage offers a free business database, five automations and a o
 | English | [Hero](review/en-desktop.webp) · [Full homepage](review/en-desktop-full.webp) | [Hero](review/en-mobile.webp) · [Full homepage](review/en-mobile-full.webp) | [Three Spaces](review/en-stories.webp) |
 | Español | [Portada](review/es-desktop.webp) · [Página completa](review/es-desktop-full.webp) | [Portada](review/es-mobile.webp) · [Página completa](review/es-mobile-full.webp) | [Tres espacios](review/es-stories.webp) |
 
-The homepage captures show the final reduced-motion states. The full pages include the launch film, both illustrative samples, the three steps, the interactive example and the booking form.
+The homepage captures show the final reduced-motion states. The full pages include the launch film, three illustrative samples at `#samples` (electrical, tax, kitchen), the three steps, the interactive example and the booking form.
 
 ## Editing and local review
 
 1. Run `python -B home/intelligent.py` for the two homepages. Run `python -B home/build.py` for the six Space pages.
 2. Run `python -m http.server 8000` and open [English](http://localhost:8000/) or [Spanish](http://localhost:8000/es/).
-3. With Python Playwright, Pillow and Google Chrome installed, run `python -B home/verify.py` to check both languages at 320, 390, 768 and 1440 px and regenerate these captures. The verifier exercises navigation, all three videos, sound, tab and keyboard interaction, form validation, reduced motion, static text and the Space pages. It intercepts the booking link locally so the mail client stays closed.
+3. With Python Playwright, Pillow and Google Chrome installed, run `python -B home/verify.py` to check both languages at 320, 390, 768 and 1440 px and regenerate these captures. The verifier exercises navigation, all four videos, sound, tab and keyboard interaction, form validation, reduced motion, static text and the Space pages. It intercepts the booking link locally so the mail client stays closed.
 
 ## Earlier homepage implementation
 
