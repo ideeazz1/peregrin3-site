@@ -4,6 +4,15 @@
   --ink:#0B0C12;--ink2:#12131C;--ink3:#1A1B27;--line-d:rgba(255,255,255,.09);
   --pearl:#F5F6F9;--pearl2:#E8EAF1;--text:#151722;--muted:#5E6274;--line:#D9DCE6;
   --cu:#D99065;--cu-l:#F2C29B;--cu-d:#A9643C;--white:#F4F3F8;--soft:#9A9CAD;
+  /* ivanadiaz.com homepage base and ambient colors, without its animated overlay. */
+  --sample-sky:
+      radial-gradient(ellipse 100% 70% at 50% 8%, rgba(196, 178, 152, 0.12) 0%, transparent 52%),
+      radial-gradient(ellipse 120% 80% at 15% 0%, rgba(72, 120, 95, 0.1) 0%, transparent 55%),
+      radial-gradient(ellipse 90% 60% at 88% 12%, rgba(120, 140, 220, 0.13) 0%, transparent 50%),
+      radial-gradient(ellipse 100% 90% at 50% 100%, rgba(72, 98, 128, 0.08) 0%, transparent 48%),
+      radial-gradient(ellipse 80% 55% at 20% 78%, rgba(160, 180, 255, 0.11) 0%, transparent 45%),
+      radial-gradient(ellipse 75% 55% at 28% 55%, rgba(210, 195, 175, 0.09) 0%, transparent 42%),
+      linear-gradient(165deg, #FAFBFC 0%, #EEF0F5 42%, #F8F9FA 72%, #DEE2E6 100%) #F8F9FA;
   --wrap:1180px;--r:14px;--ease:cubic-bezier(.22,.7,.18,1)
 }
 *{box-sizing:border-box}
@@ -179,11 +188,12 @@ footer nav{display:flex;gap:24px;flex-wrap:wrap}footer nav a{font-size:14px;text
 
 /* A single surface extends behind all sections and the fixed mast.
    Motion off or scripts disabled: keep each section's own static palette. */
+@property --sample-tint{syntax:"<number>";inherits:true;initial-value:0}
 @property --daylight{syntax:"<number>";inherits:true;initial-value:0}
 @media (prefers-reduced-motion:no-preference){
   @supports (color:color-mix(in srgb,black,white)){
     body[data-surface]{
-      --daylight:0;
+      --daylight:0;--sample-tint:0;
       --paper:color-mix(in srgb,var(--ink),var(--pearl) calc(100% * var(--daylight)));
       /* Change ink at the contrast crossover, including on a mid-flight reversal. */
       --dark-ink:clamp(0%,(var(--daylight) - .45) * 100000%,100%);
@@ -194,9 +204,17 @@ footer nav{display:flex;gap:24px;flex-wrap:wrap}footer nav a{font-size:14px;text
       --accent:color-mix(in srgb,var(--copy),color-mix(in srgb,var(--cu),#99532E var(--dark-ink)) var(--full));
       --rule:color-mix(in srgb,var(--copy) 16%,transparent);
       background:var(--paper);color:var(--copy);
-      transition:--daylight .5s cubic-bezier(.42,0,.58,1);
+      transition:--daylight .5s ease-in-out,--sample-tint .5s ease-in-out;
     }
     body[data-surface=light]{--daylight:1}
+    body[data-surface=samples]{--daylight:1;--sample-tint:1}
+    /* Match the mast to the top of the viewport without fixed backgrounds on iOS. */
+    body[data-surface]::before,[data-surface] .mast::before{
+      content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+      background:var(--sample-sky);background-size:100% 100vh;background-size:100% 100dvh;
+      opacity:calc(var(--daylight) * var(--sample-tint));
+    }
+    [data-surface] .mast::before{position:absolute}
     [data-surface] .film{padding-bottom:clamp(72px,8vw,112px)}
     [data-surface] .how{padding-top:0}
     [data-surface] .how>.wrap::before{
@@ -262,4 +280,5 @@ footer nav{display:flex;gap:24px;flex-wrap:wrap}footer nav a{font-size:14px;text
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
   html{scroll-behavior:auto}
+  [data-surface=samples],[data-surface=samples] .mast{background:#F8F9FA;color:var(--text)}
 }
