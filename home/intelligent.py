@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LIVE = "https://peregrin3.com"
 LOGIN = "https://peregrin3-client-rooms.fly.dev/rooms/"
 CONTACT = "ivan@ivanadiaz.com"
-V = "v2h"
+V = "v2i"
 
 MARK = ('<svg class="mark" viewBox="0 0 320 320" aria-hidden="true"><rect width="320" height="320" rx="72" fill="#0B1118"/>'
         '<g transform="translate(52 12) scale(0.92)"><path d="M 40 160 C 100 130, 175 100, 170 55 C 166 20, 120 12, 96 34 C 78 50, 76 90, 78 130 C 80 165, 86 190, 104 210" fill="none" stroke="#EDF5FA" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>'
