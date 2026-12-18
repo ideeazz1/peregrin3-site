@@ -13,12 +13,13 @@
       radial-gradient(ellipse 80% 55% at 20% 78%, rgba(160, 180, 255, 0.11) 0%, transparent 45%),
       radial-gradient(ellipse 75% 55% at 28% 55%, rgba(210, 195, 175, 0.09) 0%, transparent 42%),
       linear-gradient(165deg, #FAFBFC 0%, #EEF0F5 42%, #F8F9FA 72%, #DEE2E6 100%) #F8F9FA;
-  /* Rose Pearl — subtle cool metallic blush, aligned with the existing pearl surface. */
+  /* Rose Metal: pearl base, rose-gold blush and a soft diagonal sheen like brushed metal. */
   --rose-sky:
-      radial-gradient(ellipse 95% 70% at 90% 2%, rgba(203,154,179,.22) 0%, transparent 68%),
-      radial-gradient(ellipse 85% 85% at 15% 84%, rgba(185,176,218,.14) 0%, transparent 65%),
-      radial-gradient(ellipse 100% 65% at 32% 10%, rgba(255,255,255,.9) 0%, transparent 72%),
-      linear-gradient(158deg,#FBF9FC 0%,#F3E9EF 44%,#F7F2F5 75%,#E8DCE7 100%) #F5EEF2;
+      linear-gradient(118deg, transparent 30%, rgba(255,255,255,.55) 44%, rgba(255,247,250,.15) 50%, transparent 62%),
+      radial-gradient(ellipse 90% 70% at 92% 0%, rgba(214,150,172,.42) 0%, transparent 66%),
+      radial-gradient(ellipse 80% 80% at 8% 92%, rgba(196,160,190,.30) 0%, transparent 64%),
+      radial-gradient(ellipse 60% 45% at 70% 88%, rgba(226,186,160,.22) 0%, transparent 60%),
+      linear-gradient(152deg,#F9EEF2 0%,#EED6DF 38%,#F6E9EE 58%,#E4CBD6 82%,#D9BFCC 100%) #F1E0E7;
   --wrap:1180px;--r:14px;--ease:cubic-bezier(.22,.7,.18,1)
 }
 *{box-sizing:border-box}
