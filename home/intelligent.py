@@ -144,7 +144,7 @@ def render(es):
 <div class="console"><div class="tabs" role="tablist" aria-label="{t('Industry', 'Industria')}">{tabs}</div>{panels}</div></div></section>'''
 
     subject = quote(t("Book 15 minutes with Ivan", "Agendar 15 minutos con Ivan"))
-    offer = f'''<section class="offer" id="offer" data-tone="light"><div class="wrap offer-in">
+    offer = f'''<section class="offer" id="offer" data-tone="metal"><div class="wrap offer-in">
 <div><p class="label">{t("Founding clients", "Clientes fundadores")}</p><h2>{t("I build your database free.", "Construyo tu base de datos sin costo.")}<br><em>{t("I invest my time.", "Te invierto mi tiempo.")}</em></h2>
 <ul class="gets"><li>{icon("db")}{t("Your database, built around how you work", "Tu base de datos, hecha a tu manera")}</li>
 <li>{icon("link")}{t("Connected to the software you already pay for", "Conectada al software que ya pagas")}</li>
