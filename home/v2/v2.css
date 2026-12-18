@@ -255,6 +255,12 @@ footer nav{display:flex;gap:24px;flex-wrap:wrap}footer nav a{font-size:14px;text
       opacity:calc(var(--daylight) * var(--rose-tint));
     }
     [data-surface] .mast::after{position:absolute}
+    /* The mast's own pseudo layers carry sample and rose; the metal layer rides on .mast-in (unpositioned, so it fills the mast). */
+    [data-surface] .mast-in::before{
+      content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+      background:var(--metal-sky);background-size:100% 100vh;background-size:100% 100dvh;
+      opacity:calc(var(--daylight) * var(--metal-tint));
+    }
     /* Rose Metal for the offer, as a fixed layer like the other skies. */
     main::before{
       content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
