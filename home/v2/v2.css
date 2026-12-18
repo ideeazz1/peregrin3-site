@@ -13,8 +13,14 @@
       radial-gradient(ellipse 80% 55% at 20% 78%, rgba(160, 180, 255, 0.11) 0%, transparent 45%),
       radial-gradient(ellipse 75% 55% at 28% 55%, rgba(210, 195, 175, 0.09) 0%, transparent 42%),
       linear-gradient(165deg, #FAFBFC 0%, #EEF0F5 42%, #F8F9FA 72%, #DEE2E6 100%) #F8F9FA;
-  /* Rose Metal: pearl base, rose-gold blush and a soft diagonal sheen like brushed metal. */
+  /* Rose Pearl — subtle cool metallic blush, aligned with the existing pearl surface. */
   --rose-sky:
+      radial-gradient(ellipse 95% 70% at 90% 2%, rgba(203,154,179,.22) 0%, transparent 68%),
+      radial-gradient(ellipse 85% 85% at 15% 84%, rgba(185,176,218,.14) 0%, transparent 65%),
+      radial-gradient(ellipse 100% 65% at 32% 10%, rgba(255,255,255,.9) 0%, transparent 72%),
+      linear-gradient(158deg,#FBF9FC 0%,#F3E9EF 44%,#F7F2F5 75%,#E8DCE7 100%) #F5EEF2;
+  /* Rose Metal: pearl base, rose-gold blush and a soft diagonal sheen like brushed metal (offer section). */
+  --metal-sky:
       linear-gradient(118deg, transparent 30%, rgba(255,255,255,.55) 44%, rgba(255,247,250,.15) 50%, transparent 62%),
       radial-gradient(ellipse 90% 70% at 92% 0%, rgba(214,150,172,.42) 0%, transparent 66%),
       radial-gradient(ellipse 80% 80% at 8% 92%, rgba(196,160,190,.30) 0%, transparent 64%),
@@ -179,7 +185,7 @@ a{color:inherit}
 .try .more{color:#74455F}.try .more:hover{color:#462C40}
 
 /* Offer */
-.offer{padding:140px 0 110px;background:linear-gradient(180deg,var(--pearl2),var(--pearl))}
+.offer{padding:140px 0 110px;background:var(--metal-sky)}
 .offer-in{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:start}
 .offer h2 em{color:var(--cu-d)}
 .gets{list-style:none;padding:0;margin:44px 0 28px;display:grid;gap:4px}
@@ -214,11 +220,12 @@ footer nav{display:flex;gap:24px;flex-wrap:wrap}footer nav a{font-size:14px;text
    Motion off or scripts disabled: keep each section's own static palette. */
 @property --sample-tint{syntax:"<number>";inherits:true;initial-value:0}
 @property --rose-tint{syntax:"<number>";inherits:true;initial-value:0}
+@property --metal-tint{syntax:"<number>";inherits:true;initial-value:0}
 @property --daylight{syntax:"<number>";inherits:true;initial-value:0}
 @media (prefers-reduced-motion:no-preference){
   @supports (color:color-mix(in srgb,black,white)){
     body[data-surface]{
-      --daylight:0;--sample-tint:0;--rose-tint:0;
+      --daylight:0;--sample-tint:0;--rose-tint:0;--metal-tint:0;
       --paper:color-mix(in srgb,var(--ink),var(--pearl) calc(100% * var(--daylight)));
       /* Change ink at the contrast crossover, including on a mid-flight reversal. */
       --dark-ink:clamp(0%,(var(--daylight) - .45) * 100000%,100%);
@@ -229,11 +236,12 @@ footer nav{display:flex;gap:24px;flex-wrap:wrap}footer nav a{font-size:14px;text
       --accent:color-mix(in srgb,var(--copy),color-mix(in srgb,var(--cu),#99532E var(--dark-ink)) var(--full));
       --rule:color-mix(in srgb,var(--copy) 16%,transparent);
       background:var(--paper);color:var(--copy);
-      transition:--daylight .5s ease-in-out,--sample-tint .5s ease-in-out,--rose-tint .5s ease-in-out;
+      transition:--daylight .5s ease-in-out,--sample-tint .5s ease-in-out,--rose-tint .5s ease-in-out,--metal-tint .5s ease-in-out;
     }
     body[data-surface=light]{--daylight:1}
     body[data-surface=samples]{--daylight:1;--sample-tint:1}
     body[data-surface=rose]{--daylight:1;--rose-tint:1}
+    body[data-surface=metal]{--daylight:1;--metal-tint:1}
     /* Match the mast to the top of the viewport without fixed backgrounds on iOS. */
     body[data-surface]::before,[data-surface] .mast::before{
       content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
@@ -247,6 +255,12 @@ footer nav{display:flex;gap:24px;flex-wrap:wrap}footer nav a{font-size:14px;text
       opacity:calc(var(--daylight) * var(--rose-tint));
     }
     [data-surface] .mast::after{position:absolute}
+    /* Rose Metal for the offer, as a fixed layer like the other skies. */
+    main::before{
+      content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+      background:var(--metal-sky);background-size:100% 100vh;background-size:100% 100dvh;
+      opacity:calc(var(--daylight) * var(--metal-tint));
+    }
     [data-surface] .film{padding-bottom:clamp(72px,8vw,112px)}
     [data-surface] .how{padding-top:0}
     [data-surface] .how>.wrap::before{
