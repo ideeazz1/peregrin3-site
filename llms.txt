@@ -1,0 +1,28 @@
+# Peregrin3
+
+> Peregrin3 builds the database a small business runs on, connects the software it already pays for (Gmail, Outlook, Excel, QuickBooks, Drive, WhatsApp) and automates the work in between. Built by Ivan Diaz in Texas. English and Spanish.
+
+## How it works
+1. Map: sit with the owner and map who does what, where information lives and where money gets stuck.
+2. Build: a custom database connected to the software the business already uses. No new tools to learn. The data stays the client's.
+3. Ask: five automations handle follow-up work, and the owner can ask the operation questions in plain words.
+
+## Founding client offer
+- A database built around how the business works
+- Connected to the software already in use
+- 5 automations for repeated work
+- 1 hour of on-site training
+Free for a few founding clients while capacity lasts. Clients keep their data and tools. Book 15 minutes on the homepage.
+
+## Pages
+- [Home](https://peregrin3.com/): overview, launch film, sample client films, how it works, offer
+- [Inicio en español](https://peregrin3.com/es/)
+- [Builders & Contractors example](https://peregrin3.com/spaces/builders-contractors/)
+- [Accounting & Tax example](https://peregrin3.com/spaces/accounting-tax/)
+- [Transportation example](https://peregrin3.com/spaces/transportation/)
+- [Bid Flight](https://peregrin3.com/bid-flight/): finds and prepares public bids for small businesses
+- [Nido](https://peregrin3.com/nido/): tax services in Spanish for Latino families
+- [JobSwoop](https://peregrin3.com/jobswoop/): job search
+
+## Notes
+Sample films and dashboards on the site use illustrative data, not real client results.
