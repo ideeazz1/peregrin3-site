@@ -3,6 +3,7 @@
 Sophisticated simplicity: one message, one film, three steps, one live example, one offer.
 Industry Space pages are rendered by space_pages.py.
 """
+import json
 from pathlib import Path
 from html import escape
 from urllib.parse import quote
@@ -45,6 +46,15 @@ def render(es):
     desc = t("Databases, workflows and automation built around how your business runs, on the software you already pay for. Built by Ivan Diaz.",
              "Bases de datos, flujos de trabajo y automatización a la medida de tu negocio, con el software que ya pagas. Creado por Ivan Diaz.")
 
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Organization", "@id": f"{LIVE}/#org", "name": "Peregrin3", "url": f"{LIVE}/",
+         "logo": f"{LIVE}/icon.svg", "founder": {"@type": "Person", "name": "Ivan Diaz"},
+         "areaServed": "US", "knowsLanguage": ["en", "es"]},
+        {"@type": "Service", "name": t("Business database and automation build", "Base de datos y automatización para negocios"),
+         "provider": {"@id": f"{LIVE}/#org"}, "description": desc, "areaServed": "US",
+         "serviceType": t("Custom databases, workflows and automation", "Bases de datos, flujos y automatización a la medida")},
+        {"@type": "WebSite", "url": url, "name": "Peregrin3", "inLanguage": lang, "publisher": {"@id": f"{LIVE}/#org"}}]},
+        ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     head = f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title><meta name="description" content="{escape(desc)}">
@@ -54,6 +64,7 @@ def render(es):
 <link rel="preload" href="{a}assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{a}v2/v2.css?v={V}"><script defer src="{a}v2/v2.js?v={V}"></script>
 <script>if(location.hostname==='peregrin3.com'||location.hostname==='www.peregrin3.com'){{const s=document.createElement('script');s.src='/config/plausible.js';s.defer=true;document.head.append(s)}}</script>
+<script type="application/ld+json">{ld}</script>
 </head><body>
 <a class="skip" href="#main">{t("Skip to content", "Ir al contenido")}</a>
 <header class="mast" data-tone="dark"><div class="wrap mast-in"><a class="brand" href="#top" aria-label="Peregrin3">{MARK}<span>Peregrin<b>3</b></span></a>
