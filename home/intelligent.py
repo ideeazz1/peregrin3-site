@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LIVE = "https://peregrin3.com"
 LOGIN = "https://peregrin3-client-rooms.fly.dev/rooms/"
 CONTACT = "ivan@ivanadiaz.com"
-V = "v2g"
+V = "v2h"
 
 MARK = ('<svg class="mark" viewBox="0 0 320 320" aria-hidden="true"><rect width="320" height="320" rx="72" fill="#0B1118"/>'
         '<g transform="translate(52 12) scale(0.92)"><path d="M 40 160 C 100 130, 175 100, 170 55 C 166 20, 120 12, 96 34 C 78 50, 76 90, 78 130 C 80 165, 86 190, 104 210" fill="none" stroke="#EDF5FA" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -136,7 +136,7 @@ def render(es):
 <div class="next">{icon("bolt")}<span><small>{t("Suggested next step", "Siguiente paso sugerido")}</small>{nxt}</span></div>
 <a class="more" href="./spaces/{slug}/index.html">{t("See the full example", "Ver el ejemplo completo")} →</a></div>'''
         for i, (k, name, slug, q, rows, nxt) in enumerate(cases))
-    try_it = f'''<section class="try" id="try" data-tone="dark"><div class="wrap try-in">
+    try_it = f'''<section class="try" id="try" data-tone="rose"><div class="wrap try-in">
 <div><p class="label">{t("Try it", "Pruébalo")}</p><h2>{t("Ask a business like yours.", "Pregúntale a un negocio como el tuyo.")}</h2>
 <p>{t("Pick an industry and ask. This is the kind of answer your own system gives once your records are connected.",
       "Elige una industria y pregunta. Este es el tipo de respuesta que da tu propio sistema cuando tus registros están conectados.")}</p>
