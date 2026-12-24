@@ -55,7 +55,7 @@ def check_header(page, code, width):
 def check_films(page):
     films = page.locator("#film video")
     assert films.count() == 9
-    for video, name in zip(films.all(), ("launch-reel", "ten-years", "sample-already-have-a-crm", "sample-customer-scout", "sample-insurance", "sample-restoration", "sample-electrical", "sample-tax", "sample-kitchen")):
+    for video, name in zip(films.all(), ("launch-reel", "ten-years", "sample-customer-scout", "sample-already-have-a-crm", "sample-insurance", "sample-restoration", "sample-kitchen", "sample-electrical", "sample-tax")):
         # The samples use preload=none. Decode a frame, not just the poster.
         src = video.evaluate("""async v => {
             v.muted = true;
