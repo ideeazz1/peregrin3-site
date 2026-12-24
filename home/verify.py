@@ -54,8 +54,8 @@ def check_header(page, code, width):
 
 def check_films(page):
     films = page.locator("#film video")
-    assert films.count() == 7
-    for video, name in zip(films.all(), ("launch-reel", "ten-years", "sample-insurance", "sample-restoration", "sample-electrical", "sample-tax", "sample-kitchen")):
+    assert films.count() == 9
+    for video, name in zip(films.all(), ("launch-reel", "ten-years", "sample-customer-scout", "sample-already-have-a-crm", "sample-insurance", "sample-restoration", "sample-kitchen", "sample-electrical", "sample-tax")):
         # The samples use preload=none. Decode a frame, not just the poster.
         src = video.evaluate("""async v => {
             v.muted = true;
@@ -205,7 +205,7 @@ def verify(browser, url):
                 elif mode == "static":
                     check_text(page)
                     assert page.locator(".case:visible").count() == 3
-                    assert page.locator("#film video[controls]").count() == 7
+                    assert page.locator("#film video[controls]").count() == 9
                     assert page.locator(".sound").is_hidden()
                     form = page.locator(".book")
                     action = urlsplit(form.get_attribute("action"))
