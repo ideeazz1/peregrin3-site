@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "mode": "daily",
-  "snapshotDate": "2026-12-26",
-  "refreshedAt": "2026-12-26T13:03:02.788Z",
+  "snapshotDate": "2026-12-27",
+  "refreshedAt": "2026-12-27T13:06:51.426Z",
   "coverage": "partial",
   "opportunities": [
     {
@@ -878,10 +878,10 @@
       "buyer": "Harris County / Harris Health",
       "url": "https://harriscountytx.bonfirehub.com/opportunities/263297",
       "firstSeen": "2026-12-11",
-      "close": "2027-01-11T14:00:00-06:00",
+      "close": null,
       "closeDate": null,
-      "deadlineLabel": null,
-      "deadlineLabelEs": null,
+      "deadlineLabel": "Public notices list January 11 and January 25, 2027. Confirm the deadline with the buyer.",
+      "deadlineLabelEs": "Los avisos indican el 11 y el 25 de enero de 2027. Confirme el plazo con la entidad.",
       "verifiedAt": null,
       "detailsLimited": true
     },
