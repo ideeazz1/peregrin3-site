@@ -1,0 +1,72 @@
+/* Shows every video in films.json, newest first, in each [data-social-films] block on the page.
+   data-skip="id id" leaves out a video the page already features. See README.md. */
+(() => {
+  const base = new URL('.', document.currentScript.src);
+  const css = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: new URL('social-films.css', base) });
+  document.head.append(css);
+  const es = () => document.documentElement.lang === 'es';
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const make = (tag, props = {}, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
+  const file = (film, ext) => new URL(`${film.id}.${ext}`, base).href;
+
+  let dialog, title, video, note;
+  function play(film) {
+    if (!dialog) {
+      title = make('span');
+      video = make('video', { controls: true, playsInline: true });
+      note = make('p', { className: 'sf-note' });
+      const close = make('button', { type: 'button', className: 'sf-close', textContent: '×' });
+      close.onclick = () => dialog.close();
+      dialog = make('dialog', { className: 'sf-dialog' }, make('div', { className: 'sf-head' }, title, close), video, note);
+      dialog.closeButton = close;
+      dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+      dialog.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); });
+      document.body.append(dialog);
+    }
+    if (!dialog.showModal) { location.href = file(film, 'mp4'); return; }
+    document.querySelectorAll('video').forEach(v => v.pause());
+    title.textContent = film.title;
+    note.textContent = film.note || '';
+    dialog.setAttribute('aria-label', film.title);
+    dialog.closeButton.setAttribute('aria-label', es() ? 'Cerrar video' : 'Close video');
+    video.poster = file(film, 'webp');
+    video.src = file(film, 'mp4');
+    dialog.showModal();
+    video.play().catch(() => {});
+  }
+
+  function build(block, films) {
+    const skip = (block.dataset.skip || '').split(' ');
+    const row = make('ul', { className: 'sf-row' });
+    films.filter(f => !skip.includes(f.id)).forEach(film => {
+      const tile = make('button', { type: 'button', className: 'sf-tile' },
+        make('img', { src: file(film, 'webp'), alt: '', loading: 'lazy', width: 720, height: 1280 }));
+      tile.setAttribute('aria-label', `${es() ? 'Ver' : 'Play'}: ${film.title}, ${film.seconds} s`);
+      tile.onclick = () => play(film);
+      row.append(make('li', {}, tile));
+    });
+    if (!row.children.length) return;
+    const arrow = (name, label, d) => {
+      const b = make('button', { type: 'button', className: `sf-nav sf-${name}`, hidden: true });
+      b.setAttribute('aria-label', label);
+      b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+      b.onclick = () => row.scrollBy({ left: (name === 'prev' ? -.8 : .8) * row.clientWidth, behavior: still.matches ? 'auto' : 'smooth' });
+      return b;
+    };
+    const prev = arrow('prev', es() ? 'Videos anteriores' : 'Previous videos', 'M15 5l-7 7 7 7');
+    const next = arrow('next', es() ? 'Más videos' : 'More videos', 'M9 5l7 7-7 7');
+    const update = () => {
+      prev.hidden = row.scrollLeft < 8;
+      next.hidden = row.scrollLeft + row.clientWidth > row.scrollWidth - 8;
+    };
+    row.addEventListener('scroll', update, { passive: true });
+    block.append(make('div', { className: 'sf-stage' }, prev, next, row));
+    block.hidden = false;
+    new ResizeObserver(update).observe(row);
+  }
+
+  fetch(new URL('films.json', base), { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw Error(r.status); return r.json(); })
+    .then(films => document.querySelectorAll('[data-social-films]').forEach(b => build(b, films)))
+    .catch(() => {}); // the block stays hidden
+})();

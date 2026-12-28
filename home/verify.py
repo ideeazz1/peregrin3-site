@@ -54,8 +54,8 @@ def check_header(page, code, width):
 
 def check_films(page):
     films = page.locator("#film video")
-    assert films.count() == 9
-    for video, name in zip(films.all(), ("launch-reel", "ten-years", "sample-customer-scout", "sample-already-have-a-crm", "sample-insurance", "sample-restoration", "sample-kitchen", "sample-electrical", "sample-tax")):
+    assert films.count() == 8
+    for video, name in zip(films.all(), ("launch-reel", "ten-years", "sample-customer-scout", "sample-insurance", "sample-restoration", "sample-kitchen", "sample-electrical", "sample-tax")):
         # The samples use preload=none. Decode a frame, not just the poster.
         src = video.evaluate("""async v => {
             v.muted = true;
@@ -64,7 +64,7 @@ def check_films(page):
             if (v.error || !v.videoWidth || !(v.duration > 0)) throw Error(v.currentSrc);
             return new URL(v.currentSrc).pathname;
         }""")
-        assert src == f"/home/v2/{name}.mp4", src
+        assert src == (f"/social/{name}.mp4" if name == "ten-years" else f"/home/v2/{name}.mp4"), src
     sound = page.locator(".sound")
     assert sound.inner_text() in ("Sound on", "Activar sonido")
     assert sound.get_attribute("aria-pressed") == "false"
