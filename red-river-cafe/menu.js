@@ -88,3 +88,32 @@ const MENU = [
   ['Juice or Soda', 3.25, '', ''], ['Milk', 3, 'Chocolate milk $3.50.', 'Con chocolate, $3.50.'],
   ['Key Lime Pie', 4.5, '', ''], ['Cheesecake', 6, '', '']]]
 ];
+
+// Diet marks come from the ingredients listed above. They are not allergy advice.
+const VEG = new Set(['two-eggs', 'migas', 'italian-scrambled', 'scrambled-your-way', 'avocado-toast', 'full-stack', 'short-stack', 'single-pancake', 'french-toast', 'oatmeal', 'oatmeal-combo', 'the-california', 'yankee-omelet', 'the-veggie', 'cheese-omelet', 'garden-black-bean-taco', 'veggie-taco', 'design-your-own-taco', 'veggie-burger', 'veggie-club', 'classic-grilled-cheese', 'mid-east-falafel-pita', 'veggie-quesadilla-black-beans', 'cheese-onion-hash-browns', 'seasoned-grilled-potatoes', 'black-bean-nachos', 'cheesy-cajun-fries', 'chips-homemade-salsa', 'falafel-salad', 'house-salad']);
+const PORK = new Set(['american-scramble', 'the-denver', 'the-abc', 'the-santa-barbara', 'breakfast-taco', 'brenham-taco', 'red-river-burger', 'avocado-turkey-club', 'turkey-club', 'egg-blt', 'avocado-blt', 'double-blt-club', 'blt']);
+const HOT = new Set(['the-southern', 'the-santa-barbara', 'brenham-taco', 'texas-spicy-burger', 'chipotle-chicken-burger', 'buffalo-chicken-burger', 'seasoned-grilled-potatoes', 'black-bean-nachos', 'cheesy-cajun-fries']);
+// Sample photos from Unsplash, loaded from Unsplash under its license. [photo, photographer, drawing used if the photo can't load, crop]
+const PHOTO = {
+  'two-eggs': ['1734770205674-d117e4ba7926', 'Snappr', 'eggs'],
+  'new-york-strip-steak-eggs': ['1676037150429-77d231b14c4e', 'Orkun Orcan', 'steak'],
+  'full-stack-combo': ['1534255536879-fa4b8f173d74', 'Joy Real', 'stack', '&crop=focalpoint&fp-x=.46&fp-y=.47&fp-z=1.6'],
+  'single-pancake-combo': ['1471477985614-a55f7db053db', 'Gabriel Gurrola', 'stack', '&crop=focalpoint&fp-x=.53&fp-y=.52&fp-z=2.3'],
+  'french-toast-combo': ['1639108094328-2b94a49b1c2e', 'Dorrell Tibbs', 'toast'],
+  'the-veggie': ['1677844592730-ce9c936d8f1a', 'Karolin Baitinger', 'omelet'],
+  'design-your-own-taco': ['1731090389654-f84a8d454046', 'Snappr', 'taco'],
+  'red-river-burger': ['1591336277932-f0579b75992b', 'Zachary Spears', 'burger'],
+  'turkey-club': ['1567234669003-dce7a7a88821', 'Suea Sivilaisith', 'club'],
+  'classic-grilled-cheese': ['1528736235302-52922df5c122', 'Pixzolo Photography', 'club'],
+  'greek-lamb-pita': ['1676300187347-6f60002fd83e', 'Orkun Orcan', 'pita'],
+  'veggie-quesadilla-black-beans': ['1618040996337-56904b7850b9', 'Lottie Griffiths', 'quesadilla'],
+  'cobb-salad': ['1605291535557-4fc6bb3b4d00', 'logan jeffrey', 'salad'],
+  'black-bean-nachos': ['1582169296194-e4d644c48063', 'Coffeefy Workafe', 'nachos'],
+  'cold-brew': ['1461023058943-07fcbe16d735', 'Demi DeHerrera', 'iced'],
+  'key-lime-pie': ['1641848421525-e1da6f1b67aa', 'Léo Roza', 'pie'],
+  'truck': ['1599974579688-8dbdd335c77f', 'Jeswin Thomas', 'taco']
+};
+const ITEMS = {};
+MENU.forEach((m, c) => m[2].forEach(d => { const id = slug(d[0]); ITEMS[id] = { id, cat: c, name: d[0], price: d[1], en: d[2], es: d[3], veg: VEG.has(id) || c === 8, pork: PORK.has(id), hot: HOT.has(id) }; }));
+const priceOf = id => RRC.s.special.on && RRC.s.special.id === id ? RRC.s.special.price : RRC.s.prices[id] ?? ITEMS[id].price;
+const photo = (id, w, h, alt = '') => { const p = PHOTO[id]; return `<span class="ph">${ART.dish(p[2])}<img src="https://images.unsplash.com/photo-${p[0]}?w=${w}&h=${h}&fit=crop&q=72&auto=format${p[3] || ''}" width="${w}" height="${h}" alt="${alt}" loading="lazy" onerror="this.remove()"></span>`; };

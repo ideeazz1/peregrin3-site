@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Red River Cafe sample page</title>
-<meta name="claude:search" content="A sample website for Red River Cafe, a breakfast and lunch diner in Austin. Shows the drawn storefront with its two fried eggs, the full menu with prices, a build-your-own-taco picker, opening hours and directions, in English and Spanish. Red, teal and aqua, bold diner lettering.">
+<meta name="claude:search" content="A sample website for Red River Cafe, a breakfast and lunch diner in Austin. Visitors browse a menu with photos and diet filters, build a sample pickup order, join a waitlist, ask for catering, design a gift card and collect rewards. English and Spanish. Red, teal and aqua, bold diner lettering.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="A sample page for Red River Cafe, 2912 Medical Arts Street, Austin. Made by Peregrin3. Not the cafe's official site.">
 <meta property="og:type" content="website">
@@ -19,13 +19,15 @@
 </head>
 <body>
 
-<p class="sample"><span data-es="Página de muestra hecha por Peregrin3 para Red River Cafe. No es el sitio oficial.">Sample page made by Peregrin3 for Red River Cafe. Not the official site.</span></p>
+<p class="sample"><span data-es="Muestra hecha por Peregrin3. No es el sitio oficial. <i class=&quot;demo&quot;>Demo</i> marca ideas que el café aún no ofrece.">Sample made by Peregrin3. Not the official site. <i class="demo">Demo</i> marks ideas the cafe doesn't offer yet.</span> <a href="owner/index.html" data-go="owner" data-es="Ver el panel del dueño">See the owner dashboard</a></p>
 
 <header>
   <a class="logo" href="#top" aria-label="Red River Cafe"><img src="assets/logo.webp" width="824" height="710" alt="Red River Cafe logo"></a>
   <nav>
     <a href="#menu" data-es="Menú">Menu</a>
-    <a href="#taco" data-es="Arma tu taco">Build a taco</a>
+    <a href="#catering" data-es="Banquetes">Catering</a>
+    <a href="#extras" data-es="Recompensas">Rewards</a>
+    <a href="#social" data-es="Videos">Videos</a>
     <a href="#visit" data-es="Visítanos">Visit</a>
   </nav>
   <button id="lang" type="button" lang="es">Español</button>
@@ -35,12 +37,16 @@
 <section class="hero">
   <div class="say">
     <h1 data-es="Busca los dos huevos.">Look for the two eggs.</h1>
-    <p data-es="Hot cakes, migas y hamburguesas en el diner rojo de Medical Arts Street, junto a UT.">Pancakes, migas and burgers in the red diner on Medical Arts Street, next to UT.</p>
+    <p data-es="El diner de desayunos junto a UT, en Austin desde 1982.">The breakfast diner next to UT, part of Austin since 1982.</p>
     <p class="now" id="now" role="status"></p>
-    <p class="go"><a class="btn" href="#menu" data-es="Ver el menú">See the menu</a> <a class="btn line" href="#visit" data-es="Cómo llegar">Get here</a></p>
+    <p class="go"><a class="btn" href="#menu" data-es="Pedir para recoger">Order for pickup</a> <a class="btn line" href="#visit" data-es="Cómo llegar">Get here</a></p>
   </div>
   <div class="scene" id="scene"></div>
 </section>
+
+<section class="season" id="season" aria-live="polite"></section>
+
+<section class="today" id="today" aria-live="polite"></section>
 
 <section class="fav">
   <h2 data-es="Los platillos favoritos">The plates people like most</h2>
@@ -56,7 +62,17 @@
     <div class="seg" id="shell" role="group" aria-label="Tortilla"></div>
     <div class="chips" id="fill" role="group" aria-label="Ingredients"></div>
     <p class="order" id="order" aria-live="polite"></p>
+    <p class="go"><button class="btn teal" id="tacoadd" type="button"></button></p>
   </div>
+</section>
+
+<section class="social" id="social">
+  <div class="mhead">
+    <h2 data-es="Míranos en Instagram">See us on Instagram</h2>
+    <p data-es="Ocho videos de @redrivercafeaustin. Cada uno abre el original, y debajo puedes pedir lo que ves.">Eight videos from @redrivercafeaustin. Each one opens the original, and you can order what you see right below it.</p>
+  </div>
+  <div class="reels" id="reels" tabindex="0" role="group" aria-label="Instagram videos"></div>
+  <div class="rnav"><button type="button" id="rprev"></button><button type="button" id="rnext"></button><p class="fine" data-es="Las portadas son dibujos. Con permiso de los dueños, aquí van las de los videos.">Covers are drawings. With the owners' approval, the videos' own covers go here.</p></div>
 </section>
 
 <section class="menu" id="menu">
@@ -64,17 +80,65 @@
     <h2 data-es="El menú">The menu</h2>
     <p data-es="Precios de su página de pedidos en línea, leídos el 28 de diciembre de 2026. En el café pueden variar.">Prices from their online ordering page, read December 28, 2026. Prices in the cafe may differ.</p>
   </div>
+  <div class="find">
+    <label for="q" data-es="Buscar en el menú">Search the menu</label>
+    <input id="q" type="search" autocomplete="off">
+    <div class="chips" id="diet" role="group" aria-label="Filters"></div>
+  </div>
   <div class="tabs" id="tabs" role="tablist" aria-label="Menu"></div>
   <div class="items" id="items" role="tabpanel" tabindex="0"></div>
   <p class="fine" data-es="Comer carne, aves, mariscos o huevos crudos o poco cocidos puede aumentar el riesgo de enfermedad.">Eating raw or undercooked meat, poultry, seafood, shellfish or eggs may raise your risk of foodborne illness.</p>
+  <p class="fine" data-es="Los filtros leen los ingredientes de la lista. No son consejo para alergias: avisa al café si tienes alguna. Las fotos son de muestra, de Unsplash; aquí van las del café.">Filters read the listed ingredients. They aren't allergy advice, so tell the cafe about any allergy. Photos are samples from Unsplash; the cafe's own photos go here.</p>
+</section>
+
+<section class="extras" id="extras">
+  <article>
+    <h2><span data-es="¿Cuánto hay que esperar?">How long is the wait?</span> <i class="demo">Demo</i></h2>
+    <div id="waitbox" aria-live="polite"></div>
+  </article>
+  <article>
+    <h2><span data-es="Junta 10 huevos">Collect 10 eggs</span> <i class="demo">Demo</i></h2>
+    <div id="rewards"></div>
+  </article>
+  <article>
+    <h2><span data-es="Regala un desayuno">Give breakfast</span> <i class="demo">Demo</i></h2>
+    <div id="gift"></div>
+  </article>
+</section>
+
+<section class="catering" id="catering">
+  <div class="cintro">
+    <h2><span data-es="Desayuno para todo el equipo">Breakfast for the whole team</span> <i class="demo">Demo</i></h2>
+    <p class="lead" data-es="Oficinas, consultorios y grupos de UT. Los dueños ya hacían banquetes para grandes empresas antes de comprar el café.">Offices, clinics and UT groups. The owners catered for large companies before they bought the cafe.</p>
+    <div id="track" aria-live="polite"></div>
+  </div>
+  <form id="cform" novalidate></form>
 </section>
 
 <section class="story">
   <div class="big" id="big"></div>
   <div>
-    <h2 data-es="Los huevos ya estaban en 1999">The eggs were already up in 1999</h2>
-    <p data-es="Ese junio, el Austin Chronicle les contó a sus lectores cómo encontrar el café: buscar los dos huevos estrellados colgados afuera.">That June, the Austin Chronicle told readers how to find the cafe: look for the two sunny-side-up eggs hanging outside.</p>
-    <p data-es="Siguen en la fachada, y también en el logo.">They're still on the front wall, and in the logo too.</p>
+    <h2 data-es="En Austin desde 1982">Part of Austin since 1982</h2>
+    <p data-es="Generaciones de estudiantes, familias, personal del hospital y vecinos han desayunado aquí. Muchos vuelven años después y le dicen a Norma, la dueña: “Yo venía aquí cuando era estudiante”.">Generations of students, families, hospital staff and neighbors have eaten here. People come back years later and tell owner Norma Prado, “I used to come here when I was a student.”</p>
+    <p data-es="En 1999 el Austin Chronicle les dijo a sus lectores cómo encontrar el café: buscar los dos huevos estrellados colgados afuera. Siguen ahí, y en el logo.">In 1999 the Austin Chronicle told readers how to find the cafe: look for the two sunny-side-up eggs hanging outside. They're still there, and in the logo.</p>
+  </div>
+</section>
+
+<section class="talk" id="talk">
+  <div>
+    <h2><span data-es="¿Cómo estuvo tu visita?">How was your visit?</span> <i class="demo">Demo</i></h2>
+    <p class="lead" data-es="Tu comentario le llega directo a los dueños.">Your note goes straight to the owners.</p>
+    <p class="rate" data-es="Reseñas públicas: 4.1 de 5 con 255 calificaciones en Restaurantji, leído el 28 de diciembre de 2026.">Public reviews: 4.1 out of 5 from 255 ratings on Restaurantji, read December 28, 2026.</p>
+  </div>
+  <form id="fform" novalidate></form>
+</section>
+
+<section class="truck">
+  <div id="truck"></div>
+  <div>
+    <h2 data-es="Lo que sigue: Blue Baskets Tacos">Next up: Blue Baskets Tacos</h2>
+    <p data-es="El segundo negocio de la familia es un camión de tacos, inspirado en la taquería que levantaron en México. Un mismo pedido, las mismas recompensas y una sola cuenta para los dos lugares.">The family's second business is a taco truck, inspired by the taco business they built in Mexico. One order page, one rewards card and one account could cover both places.</p>
+    <p class="go"><button class="btn" id="truckbtn" type="button"></button> <i class="demo">Demo</i></p>
   </div>
 </section>
 
@@ -92,6 +156,7 @@
   <div>
     <h3 data-es="Bueno saber">Good to know</h3>
     <ul>
+      <li data-es="Mimosas 2 por 1 los fines de semana, con tu desayuno">2-for-1 mimosas on weekends with breakfast</li>
       <li data-es="Barra, gabinetes y patio">Counter, booths and a patio</li>
       <li data-es="Perros bienvenidos en el patio">Dogs are welcome on the patio</li>
       <li data-es="Para llevar y a domicilio">Takeout and delivery</li>
@@ -103,12 +168,18 @@
 </main>
 
 <footer>
-  <p><b data-es="Esto es una muestra.">This is a sample.</b> <span data-es="Peregrin3 la hizo para enseñarle una idea a Red River Cafe. El menú, el horario y los detalles vienen de páginas públicas y el café los confirma antes de usarla. Los platillos y la fachada son dibujos, no fotos.">Peregrin3 made it to show Red River Cafe an idea. The menu, hours and details come from public pages, and the cafe confirms them before it's used. The dishes and storefront are drawings, not photos.</span></p>
+  <p><b data-es="Esto es una muestra.">This is a sample.</b> <span data-es="Peregrin3 la hizo para enseñarle una idea a Red River Cafe. El menú, el horario y la historia vienen de páginas públicas y el café los confirma antes de usarla. Todo lo que escribas se queda en este navegador: no se cobra nada y no se contacta a nadie.">Peregrin3 made it to show Red River Cafe an idea. The menu, hours and history come from public pages, and the cafe confirms them before it's used. Anything you type stays in this browser: nothing is charged and nobody is contacted.</span></p>
   <p><a href="https://peregrin3.com/">peregrin3.com</a></p>
 </footer>
 
+<button class="bag" id="bag" type="button" hidden></button>
+<dialog id="cart" aria-labelledby="carth"></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="store.js"></script>
 <script src="art.js"></script>
 <script src="menu.js"></script>
+<script src="social.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
