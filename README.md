@@ -23,6 +23,7 @@ Draft PR #16 contains the connected-platform homepage in English and Spanish. Se
 | `/bid-flight/` | Bid Flight (local government bids for small businesses), English and Spanish. Signature hero: "Bids are live. / Hay contratos." with a rotating second line, beside an SVG film (`film.js`): the falcon spots a bid over city hall, a school and the county building, locks on, flies the P path and wins the contract. Language follows the browser, with a toggle (`app.js`). |
 | `/social/` | Posted social videos with their Instagram covers. One folder feeds the "Latest videos" carousel on this homepage and on `ivanadiaz.com/about/` and `ivanadiaz.com/experience/`. Add one with `social/add.py`; see [social/README.md](social/README.md). |
 | `/watch/customer-scout/` | Shared watch page for the weekly client email. Plays the general, fictional-data video. Unlisted (`noindex`), open to anyone with the link. Never put a named client's version here. `social-cover.jpg` is the Instagram and LinkedIn cover. |
+| `/red-river-cafe/` | Sample page for Red River Cafe, Austin, English with a Spanish toggle. Unlisted (`noindex`) and labeled as a sample. All pictures are drawn in `art.js`; menu and prices live in `menu.js`. |
 | `/resume-recruiter/` | Legacy entry forwards to `/jobswoop/`, preserving query parameters and fragments. Legacy `thanks.html` forwards to the corresponding new confirmation page. |
 
 ## Notes for future edits

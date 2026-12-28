@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Red River Cafe sample page</title>
+<meta name="claude:search" content="A sample website for Red River Cafe, a breakfast and lunch diner in Austin. Shows the drawn storefront with its two fried eggs, the full menu with prices, a build-your-own-taco picker, opening hours and directions, in English and Spanish. Red, teal and aqua, bold diner lettering.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="A sample page for Red River Cafe, 2912 Medical Arts Street, Austin. Made by Peregrin3. Not the cafe's official site.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Red River Cafe: sample page">
+<meta property="og:description" content="Breakfast and lunch at 2912 Medical Arts Street, Austin. A sample made by Peregrin3.">
+<meta property="og:url" content="https://peregrin3.com/red-river-cafe/">
+<meta property="og:image" content="https://peregrin3.com/red-river-cafe/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8fd3cd">
+<link rel="icon" href="assets/egg.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<p class="sample"><span data-es="Página de muestra hecha por Peregrin3 para Red River Cafe. No es el sitio oficial.">Sample page made by Peregrin3 for Red River Cafe. Not the official site.</span></p>
+
+<header>
+  <a class="logo" href="#top" aria-label="Red River Cafe"><img src="assets/logo.webp" width="824" height="710" alt="Red River Cafe logo"></a>
+  <nav>
+    <a href="#menu" data-es="Menú">Menu</a>
+    <a href="#taco" data-es="Arma tu taco">Build a taco</a>
+    <a href="#visit" data-es="Visítanos">Visit</a>
+  </nav>
+  <button id="lang" type="button" lang="es">Español</button>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="say">
+    <h1 data-es="Busca los dos huevos.">Look for the two eggs.</h1>
+    <p data-es="Hot cakes, migas y hamburguesas en el diner rojo de Medical Arts Street, junto a UT.">Pancakes, migas and burgers in the red diner on Medical Arts Street, next to UT.</p>
+    <p class="now" id="now" role="status"></p>
+    <p class="go"><a class="btn" href="#menu" data-es="Ver el menú">See the menu</a> <a class="btn line" href="#visit" data-es="Cómo llegar">Get here</a></p>
+  </div>
+  <div class="scene" id="scene"></div>
+</section>
+
+<section class="fav">
+  <h2 data-es="Los platillos favoritos">The plates people like most</h2>
+  <p class="lead" data-es="Los tres con más “me gusta” en su página de pedidos en línea.">The top three by likes on their online ordering page.</p>
+  <div class="plates" id="plates"></div>
+</section>
+
+<section class="taco" id="taco">
+  <div class="tacopic" id="tacopic"></div>
+  <div class="tacopick">
+    <h2 data-es="Arma tu taco">Build your own taco</h2>
+    <p class="lead" data-es="Tres ingredientes en tortilla de maíz o de harina. $6.00.">Any three ingredients on a corn or flour tortilla. $6.00.</p>
+    <div class="seg" id="shell" role="group" aria-label="Tortilla"></div>
+    <div class="chips" id="fill" role="group" aria-label="Ingredients"></div>
+    <p class="order" id="order" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="mhead">
+    <h2 data-es="El menú">The menu</h2>
+    <p data-es="Precios de su página de pedidos en línea, leídos el 28 de diciembre de 2026. En el café pueden variar.">Prices from their online ordering page, read December 28, 2026. Prices in the cafe may differ.</p>
+  </div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Menu"></div>
+  <div class="items" id="items" role="tabpanel" tabindex="0"></div>
+  <p class="fine" data-es="Comer carne, aves, mariscos o huevos crudos o poco cocidos puede aumentar el riesgo de enfermedad.">Eating raw or undercooked meat, poultry, seafood, shellfish or eggs may raise your risk of foodborne illness.</p>
+</section>
+
+<section class="story">
+  <div class="big" id="big"></div>
+  <div>
+    <h2 data-es="Los huevos ya estaban en 1999">The eggs were already up in 1999</h2>
+    <p data-es="Ese junio, el Austin Chronicle les contó a sus lectores cómo encontrar el café: buscar los dos huevos estrellados colgados afuera.">That June, the Austin Chronicle told readers how to find the cafe: look for the two sunny-side-up eggs hanging outside.</p>
+    <p data-es="Siguen en la fachada, y también en el logo.">They're still on the front wall, and in the logo too.</p>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div>
+    <h2 data-es="Ven a desayunar">Come on in</h2>
+    <p class="addr">2912 Medical Arts Street<br>Austin, TX 78705</p>
+    <p class="tel"><a href="tel:+15124720385">(512) 472-0385</a></p>
+    <p class="go"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Red+River+Cafe+2912+Medical+Arts+St+Austin+TX+78705" target="_blank" rel="noopener" data-es="Cómo llegar">Directions</a></p>
+  </div>
+  <div>
+    <h3 data-es="Horario">Hours</h3>
+    <dl id="hours"></dl>
+  </div>
+  <div>
+    <h3 data-es="Bueno saber">Good to know</h3>
+    <ul>
+      <li data-es="Barra, gabinetes y patio">Counter, booths and a patio</li>
+      <li data-es="Perros bienvenidos en el patio">Dogs are welcome on the patio</li>
+      <li data-es="Para llevar y a domicilio">Takeout and delivery</li>
+      <li data-es="Wi-Fi">Wi-Fi</li>
+      <li data-es="Estacionamiento pequeño, y lugar en la calle">Small lot, plus street parking</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><b data-es="Esto es una muestra.">This is a sample.</b> <span data-es="Peregrin3 la hizo para enseñarle una idea a Red River Cafe. El menú, el horario y los detalles vienen de páginas públicas y el café los confirma antes de usarla. Los platillos y la fachada son dibujos, no fotos.">Peregrin3 made it to show Red River Cafe an idea. The menu, hours and details come from public pages, and the cafe confirms them before it's used. The dishes and storefront are drawings, not photos.</span></p>
+  <p><a href="https://peregrin3.com/">peregrin3.com</a></p>
+</footer>
+
+<script src="art.js"></script>
+<script src="menu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
