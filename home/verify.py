@@ -56,22 +56,16 @@ def check_films(page):
     films = page.locator("#film video")
     assert films.count() == 8
     for video, name in zip(films.all(), ("launch-reel", "ten-years", "sample-customer-scout", "sample-insurance", "sample-restoration", "sample-kitchen", "sample-electrical", "sample-tax")):
-        # The samples use preload=none. Decode a frame, not just the poster.
-        src = video.evaluate("""async v => {
-            v.muted = true;
-            await v.play();
-            v.pause();
-            if (v.error || !v.videoWidth || !(v.duration > 0)) throw Error(v.currentSrc);
-            return new URL(v.currentSrc).pathname;
-        }""")
+        assert video.evaluate("v => v.paused && !v.muted && !v.loop && !!v.poster")
+        play = video.locator("..").locator(".sf-start")
+        play.click()
+        page.wait_for_function("v => v.readyState >= 2", arg=video.element_handle(), timeout=10000)
+        assert video.evaluate("v => !v.muted && v.controls && v.videoWidth > 0")
+        src = video.evaluate("v => new URL(v.currentSrc).pathname")
+        video.evaluate("v => { v.currentTime = v.duration - 0.15 }")
+        play.wait_for(state="visible", timeout=10000)
+        assert video.evaluate("v => v.paused && !v.controls && v.currentTime === 0")
         assert src == (f"/social/{name}.mp4" if name == "ten-years" else f"/home/v2/{name}.mp4"), src
-    sound = page.locator(".sound")
-    assert sound.inner_text() in ("Sound on", "Activar sonido")
-    assert sound.get_attribute("aria-pressed") == "false"
-    for pressed in (True, False):
-        sound.click()
-        assert sound.get_attribute("aria-pressed") == str(pressed).lower()
-        assert films.first.evaluate("v => v.muted") != pressed
 
 
 def check_console(page, code, url):
@@ -130,7 +124,7 @@ def check_text(page):
     # Playwright's :visible alone considers fully transparent text visible.
     hidden = page.locator("main *").evaluate_all("""els => els.filter(el =>
         [...el.childNodes].some(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim())
-        && !el.matches('.sound[hidden]')
+        && !el.matches('.sf-start[hidden]')
         && !(document.documentElement.classList.contains('js') && el.closest('.case[hidden],.hero-foot span:last-child'))
         && !el.checkVisibility({opacityProperty:true, visibilityProperty:true})
     ).map(el => el.textContent.trim())""")
@@ -167,7 +161,8 @@ def check_still(page, code, width):
     assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior === 'auto'")
     assert page.locator(".step.in").count() == 3
     assert page.locator(".typed").evaluate("el => el.textContent === el.dataset.text")
-    assert page.locator(".phone video").first.evaluate("v => v.paused && v.controls")
+    assert page.locator(".phone video").first.evaluate("v => v.paused && !v.autoplay")
+    assert page.locator(".phone .sf-start").first.is_visible()
     check_text(page)
     if width in (390, 1440):
         size = "mobile" if width == 390 else "desktop"
@@ -205,8 +200,7 @@ def verify(browser, url):
                 elif mode == "static":
                     check_text(page)
                     assert page.locator(".case:visible").count() == 3
-                    assert page.locator("#film video[controls]").count() == 9
-                    assert page.locator(".sound").is_hidden()
+                    assert page.locator("#film video[controls][poster]").count() == 8
                     form = page.locator(".book")
                     action = urlsplit(form.get_attribute("action"))
                     assert (action.scheme, action.path) == ("mailto", "ivan@ivanadiaz.com")

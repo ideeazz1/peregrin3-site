@@ -2,12 +2,12 @@
    data-skip="id id" leaves out a video the page already features. See README.md. */
 (() => {
   const base = new URL('.', document.currentScript.src);
-  const css = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: new URL('social-films.css?v=demos1', base) });
+  const css = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: new URL('social-films.css?v=covers1', base) });
   document.head.append(css);
   const es = () => document.documentElement.lang === 'es';
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const make = (tag, props = {}, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
-  const file = (film, ext) => new URL(`${film.id}.${ext}`, base).href;
+  const file = (film, ext) => new URL(`${film.id}.${ext}?v=covers1`, base).href;
 
   // One portfolio for Peregrin3, About and Experience. Each site owns its preview.
   const demos = [
@@ -29,6 +29,37 @@
     block.append(grid);
   });
 
+  // Keep native controls as the fallback. Only the viewer starts a film.
+  const inline = document.querySelectorAll('video[data-cover-film]');
+  inline.forEach(v => {
+    const start = make('button', { type: 'button', className: 'sf-start' });
+    start.setAttribute('aria-label', (es() ? 'Ver ' : 'Play ') + v.getAttribute('aria-label'));
+    v.after(start);
+    v.controls = false;
+    const reset = () => {
+      const focus = document.activeElement === v;
+      v.controls = false;
+      v.load();
+      start.hidden = false;
+      if (focus) start.focus({ preventScroll: true });
+    };
+    start.onclick = () => {
+      v.controls = true;
+      start.hidden = true;
+      v.focus({ preventScroll: true });
+      v.play().catch(() => {
+        // Keep native controls usable if the browser declines playback.
+        if (v.paused && !v.ended) v.controls = true;
+      });
+    };
+    v.addEventListener('play', () => {
+      inline.forEach(other => { if (other !== v) other.pause(); });
+      v.controls = true;
+      start.hidden = true;
+    });
+    v.addEventListener('ended', reset);
+  });
+
   let dialog, title, video, note;
   function play(film) {
     if (!dialog) {
@@ -39,12 +70,13 @@
       close.onclick = () => dialog.close();
       dialog = make('dialog', { className: 'sf-dialog' }, make('div', { className: 'sf-head' }, title, close), video, note);
       dialog.closeButton = close;
+      video.addEventListener('ended', () => dialog.close());
       dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
       dialog.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); });
       document.body.append(dialog);
     }
     if (!dialog.showModal) { location.href = file(film, 'mp4'); return; }
-    document.querySelectorAll('video').forEach(v => v.pause());
+    inline.forEach(v => v.pause());
     title.textContent = film.title;
     note.textContent = film.note || '';
     dialog.setAttribute('aria-label', film.title);

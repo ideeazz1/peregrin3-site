@@ -1,8 +1,8 @@
 [
-  {"id": "os-upgrade", "date": "2026-12-28", "title": "Your OS just got a massive upgrade", "seconds": 47, "note": "AI voiceover. Example data shown."},
-  {"id": "already-have-a-crm", "date": "2026-12-20", "title": "Already have a CRM?", "seconds": 29},
+  {"id": "os-upgrade", "date": "2026-12-28", "title": "Your OS just got a massive upgrade", "seconds": 46, "note": "AI voiceover. Example data shown."},
+  {"id": "already-have-a-crm", "date": "2026-12-20", "title": "Already have a CRM?", "seconds": 27},
   {"id": "our-first-build", "date": "2026-12-19", "title": "Our first build", "seconds": 40},
-  {"id": "own-your-database", "date": "2026-12-18", "title": "Own your database, or rent it?", "seconds": 42},
+  {"id": "own-your-database", "date": "2026-12-18", "title": "Own your database, or rent it?", "seconds": 41},
   {"id": "ten-years", "date": "2026-12-18", "title": "Ten years of databases", "seconds": 66},
-  {"id": "today-we-launch", "date": "2026-12-17", "title": "Today we launch", "seconds": 6}
+  {"id": "today-we-launch", "date": "2026-12-17", "title": "Today we launch", "seconds": 4}
 ]

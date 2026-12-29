@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LIVE = "https://peregrin3.com"
 LOGIN = "https://peregrin3-client-rooms.fly.dev/rooms/"
 CONTACT = "ivan@ivanadiaz.com"
-V = "v2k"
+V = "v2posters1"
 
 MARK = ('<svg class="mark" viewBox="0 0 320 320" aria-hidden="true"><rect width="320" height="320" rx="72" fill="#0B1118"/>'
         '<g transform="translate(52 12) scale(0.92)"><path d="M 40 160 C 100 130, 175 100, 170 55 C 166 20, 120 12, 96 34 C 78 50, 76 90, 78 130 C 80 165, 86 190, 104 210" fill="none" stroke="#EDF5FA" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -62,7 +62,7 @@ def render(es):
 <meta name="theme-color" content="#0B0C12"><link rel="icon" href="{root}favicon-32.png" sizes="32x32"><link rel="icon" href="{root}icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{LIVE}/home/v2/og-{lang}.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{a}assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{a}v2/v2.css?v={V}"><script defer src="{a}v2/v2.js?v={V}"></script><script defer src="{root}social/social-films.js?v=demos1"></script>
+<link rel="stylesheet" href="{a}v2/v2.css?v={V}"><script defer src="{a}v2/v2.js?v={V}"></script><script defer src="{root}social/social-films.js?v=covers1"></script>
 <script>if(location.hostname==='peregrin3.com'||location.hostname==='www.peregrin3.com'){{const s=document.createElement('script');s.src='/config/plausible.js';s.defer=true;document.head.append(s)}}</script>
 <script type="application/ld+json">{ld}</script>
 </head><body>
@@ -90,20 +90,19 @@ def render(es):
 <p>{t("You may know me as a mortgage lender. For years I've also been building databases and connecting software into workflows that run on their own. I run my own business on it. Now I build it for yours.",
       "Quizá me conoces como asesor hipotecario. Durante años también he construido bases de datos y he conectado software en flujos que trabajan solos. Así opero mi propio negocio. Ahora lo construyo para el tuyo.")}</p>
 <p class="meta">{t("32 seconds · with sound", "32 segundos · con sonido · en inglés")}</p></div>
-<div class="phone"><video controls muted playsinline loop preload="metadata" poster="{a}v2/launch-reel.webp" aria-label="{t('Peregrin3 launch film', 'Video de lanzamiento de Peregrin3')}"><source src="{a}v2/launch-reel.mp4" type="video/mp4"></video>
-<button class="sound" hidden type="button" aria-pressed="false">{t("Sound on", "Activar sonido")}</button></div></div>
+<div class="phone"><video data-cover-film controls playsinline preload="none" poster="{a}v2/launch-reel.webp?v=covers1" aria-label="{t('Peregrin3 launch film', 'Video de lanzamiento de Peregrin3')}"><source src="{a}v2/launch-reel.mp4?v=covers1" type="video/mp4"></video></div></div>
 <div class="wrap film-in film-story" id="story"><div><p class="label">{t("The ten-year path", "El camino de diez años")}</p><h2>{t("Ten years of databases.", "Diez años de bases de datos.")}</h2>
 <p>{t("From IDX search pages on live MLS feeds in 2016 to scripted workflows in 2026. Every step taught me how a business really runs on its data. That path is why Peregrin3 exists.",
       "De páginas de búsqueda IDX con datos del MLS en 2016 a flujos automatizados con scripts en 2026. Cada paso me enseñó cómo un negocio depende de sus datos. Por ese camino existe Peregrin3.")}</p>
 <p class="meta">{t("66 seconds · with sound", "66 segundos · con sonido · en inglés")}</p></div>
-<div class="phone"><video controls playsinline preload="none" poster="{root}social/ten-years.webp" aria-label="{t('Ten years of databases, 66 s', 'Diez años de bases de datos, 66 s')}"><source src="{root}social/ten-years.mp4" type="video/mp4"></video></div></div>
+<div class="phone"><video data-cover-film controls playsinline preload="none" poster="{root}social/ten-years.webp?v=covers1" aria-label="{t('Ten years of databases, 66 s', 'Diez años de bases de datos, 66 s')}"><source src="{root}social/ten-years.mp4?v=covers1" type="video/mp4"></video></div></div>
 <div class="wrap latest" id="demos" data-site-demos><p class="label">{t("Portfolio", "Portafolio")}</p><h3>{t("Website demos.", "Sitios web de muestra.")}</h3></div>
 <div class="wrap latest" id="latest" data-social-films data-skip="ten-years" hidden><span id="sample-already-have-a-crm"></span><p class="label">{t("On social", "En redes")}</p><h3>{t("Latest videos.", "Videos recientes.")}</h3></div>
 <div class="wrap samples" id="samples" data-tone="samples"><div class="samples-head"><p class="label">{t("Sample client films", "Videos de muestra")}</p><h3>{t("Every client gets a film made for their business.", "Cada cliente recibe un video hecho para su negocio.")}</h3>
 <p>{t("See how a restoration company runs every wet room from one file, a contractor fills a crew’s schedule, a tax office tracks returns and a remodeler protects the profit on a kitchen project.", "Vea cómo una empresa de restauración controla cada cuarto mojado desde un solo archivo, un contratista encuentra trabajo para su cuadrilla, una oficina controla las declaraciones y un remodelador protege su ganancia.")}</p></div>
-<div class="sample-track" tabindex="0" role="region" aria-label="{t('Sample client films', 'Videos de muestra')}">{''.join(f'''<figure class="sample" id="sample-{k}"><div class="phone sm"><video controls playsinline preload="none" aria-label="{name} · {meta}" poster="{a}v2/sample-{k}.webp"><source src="{a}v2/sample-{k}.mp4" type="video/mp4"></video></div><figcaption><b>{name}</b><span>{meta}</span></figcaption></figure>''' for k, name, meta in [
+<div class="sample-track" tabindex="0" role="region" aria-label="{t('Sample client films', 'Videos de muestra')}">{''.join(f'''<figure class="sample" id="sample-{k}"><div class="phone sm"><video data-cover-film controls playsinline preload="none" aria-label="{name} · {meta}" poster="{a}v2/sample-{k}.webp?v=covers1"><source src="{a}v2/sample-{k}.mp4?v=covers1" type="video/mp4"></video></div><figcaption><b>{name}</b><span>{meta}</span></figcaption></figure>''' for k, name, meta in [
     # Most recent first. Add every new video at the top.
-    ("customer-scout", t("Customer Scout", "Búsqueda de clientes"), t("English · 30 s · Illustrative example", "Inglés · 30 s · Ejemplo ilustrativo")),
+    ("customer-scout", t("Customer Scout", "Búsqueda de clientes"), t("English · 28 s · Illustrative example", "Inglés · 28 s · Ejemplo ilustrativo")),
     ("insurance", t("Insurance agency", "Agencia de seguros"), t("English · 50 s · Illustrative example", "Inglés · 50 s · Ejemplo ilustrativo")),
     ("restoration", t("Water restoration", "Restauración por agua"), t("English · 46 s · Illustrative example", "Inglés · 46 s · Ejemplo ilustrativo")),
     ("kitchen", t("Kitchen remodeling", "Remodelación de cocinas"), t("Spanish · 50 s · Illustrative example", "Español · 50 s · Ejemplo ilustrativo")),
