@@ -21,3 +21,15 @@
 @media (hover:hover){.sf-tile:hover{transform:translateY(-3px)}}
 @media (max-width:640px){.sf-nav{display:none}}
 @media (prefers-reduced-motion:reduce){.sf-tile{transition:none}}
+
+/* Website demos keep the full social preview at every card width. */
+[data-site-demos]{scroll-margin-top:88px}
+.sf-sites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;margin-top:12px}
+.sf-sites a{display:block;min-width:0;color:inherit;text-decoration:none;border-radius:14px}
+.sf-sites img{display:block;width:100%;height:auto;aspect-ratio:40/21;border-radius:14px;box-shadow:0 12px 26px -16px rgba(12,17,48,.42)}
+.sf-sites strong{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:12px 2px 3px;font-size:1.05rem;font-weight:600;line-height:1.25;letter-spacing:-.02em}
+.sf-sites strong::after{content:"";flex:none;width:.76em;height:.76em;background:currentColor;clip-path:polygon(10% 0,100% 0,100% 90%,85% 90%,85% 26%,11% 100%,0 89%,74% 15%,10% 15%)}
+.sf-sites span{display:block;margin:0 2px;opacity:.8;font-size:.88rem;line-height:1.4}
+.sf-sites a:focus-visible{outline:3px solid #d99065;outline-offset:5px}
+@media (hover:hover){.sf-sites a:hover strong{text-decoration:underline;text-underline-offset:4px}}
+@media (max-width:530px){.sf-sites{grid-template-columns:1fr}}
