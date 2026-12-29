@@ -43,7 +43,7 @@ export const AUTOMATIONS = [
   { at: [307, 306], loop: 7.4, steps: ['@outlook', 'chat', 'heart', 'calendar'], en: ['Bond', 'follows up'], es: ['Bond', 'da seguimiento'] },
   { at: [180, 388], loop: 6.1, steps: ['sun', 'list', 'calendar', 'phone'], en: ['Evan', 'plans your day'], es: ['Evan', 'planea tu día'] },
   { at: [53, 306], loop: 7.0, steps: ['page', 'brush', 'tap', 'globe'], en: ['Website', 'built for you'], es: ['Sitio web', 'hecho para ti'] },
-  { at: [53, 124], loop: 5.2, steps: ['pin', 'star', 'search', 'rise'], en: ['Get found', 'search and maps'], es: ['Que te vean', 'búsquedas y mapas'] },
+  { at: [53, 124], loop: 5.2, steps: ['pin', 'star', 'search', 'rise'], en: ['Local', 'search and maps'], es: ['Local', 'búsquedas y mapas'] },
 ];
 const MOODS = { en: ['connecting', 'thinking', 'creating', 'learning'], es: ['conectando', 'pensando', 'creando', 'aprendiendo'] };
 const HOLD = 4.4, TURN = 1.5, RING = 29, TRIP = 0.95;
