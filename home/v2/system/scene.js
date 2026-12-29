@@ -54,7 +54,7 @@ export function createScene({ Path2D, makeCanvas, logos = {} }) {
 
   // The core's records, and where each one goes in every arrangement: stack, sphere, idea, spiral
   const cells = []; let n = 0;
-  for (let l = 0; l < 3; l++) for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++, n++) cells.push({ spot: [[(i - 2.5) * 0.46, (1 - l) * 0.37, (j - 2.5) * 0.46, 1]], l, k: n, tone: 0.95 + rnd() * 0.1, pale: rnd() < 0.13, delay: rnd(), a: rnd() * TAU, far: 2.8 + rnd() * 3, up: rnd() * 5 - 2.5 });
+  for (let l = 0; l < 3; l++) for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++, n++) cells.push({ spot: [[(i - 2.5) * 0.46, (1 - l) * 0.37, (j - 2.5) * 0.46, 1]], l, k: n, tone: 0.95 + rnd() * 0.1, pale: rnd() < 0.13, delay: rnd(), a: rnd() * TAU, far: 1.9 + rnd() * 1.7, up: rnd() * 4.6 - 2.3 });
   const golden = Math.PI * (3 - Math.sqrt(5)), order = cells.map((_, i) => i).sort(() => rnd() - 0.5);
   cells.forEach((c, q) => {
     const m = order[q], N = cells.length, y = 1 - (2 * (m + 0.5)) / N, r = Math.sqrt(1 - y * y), a = m * golden;
@@ -92,7 +92,7 @@ export function createScene({ Path2D, makeCanvas, logos = {} }) {
     }
     for (let i = waves.length - 1; i >= 0; i--) if (s.time - waves[i].t > 2.4) waves.splice(i, 1);
     // sparks of thought between records
-    if (T > 2 && s.time > linkAt) { linkAt = s.time + 0.11; const a = cells[Math.floor(rnd() * cells.length)]; let b = null, best = 9; for (let i = 0; i < 9; i++) { const c = cells[Math.floor(rnd() * cells.length)], d = Math.hypot(c.p[0] - a.p[0], c.p[1] - a.p[1], c.p[2] - a.p[2]); if (c !== a && d > 0.5 && d < best) { best = d; b = c; } } if (b) links.push({ a, b, t: 0 }); }
+    if (T > 2 && s.time > linkAt) { linkAt = s.time + 0.11; const a = cells[Math.floor(rnd() * cells.length)]; let b = null, best = 1.25; for (let i = 0; i < 16; i++) { const c = cells[Math.floor(rnd() * cells.length)], d = Math.hypot(c.p[0] - a.p[0], c.p[1] - a.p[1], c.p[2] - a.p[2]); if (c !== a && d > 0.5 && d < best) { best = d; b = c; } } if (b) links.push({ a, b, t: 0 }); }
     for (let i = links.length - 1; i >= 0; i--) if ((links[i].t += dt / 0.8) > 1) links.splice(i, 1);
     // every automation keeps going round
     for (const a of nodes) {

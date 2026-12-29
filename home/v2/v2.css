@@ -318,7 +318,9 @@ footer nav{display:flex;gap:24px;flex-wrap:wrap}footer nav a{font-size:14px;text
   .hero-in{padding-top:92px;gap:28px}
   .sig{width:150px}
   .kicker{margin-bottom:20px;font-size:11.5px}
-  .lede{margin:22px 0 30px}
+  .lede{margin:22px 0 24px}
+  .hero .cta-row{gap:10px;flex-wrap:nowrap}
+  .hero .btn{padding-inline:16px;white-space:nowrap}
   .btn{height:50px;padding:0 20px;font-size:15px}
   .mast-in{gap:12px}.brand{font-size:19px}.brand .mark{width:26px;height:26px}.mast-act{gap:12px;margin-left:auto}.login{padding:9px 11px;font-size:12.5px}.lang{font-size:13.5px}.sig{width:120px}
   .film,.how,.try,.offer{padding:90px 0}
