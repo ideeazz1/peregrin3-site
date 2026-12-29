@@ -2,12 +2,32 @@
    data-skip="id id" leaves out a video the page already features. See README.md. */
 (() => {
   const base = new URL('.', document.currentScript.src);
-  const css = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: new URL('social-films.css', base) });
+  const css = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: new URL('social-films.css?v=demos1', base) });
   document.head.append(css);
   const es = () => document.documentElement.lang === 'es';
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const make = (tag, props = {}, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
   const file = (film, ext) => new URL(`${film.id}.${ext}`, base).href;
+
+  // One portfolio for Peregrin3, About and Experience. Each site owns its preview.
+  const demos = [
+    { name: 'Adair Sánchez', url: 'https://peregrin3.com/adair-sanchez/', image: 'share.jpg',
+      en: 'Slackline performances and bookings', es: 'Espectáculos de slackline y reservas' },
+    { name: 'Red River Café', url: 'https://peregrin3.com/red-river-cafe/', image: 'assets/share.png',
+      en: 'Café menu and hours', es: 'Menú y horario del café' }
+  ];
+  document.querySelectorAll('[data-site-demos]').forEach(block => {
+    const grid = make('div', { className: 'sf-sites' });
+    for (const site of demos) {
+      const detail = make('span', { textContent: es() ? site.es : site.en });
+      Object.assign(detail.dataset, { en: site.en, es: site.es });
+      const link = make('a', { href: site.url },
+        make('img', { src: new URL(site.image, site.url).href, alt: '', loading: 'lazy', width: 1200, height: 630 }),
+        make('strong', { textContent: site.name }), detail);
+      grid.append(link);
+    }
+    block.append(grid);
+  });
 
   let dialog, title, video, note;
   function play(film) {
