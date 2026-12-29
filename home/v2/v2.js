@@ -119,28 +119,6 @@
     }
   });
 
-  /* Film: plays muted while in view; sound toggle */
-  const vid = $('.film-in video'), snd = $('.sound');
-  const samples = $$('.sample video');
-  samples.forEach(sample => sample.addEventListener('play', () => {
-    [vid, ...samples].forEach(other => { if (other && other !== sample) other.pause(); });
-  }));
-  if (vid) {
-    if (!still) {
-      vid.controls = false;
-      snd.hidden = false;
-      new IntersectionObserver(([entry]) => {
-        if (entry.intersectionRatio >= .5 && samples.every(sample => sample.paused)) vid.play().catch(() => {});
-        else vid.pause();
-      }, { threshold: .5 }).observe(vid);
-    }
-    snd.addEventListener('click', () => {
-      vid.muted = !vid.muted; snd.setAttribute('aria-pressed', String(!vid.muted));
-      if (!vid.muted) { samples.forEach(sample => sample.pause()); vid.currentTime = 0; vid.play().catch(() => {}); }
-      const es = doc.lang === 'es'; snd.textContent = vid.muted ? (es ? 'Activar sonido' : 'Sound on') : (es ? 'Silenciar' : 'Mute');
-    });
-  }
-
   /* Try it: tabs + ask */
   const tabs = $$('.tabs [role=tab]');
   const show = (panel, replay) => {

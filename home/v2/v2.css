@@ -93,8 +93,6 @@ a{color:inherit}
 .film-in p:not(.label):not(.meta){font-size:19px;color:var(--muted);max-width:520px;margin-bottom:22px}
 .phone{position:relative;width:min(330px,80vw);aspect-ratio:9/16;border-radius:34px;padding:9px;background:linear-gradient(160deg,#fff,#D9DCE6);box-shadow:0 50px 100px -40px rgba(32,34,60,.45),0 0 0 1px rgba(21,23,34,.06)}
 .phone video{width:100%;height:100%;object-fit:cover;border-radius:26px;display:block;background:#E3E4EC}
-.sound{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font:600 13px/1 Inter;padding:11px 16px;border-radius:999px;border:0;background:rgba(11,12,18,.78);color:#fff;cursor:pointer;backdrop-filter:blur(8px)}
-.sound[aria-pressed=true]{background:rgba(255,255,255,.85);color:var(--ink)}
 
 /* Samples */
 .latest{margin-top:110px;padding-top:70px;border-top:1px solid var(--line)}.latest h3{font-size:clamp(26px,2.6vw,34px);line-height:1.12;margin-bottom:22px}.latest .sf-row{gap:18px}
