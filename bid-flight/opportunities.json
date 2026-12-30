@@ -1,10 +1,32 @@
 {
   "schemaVersion": 1,
   "mode": "daily",
-  "snapshotDate": "2026-12-29",
-  "refreshedAt": "2026-12-29T13:09:03.552Z",
+  "snapshotDate": "2026-12-30",
+  "refreshedAt": "2026-12-30T12:58:50.594Z",
   "coverage": "partial",
   "opportunities": [
+    {
+      "title": "Citywide commercial plumbing maintenance and repairs",
+      "titleEs": "Mantenimiento y reparación de plomería comercial",
+      "city": "Austin",
+      "category": "Commercial plumbing",
+      "categoryEs": "Plomería comercial",
+      "description": "Austin plans multiple awards for plumbing maintenance and emergency repairs. Bidders need five years of prime experience, documented commercial permits and a qualified crew.",
+      "descriptionEs": "Austin prevé contratar a varias empresas para mantenimiento y reparaciones de emergencia. Se exigen cinco años como contratista principal, permisos comerciales documentados y personal calificado.",
+      "value": "Undisclosed",
+      "valueEs": "No divulgado",
+      "key": "City of Austin|IFB 5000 MLJ1051",
+      "id": "IFB 5000 MLJ1051",
+      "buyer": "City of Austin",
+      "url": "https://financeonline.austintexas.gov/afo/account_services/solicitation/solicitation_details.cfm?sid=145016",
+      "firstSeen": "2026-12-30",
+      "close": "2027-01-07T14:00:00-06:00",
+      "closeDate": null,
+      "deadlineLabel": null,
+      "deadlineLabelEs": null,
+      "verifiedAt": "2026-12-30T12:58:04.487Z",
+      "detailsLimited": false
+    },
     {
       "title": "FY2027 county road resurfacing and fog sealing",
       "titleEs": "Repavimentación y riego de sello en vías del condado",
@@ -444,28 +466,6 @@
       "deadlineLabelEs": "19 de enero de 2027 a las 2 p. m. Zona horaria sin confirmar.",
       "verifiedAt": "2026-12-23T12:59:48.000Z",
       "detailsLimited": true
-    },
-    {
-      "title": "Annual supply of metal beam guard fence materials",
-      "titleEs": "Materiales para barreras metálicas de carretera",
-      "city": "Hays County",
-      "category": "Roadway supplies",
-      "categoryEs": "Suministros viales",
-      "description": "Supply TxDOT-compliant guardrail materials. Three customers must have received these materials from the bidder. Selected line items are allowed. Hauling alone is ineligible.",
-      "descriptionEs": "Suministro conforme a TxDOT. Tres clientes deben haber recibido estos materiales del oferente. Se admiten partidas individuales. El transporte solo no es elegible.",
-      "value": "Undisclosed",
-      "valueEs": "Sin divulgar",
-      "key": "Hays County|IFB2027-B06",
-      "id": "IFB2027-B06",
-      "buyer": "Hays County",
-      "url": "https://www.txsmartbuy.gov/esbd/IFB2027-B06",
-      "firstSeen": "2026-12-23",
-      "close": "2026-12-29T10:00:00-06:00",
-      "closeDate": null,
-      "deadlineLabel": null,
-      "deadlineLabelEs": null,
-      "verifiedAt": "2026-12-23T12:59:48.000Z",
-      "detailsLimited": false
     },
     {
       "title": "Guardrails and wooden posts",
@@ -1234,7 +1234,7 @@
       "closeDate": null,
       "deadlineLabel": null,
       "deadlineLabelEs": null,
-      "verifiedAt": "2026-12-11T13:03:12.238Z",
+      "verifiedAt": "2026-12-30T12:58:04.487Z",
       "detailsLimited": true
     },
     {
@@ -1256,7 +1256,7 @@
       "closeDate": null,
       "deadlineLabel": null,
       "deadlineLabelEs": null,
-      "verifiedAt": "2026-12-11T13:03:12.238Z",
+      "verifiedAt": "2026-12-30T12:58:04.487Z",
       "detailsLimited": true
     },
     {
