@@ -21,9 +21,8 @@
 
   var CONTAINER = 'GTM-5HBT4J94';
   var OFF = 'p3-dont-count';
-  // Consent is needed first here (EU, EEA, UK, Switzerland), so no analytics cookies.
-  var ASK_FIRST = ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV',
-    'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'];
+  // Consent is needed first in Europe, so a browser on European time isn't counted at all.
+  var EUROPE = /^(Europe\/|Arctic\/Longyearbyen|Atlantic\/(Azores|Canary|Faroe|Madeira|Reykjavik)|Africa\/Ceuta|Asia\/(Famagusta|Nicosia))/;
 
   var video = document.querySelector('main video');
   var code = (location.pathname.match(/^\/v\/([a-z0-9]+)\/(?:index\.html)?$/) || [])[1];
@@ -32,14 +31,16 @@
   if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
   try { if (localStorage.getItem(OFF) === '1') return; } catch (e) { /* storage blocked: count as usual */ }
 
+  try { if (EUROPE.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) return; } catch (e) { /* no time zone: count as usual */ }
+
   document.title = document.documentElement.lang === 'es' ? 'Su video | Peregrin3' : 'Your film | Peregrin3';
   document.body.setAttribute('data-clarity-mask', 'true');
 
   var layer = window.dataLayer = window.dataLayer || [];
   function gtag() { layer.push(arguments); }
-  var noAds = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
-  gtag('consent', 'default', Object.assign({ analytics_storage: 'denied', region: ASK_FIRST }, noAds));
-  gtag('consent', 'default', Object.assign({ analytics_storage: 'granted' }, noAds));
+  gtag('consent', 'default', {
+    analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+  });
 
   layer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
   var s = document.createElement('script');
