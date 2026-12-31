@@ -1,10 +1,54 @@
 {
   "schemaVersion": 1,
   "mode": "daily",
-  "snapshotDate": "2026-12-30",
-  "refreshedAt": "2026-12-30T12:58:50.594Z",
+  "snapshotDate": "2026-12-31",
+  "refreshedAt": "2026-12-31T13:03:06.960Z",
   "coverage": "partial",
   "opportunities": [
+    {
+      "title": "Street milling and asphalt paving",
+      "titleEs": "Fresado y pavimentación de calles",
+      "city": "San Marcos",
+      "category": "Asphalt paving",
+      "categoryEs": "Pavimentación asfáltica",
+      "description": "Mill and resurface city streets under as-needed work orders. Sealed bids require $125,000 in bid security.",
+      "descriptionEs": "Fresado y repavimentación de calles mediante órdenes de trabajo según la demanda. Se requiere una garantía de oferta de $125,000 con la propuesta sellada.",
+      "value": "$2.5 million estimated annual volume",
+      "valueEs": "Volumen anual estimado de $2.5 millones",
+      "key": "City of San Marcos|2027-022",
+      "id": "2027-022",
+      "buyer": "City of San Marcos",
+      "url": null,
+      "firstSeen": "2026-12-31",
+      "close": "2027-01-14T14:00:00-06:00",
+      "closeDate": null,
+      "deadlineLabel": null,
+      "deadlineLabelEs": null,
+      "verifiedAt": "2026-12-31T13:01:45.549Z",
+      "detailsLimited": true
+    },
+    {
+      "title": "Pavement preservation Package 8 — concrete flatwork",
+      "titleEs": "Conservación de pavimento, paquete 8 — obras de concreto",
+      "city": "San Antonio",
+      "category": "Concrete flatwork",
+      "categoryEs": "Obras de concreto",
+      "description": "Build or repair sidewalks, curbs, ramps and driveways. Optional pre-bid conference January 5 at 10 a.m. Central. Submit via CivCast.",
+      "descriptionEs": "Construcción o reparación de banquetas, guarniciones, rampas y entradas vehiculares. Reunión opcional el 5 de enero a las 10 a. m., hora central. Presentación por CivCast.",
+      "value": "Undisclosed",
+      "valueEs": "No divulgado",
+      "key": "City of San Antonio|23-04232-08",
+      "id": "23-04232-08",
+      "buyer": "City of San Antonio",
+      "url": "https://webapp1.sanantonio.gov/BidContractOpps/Content.aspx?id=6379&page=Default",
+      "firstSeen": "2026-12-31",
+      "close": "2027-01-26T14:00:00-06:00",
+      "closeDate": null,
+      "deadlineLabel": null,
+      "deadlineLabelEs": null,
+      "verifiedAt": "2026-12-31T13:01:45.549Z",
+      "detailsLimited": true
+    },
     {
       "title": "Citywide commercial plumbing maintenance and repairs",
       "titleEs": "Mantenimiento y reparación de plomería comercial",
@@ -156,7 +200,7 @@
       "closeDate": null,
       "deadlineLabel": null,
       "deadlineLabelEs": null,
-      "verifiedAt": "2026-12-26T13:01:32.599Z",
+      "verifiedAt": "2026-12-31T13:01:45.549Z",
       "detailsLimited": true
     },
     {
@@ -662,7 +706,7 @@
       "closeDate": null,
       "deadlineLabel": null,
       "deadlineLabelEs": null,
-      "verifiedAt": "2026-12-18T12:57:40.000Z",
+      "verifiedAt": "2026-12-31T13:01:45.549Z",
       "detailsLimited": true
     },
     {
@@ -684,7 +728,7 @@
       "closeDate": null,
       "deadlineLabel": null,
       "deadlineLabelEs": null,
-      "verifiedAt": "2026-12-18T12:57:40.000Z",
+      "verifiedAt": "2026-12-31T13:01:45.549Z",
       "detailsLimited": true
     },
     {
