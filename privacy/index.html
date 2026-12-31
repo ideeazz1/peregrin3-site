@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Privacy | Peregrin3</title><meta name="theme-color" content="#0B1118"><link rel="icon" href="/favicon-32.png" sizes="32x32"><link rel="icon" href="/icon.svg" type="image/svg+xml"><style>
+@font-face{font-family:Outfit;src:url(/home/assets/fonts/outfit.woff2);font-weight:100 900}*{box-sizing:border-box}body{margin:0;background:#0B1118;color:#EDF5FA;font-family:Outfit,sans-serif;min-height:100vh}
+header{padding:26px 6vw;font-weight:600;font-size:22px}header b{color:#D99065}header a{color:inherit;text-decoration:none}
+main{max-width:680px;margin:auto;padding:0 24px 60px}h1{font-size:34px;line-height:1.1;margin:28px 0 14px;color:#E9B872}h2{font-size:19px;margin:28px 0 8px}p{font-size:17px;line-height:1.55;color:#c3cedb;margin:0 0 14px}main a{color:#E9B872}
+button{font:600 16px Outfit,sans-serif;color:#0B1118;background:#E9B872;border:0;border-radius:12px;padding:14px 20px;cursor:pointer}section+section{border-top:1px solid #ffffff22;margin-top:44px}</style></head><body>
+<header><a href="https://peregrin3.com/">Peregrin<b>3</b></a></header><main>
+<section><h1>How we count film views</h1>
+<p>When we send you a film, its page counts visits, plays and how much of the film was shown. We use this to know whether the film was watched and when to follow up.</p>
+<h2>What is collected</h2><p>The page’s random code, the time, your general location, and your device and browser type. The page doesn’t send your name, email address or business name.</p>
+<h2>Who processes it</h2><p>Google, through Google Tag Manager and Google Analytics, which sets cookies in your browser. Advertising use is turned off. In the EU, the UK and Switzerland these cookies are off. <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses this data</a>.</p>
+<h2>Your choice</h2><p>We don’t count browsers that send a Do Not Track or Global Privacy Control signal. You can also turn counting off here, for this browser.</p>
+<button type="button" data-on="Counting is off. Turn it back on" data-off="Don’t count this browser">Don’t count this browser</button></section>
+<section lang="es"><h1>Cómo contamos las vistas de los videos</h1>
+<p>Cuando le enviamos un video, su página cuenta las visitas, las reproducciones y cuánto del video se mostró. Lo usamos para saber si se vio y cuándo darle seguimiento.</p>
+<h2>Qué se recopila</h2><p>El código aleatorio de la página, la hora, su ubicación general y el tipo de dispositivo y navegador. La página no envía su nombre, su correo ni el nombre de su negocio.</p>
+<h2>Quién lo procesa</h2><p>Google, mediante Google Tag Manager y Google Analytics, que guarda cookies en su navegador. El uso para publicidad está desactivado. En la UE, el Reino Unido y Suiza estas cookies están desactivadas. <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Cómo usa Google estos datos</a>.</p>
+<h2>Usted decide</h2><p>No contamos navegadores que envían la señal Do Not Track o Global Privacy Control. También puede desactivar el conteo aquí, en este navegador.</p>
+<button type="button" data-on="El conteo está desactivado. Volver a activarlo" data-off="No contar este navegador">No contar este navegador</button></section>
+</main><script>
+(function(){var k='p3-dont-count',b=document.querySelectorAll('button');
+function off(){try{return localStorage.getItem(k)==='1'}catch(e){return false}}
+function show(){b.forEach(function(x){x.textContent=off()?x.dataset.on:x.dataset.off})}
+b.forEach(function(x){x.addEventListener('click',function(){try{off()?localStorage.removeItem(k):localStorage.setItem(k,'1')}catch(e){}show()})});show()})();
+</script></body></html>
