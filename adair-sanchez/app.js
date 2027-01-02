@@ -2,7 +2,6 @@ const reels=[["Entre dos montañas","Between two mountains","https://www.instagr
 const $=id=>document.getElementById(id);
 const words=[...document.querySelectorAll('[data-en]')];
 words.forEach(el=>el.dataset.es=el.innerHTML);
-const phone=matchMedia('(max-width: 767px) and (orientation: portrait)');
 const quiet=matchMedia('(prefers-reduced-motion: reduce)');
 const clip=$('coast'),control=$('motion');
 let en=false, optedOut=quiet.matches, visible=true;
@@ -10,10 +9,10 @@ function updateMotion(){
  const playing=!clip.paused;
  control.classList.toggle('playing',playing);
  control.setAttribute('aria-label',playing?(en?'Pause background video':'Pausar video de fondo'):(en?'Play background video':'Reproducir video de fondo'));
- $('photo').alt=phone.matches?(en?'Slackliner above ocean waves':'Slackliner sobre las olas del mar'):(en?'Concept artwork of a highliner above waterfalls':'Ilustración conceptual de un atleta sobre una cascada');
+ $('photo').alt=en?'Slackliner above ocean waves':'Slackliner sobre las olas del mar';
 }
 function syncMotion(){
- const active=phone.matches && visible && !document.hidden && !optedOut;
+ const active=visible && !document.hidden && !optedOut;
  clip.autoplay=active;
  if(!active){clip.pause();updateMotion();return}
  clip.muted=true;
@@ -24,7 +23,6 @@ clip.addEventListener('playing',()=>{clip.classList.add('started');$('home').cla
 clip.addEventListener('pause',updateMotion);
 clip.addEventListener('error',()=>{clip.classList.remove('started');$('home').classList.remove('has-video');control.hidden=true});
 control.onclick=()=>{optedOut=!clip.paused;syncMotion()};
-phone.addEventListener('change',syncMotion);
 quiet.addEventListener('change',()=>{optedOut=quiet.matches;syncMotion()});
 document.addEventListener('visibilitychange',syncMotion);
 if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncMotion()}).observe($('home'));
@@ -34,7 +32,7 @@ function translate(){
   document.documentElement.lang=l;
   words.forEach(el=>el.innerHTML=el.dataset[l]);
   $('lang').setAttribute('aria-label',en?'Cambiar a español':'Switch to English');
-  $('info').setAttribute('aria-label',en?'Concept art':'Arte conceptual');
+  $('info').setAttribute('aria-label',en?'Video credits':'Créditos del video');
   updateMotion();
   updateDate();
   $('request').elements.notes.placeholder=en?'Local time, indoor or outdoor space, guest count…':'Horario, espacio interior o exterior, número de invitados…';
@@ -55,8 +53,8 @@ const menu=open=>{
  $('menu').setAttribute('aria-expanded',String(open));
 };
 $('menu').onclick=()=>menu(!$('navigation').classList.contains('open'));
-document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('#menu') && (!e.target.closest('#navigation') || e.target.closest('#navigation a')))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape' && $('menu').getAttribute('aria-expanded')==='true'){menu(false);$('menu').focus()}});
 $('info').onclick=$('credits').onclick=()=>$('about').showModal();
 for(const dialog of document.querySelectorAll('dialog')){
  dialog.querySelector('.close').onclick=()=>dialog.close();
