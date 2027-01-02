@@ -14,7 +14,9 @@
     { name: 'Adair Sánchez', url: 'https://peregrin3.com/adair-sanchez/', image: 'share.jpg',
       en: 'Slackline performances and bookings', es: 'Espectáculos de slackline y reservas' },
     { name: 'Red River Café', url: 'https://peregrin3.com/red-river-cafe/', image: 'assets/share.png',
-      en: 'Café menu and hours', es: 'Menú y horario del café' }
+      en: 'Café menu and hours', es: 'Menú y horario del café' },
+    { name: 'Mel’s Treats & Eats', url: 'https://peregrin3.com/mels-treats-and-eats/', image: 'share.jpg',
+      en: 'Restaurant menu, ordering and catering', es: 'Menú, pedidos y servicio para eventos' }
   ];
   document.querySelectorAll('[data-site-demos]').forEach(block => {
     const grid = make('div', { className: 'sf-sites' });
