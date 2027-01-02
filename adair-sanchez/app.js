@@ -104,3 +104,12 @@ $('copy').onclick=async()=>{
  $('note').textContent=done?(en?'Copied. Paste it into Instagram.':'Listo. Pega el mensaje en Instagram.'):(en?'Select and copy the text above.':'Selecciona y copia el texto de arriba.');
 };
 $('message').oninput=()=>$('note').textContent='';
+
+/* Keep the primary action within reach once the hero exits; hide in the form and dialogs. */
+const rail=$('booking-rail');
+if(rail && 'IntersectionObserver' in window){
+ let heroOn=true,eventsOn=false;
+ const syncRail=()=>{rail.hidden=heroOn||eventsOn};
+ const chapters=new IntersectionObserver(entries=>{for(const e of entries){if(e.target.id==='home')heroOn=e.isIntersecting;else eventsOn=e.isIntersecting}syncRail()},{threshold:0});
+ chapters.observe($('home'));chapters.observe($('events'));
+}
