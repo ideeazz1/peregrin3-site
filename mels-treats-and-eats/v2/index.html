@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#588e1d">
 <meta name="description" content="Sweet, spicy and savory Mexican treats in Brownwood, Texas. Explore Mel's Treats & Eats, order on DoorDash or ask about catering.">
-<title>Mel’s Treats & Eats | Motion concept V2</title>
+<title>Mel’s Treats & Eats | Brownwood, TX</title>
 <link rel="icon" href="../assets/logo.jpeg">
 <style>
 :root{--cream:#fff2d4;--paper:#fffaf0;--green:#588d20;--forest:#284a17;--red:#d53b21;--yellow:#ffc425;--ink:#262218;--muted:#6c624e;--purple:#8d427c;--white:#fffdf8}
@@ -51,14 +51,28 @@
 @media(max-width:640px){.hero h1{font-size:clamp(60px,14vw,91px)}.hero h1 .green{font-size:1.03em}.hero-inner{padding-top:32px}.hero-visual{margin-top:20px}.hero-shot{border-width:5px}.hero-copy>p{margin-top:17px}.hero-actions .button{padding:13px 17px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero-shot,.hero-badge,.hero-logo{translate:none!important}}
 
+
+/* Final owner-review layout: menu and ordering are reachable from every mobile screen. */
+.mobile-nav{display:none}
+@media(max-width:640px){
+ .nav{position:relative;gap:8px;padding-inline:16px}.brand{flex:1;gap:8px}.brand img{width:48px;height:48px}.brand span{font-size:11px;letter-spacing:.035em}.brand span small{font-size:10px}.nav>.primary{display:none}
+ .mobile-nav{display:block;position:relative;z-index:30}.mobile-nav summary{list-style:none;cursor:pointer;border:1px solid var(--forest);color:var(--forest);min-height:44px;padding:11px 14px;border-radius:999px;font-weight:800}.mobile-nav summary::-webkit-details-marker{display:none}
+ .mobile-nav .mobile-links{position:absolute;right:0;top:calc(100% + 9px);width:min(220px,78vw);border-radius:16px;border:1px solid #e8dbc0;background:var(--paper);box-shadow:0 12px 32px #39240026;padding:8px;display:grid}.mobile-links a{padding:13px 12px;font-weight:750;border-radius:10px}.mobile-links a:active{background:var(--cream)}
+ .hero-inner{padding-top:25px;padding-bottom:28px}.hero .kicker{font-size:11px;letter-spacing:.12em}.hero h1{font-size:clamp(50px,13vw,82px);line-height:.86;margin-top:17px}.hero-copy>p{margin-top:13px;font-size:16px;line-height:1.38}.hero-actions{gap:9px;margin-top:17px}.hero-actions .button{padding:11px 15px;font-size:14px;min-height:44px}.hero-note{display:none}.hero-visual{height:clamp(250px,79vw,400px);margin:20px 0 10px}.hero-badge{width:90px;font-size:16px}.hero-logo{width:78px}.sticky{gap:7px;padding-inline:9px}.sticky a{font-size:13px;padding:10px 8px;min-width:0}.sticky a:first-child{flex:.85}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;padding:3px 2px 8px;scrollbar-width:thin}.tab{flex-shrink:0}.section{padding-block:44px}.menu-heading{margin-bottom:18px}
+}
+@keyframes mel-nav{from{opacity:0;transform:translateY(-7px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){.mobile-nav[open] .mobile-links{animation:mel-nav .2s cubic-bezier(.2,.8,.2,1) both}}
+
 </style>
 </head>
 <body>
-<div style="background:#284a17;color:#fff2d4;text-align:center;padding:7px 14px;font-size:13px;line-height:1.4">Website concept by <a style="text-decoration:underline" href="https://peregrin3.com/">Peregrin3</a> · V2 design study for owner review</div>
+<div style="background:#284a17;color:#fff2d4;text-align:center;padding:7px 14px;font-size:13px;line-height:1.4">Website concept by <a style="text-decoration:underline" href="https://peregrin3.com/">Peregrin3</a> · For owner review</div>
 <header class="wrap nav">
 <a class="brand" href="#home" aria-label="Mel’s Treats & Eats home"><img src="../assets/logo.jpeg" alt="Mel's Treats & Eats logo"><span>Mel’s Treats &amp; Eats<small>Brownwood, Texas</small></span></a>
 <nav aria-label="Main navigation"><ul class="navlinks"><li><a href="#menu">Menu</a></li><li><a href="#molino">Molino days</a></li><li><a href="#about">Our story</a></li><li><a href="#catering">Catering</a></li></ul></nav>
 <a class="button primary" href="https://www.doordash.com/store/mel%E2%80%99s-treats-%26-eats-brownwood-51522707/" target="_blank" rel="noopener noreferrer">Order online</a>
+<details class="mobile-nav"><summary>Menu</summary><nav class="mobile-links" aria-label="Mobile navigation"><a href="#menu">Food menu</a><a href="#molino">Molino days</a><a href="#about">Our story</a><a href="#catering">Catering</a><a href="tel:+13259981874">Call Mel’s</a></nav></details>
 </header>
 <main id="home">
 <section class="hero">
@@ -105,8 +119,9 @@
 <section class="section catering" id="catering"><div class="wrap"><div class="kicker">Make it a Mel’s celebration</div><h2 class="section-title">Got a crowd to feed?</h2><p class="section-intro">Planning a party, a work event or a family get-together? Let’s talk treats, snacks and food for your next occasion.</p><div class="hero-actions"><a class="button primary" href="tel:+13259981874">Ask about catering</a><a class="button outline" href="https://www.facebook.com/profile.php?id=100092976614834" target="_blank" rel="noopener noreferrer">Message on Facebook</a></div></div></section>
 </main>
 <footer class="footer"><div class="wrap"><div class="footer-grid"><a class="brand" href="#home"><img src="../assets/logo.jpeg" alt=""><span>Mel’s Treats &amp; Eats<small>Brownwood, TX</small></span></a><p><strong>Let’s eat!</strong><br><a href="tel:+13259981874">(325) 998-1874</a><br>Call for today’s hours and pickup details.</p><div class="footer-links"><a href="#menu">Menu</a><a href="https://www.facebook.com/profile.php?id=100092976614834" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.doordash.com/store/mel%E2%80%99s-treats-%26-eats-brownwood-51522707/" target="_blank" rel="noopener noreferrer">DoorDash</a></div></div><p class="fine">© Mel’s Treats &amp; Eats · Menu items and availability may vary.</p></div></footer>
-<div class="sticky" aria-label="Quick actions"><a class="button outline" href="tel:+13259981874">Call Mel’s</a><a class="button primary" href="https://www.doordash.com/store/mel%E2%80%99s-treats-%26-eats-brownwood-51522707/" target="_blank" rel="noopener noreferrer">Order online</a></div>
+<div class="sticky" aria-label="Quick actions"><a class="button outline" href="#menu">Menu</a><a class="button outline" href="tel:+13259981874">Call Mel’s</a><a class="button primary" href="https://www.doordash.com/store/mel%E2%80%99s-treats-%26-eats-brownwood-51522707/" target="_blank" rel="noopener noreferrer">Order online</a></div>
 <script>
+const mobileNav=document.querySelector('.mobile-nav');mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileNav.open=false));document.addEventListener('click',e=>{if(!mobileNav.contains(e.target))mobileNav.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobileNav.open){mobileNav.open=false;mobileNav.querySelector('summary').focus()}});
 const tabs=[...document.querySelectorAll('.tab')],items=[...document.querySelectorAll('[data-category]')];
 tabs.forEach(tab=>tab.addEventListener('click',()=>{const category=tab.dataset.filter;tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===tab)));let visible=0;items.forEach(item=>{item.hidden=category!=='all'&&!item.dataset.category.split(' ').includes(category);if(!item.hidden)visible++});document.querySelector('#filter-status').textContent=visible+' menu items shown';document.querySelector('.menu-grid').style.display=items.slice(0,3).every(i=>i.hidden)?'none':'grid'}));
 
