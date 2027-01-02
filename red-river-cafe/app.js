@@ -99,6 +99,8 @@
     const n = cart.reduce((t, c) => t + c.q, 0), o = mine(), b = $('bag');
     b.hidden = !n && !(o && o.status !== 'done');
     b.textContent = n ? `${L('Your order', 'Tu pedido')}: ${n} · ${usd(total())}` : o ? `${L('Order', 'Pedido')} ${o.no}: ${L(...STEP[o.status])}` : '';
+    const mobile = $('mobile-order');
+    if (mobile) { const old=mobile.textContent;mobile.textContent=L('Order demo','Pedido demo')+(n?' · '+n:'');if(old!==mobile.textContent){mobile.classList.remove('order-pulse');void mobile.offsetWidth;mobile.classList.add('order-pulse')} }
     if ($('cart').open) drawer();
   };
   const drawer = () => {
@@ -111,7 +113,8 @@
       <button class="btn wide" type="button" id="place" ${live().length ? '' : 'disabled'}>${L('Place sample order', 'Hacer pedido de muestra')}</button><p class="fine">${L('This is a demo. No payment is taken and no food is made.', 'Es una demostración. No se cobra y no se prepara comida.')}</p>`
       : o ? `${steps(['new', 'cooking', 'ready', 'done'], STEP, o.status)}<p>${L('Pickup', 'Recoger')}: <b>${amp(o.slot)}</b>. ${o.items.map(i => `${i.q} ${amp(ITEMS[i.id].name)}`).join(', ')}.</p><p class="fine">${L('The owner moves these steps from the dashboard.', 'El dueño mueve estos pasos desde su panel.')}</p>` : `<p>${L('Add something from the menu.', 'Agrega algo del menú.')}</p>`);
   };
-  $('bag').addEventListener('click', () => { drawer(); $('cart').showModal(); });
+  const openCart = () => { drawer(); $('cart').showModal(); };
+  $('bag').addEventListener('click',openCart);$('mobile-order').addEventListener('click',openCart);
   $('cart').addEventListener('click', e => {
     if (e.target === $('cart') || e.target.closest('[data-close]')) return $('cart').close();
     const b = e.target.closest('[data-q]'); if (b) { const [i, d] = b.dataset.q.split(',').map(Number); cart[i].q += d; if (cart[i].q < 1) cart.splice(i, 1); bag(); drawer(); return; }
@@ -185,7 +188,7 @@
     if (!C.date || daysTo(C.date) < 1) { $('cdate').focus(); return toast(L('Pick a date after today.', 'Elige una fecha después de hoy.')); }
     RRC.me.set('inquiry', id);
     RRC.set(s => s.inquiries.unshift({ id, ...C, name, diet: [...C.diet], stage: 'new', at: Date.now(), es }), ['catering', `New catering request: ${C.guests} guests, about ${usd(C.guests * PACKS[C.menu].pp, 0)}`, `Nueva solicitud de banquete: ${C.guests} invitados, unos ${usd(C.guests * PACKS[C.menu].pp, 0)}`]);
-    toast(L('Sent. The owner can see it now.', 'Enviada. El dueño ya la ve.')); $('catering').scrollIntoView();
+    toast(L('Sample saved to this browser’s owner dashboard.', 'Muestra guardada en el panel de este navegador.')); $('catering').scrollIntoView();
   });
   const track = () => {
     const i = RRC.s.inquiries.find(i => i.id === RRC.me.get('inquiry'));

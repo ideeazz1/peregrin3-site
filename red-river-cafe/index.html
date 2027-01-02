@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#8fd3cd">
 <link rel="icon" href="assets/egg.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=menu1">
 </head>
 <body>
 
@@ -39,9 +39,25 @@
     <h1 data-es="Busca los dos huevos.">Look for the two eggs.</h1>
     <p data-es="El diner de desayunos junto a UT, en Austin desde 1982.">The breakfast diner next to UT, part of Austin since 1982.</p>
     <p class="now" id="now" role="status"></p>
-    <p class="go"><a class="btn" href="#menu" data-es="Pedir para recoger">Order for pickup</a> <a class="btn line" href="#visit" data-es="Cómo llegar">Get here</a></p>
+    <p class="go"><a class="btn" href="#menu" data-es="Explorar el menú">Explore the menu</a> <a class="btn line" href="#visit" data-es="Cómo llegar">Get here</a></p>
   </div>
   <div class="scene" id="scene"></div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="mhead">
+    <h2 data-es="El menú">The menu</h2>
+    <p data-es="Precios de su página de pedidos en línea, leídos el 28 de diciembre de 2026. En el café pueden variar.">Prices from their online ordering page, read December 28, 2026. Prices in the cafe may differ.</p>
+  </div>
+  <div class="find">
+    <label for="q" data-es="Buscar en el menú">Search the menu</label>
+    <input id="q" type="search" autocomplete="off">
+    <div class="chips" id="diet" role="group" aria-label="Filters"></div>
+  </div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Menu"></div>
+  <div class="items" id="items" role="tabpanel" tabindex="0"></div>
+  <p class="fine" data-es="Comer carne, aves, mariscos o huevos crudos o poco cocidos puede aumentar el riesgo de enfermedad.">Eating raw or undercooked meat, poultry, seafood, shellfish or eggs may raise your risk of foodborne illness.</p>
+  <p class="fine" data-es="Los filtros leen los ingredientes de la lista. No son consejo para alergias: avisa al café si tienes alguna. Las fotos son de muestra, de Unsplash; aquí van las del café.">Filters read the listed ingredients. They aren't allergy advice, so tell the cafe about any allergy. Photos are samples from Unsplash; the cafe's own photos go here.</p>
 </section>
 
 <section class="season" id="season" aria-live="polite"></section>
@@ -75,22 +91,31 @@
   <div class="rnav"><button type="button" id="rprev"></button><button type="button" id="rnext"></button><p class="fine" data-es="Las portadas son dibujos. Con permiso de los dueños, aquí van las de los videos.">Covers are drawings. With the owners' approval, the videos' own covers go here.</p></div>
 </section>
 
-<section class="menu" id="menu">
-  <div class="mhead">
-    <h2 data-es="El menú">The menu</h2>
-    <p data-es="Precios de su página de pedidos en línea, leídos el 28 de diciembre de 2026. En el café pueden variar.">Prices from their online ordering page, read December 28, 2026. Prices in the cafe may differ.</p>
+
+
+<section class="visit" id="visit">
+  <div>
+    <h2 data-es="Ven a desayunar">Come on in</h2>
+    <p class="addr">2912 Medical Arts Street<br>Austin, TX 78705</p>
+    <p class="tel"><a href="tel:+15124720385">(512) 472-0385</a></p>
+    <p class="go"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Red+River+Cafe+2912+Medical+Arts+St+Austin+TX+78705" target="_blank" rel="noopener" data-es="Cómo llegar">Directions</a></p>
   </div>
-  <div class="find">
-    <label for="q" data-es="Buscar en el menú">Search the menu</label>
-    <input id="q" type="search" autocomplete="off">
-    <div class="chips" id="diet" role="group" aria-label="Filters"></div>
+  <div>
+    <h3 data-es="Horario">Hours</h3>
+    <dl id="hours"></dl>
   </div>
-  <div class="tabs" id="tabs" role="tablist" aria-label="Menu"></div>
-  <div class="items" id="items" role="tabpanel" tabindex="0"></div>
-  <p class="fine" data-es="Comer carne, aves, mariscos o huevos crudos o poco cocidos puede aumentar el riesgo de enfermedad.">Eating raw or undercooked meat, poultry, seafood, shellfish or eggs may raise your risk of foodborne illness.</p>
-  <p class="fine" data-es="Los filtros leen los ingredientes de la lista. No son consejo para alergias: avisa al café si tienes alguna. Las fotos son de muestra, de Unsplash; aquí van las del café.">Filters read the listed ingredients. They aren't allergy advice, so tell the cafe about any allergy. Photos are samples from Unsplash; the cafe's own photos go here.</p>
+  <div>
+    <h3 data-es="Bueno saber">Good to know</h3>
+    <ul>
+      <li data-es="Mimosas 2 por 1 los fines de semana, con tu desayuno">2-for-1 mimosas on weekends with breakfast</li>
+      <li data-es="Barra, gabinetes y patio">Counter, booths and a patio</li>
+      <li data-es="Para llevar y a domicilio">Takeout and delivery</li>
+    </ul>
+    <p class="fine" data-es="Por confirmar con el café, según directorios: perros en el patio, Wi-Fi y estacionamiento propio.">For the cafe to confirm, from public listings: dogs on the patio, Wi-Fi and a small parking lot.</p>
+  </div>
 </section>
 
+<section class="demo-intro" aria-label="Owner preview"><h2 data-es="Ideas para el café">Ideas for the café</h2><p data-es="Estas funciones de muestra se guardan en este navegador. Nada se envía ni se cobra.">These sample features stay in this browser. Nothing is sent or charged.</p><a href="owner/index.html" data-es="Ver el panel del dueño">See the owner dashboard</a></section>
 <section class="extras" id="extras">
   <article>
     <h2><span data-es="¿Cuánto hay que esperar?">How long is the wait?</span> <i class="demo">Demo</i></h2>
@@ -127,7 +152,7 @@
 <section class="talk" id="talk">
   <div>
     <h2><span data-es="¿Cómo estuvo tu visita?">How was your visit?</span> <i class="demo">Demo</i></h2>
-    <p class="lead" data-es="Tu comentario le llega directo a los dueños.">Your note goes straight to the owners.</p>
+    <p class="lead" data-es="Prueba cómo podría llegar tu comentario al panel de los dueños.">See how a note could appear in the owners’ dashboard.</p>
     <p class="rate" data-es="Reseñas públicas: 4.1 de 5 con 255 calificaciones en Restaurantji, leído el 28 de diciembre de 2026.">Public reviews: 4.1 out of 5 from 255 ratings on Restaurantji, read December 28, 2026.</p>
   </div>
   <form id="fform" novalidate></form>
@@ -142,27 +167,7 @@
   </div>
 </section>
 
-<section class="visit" id="visit">
-  <div>
-    <h2 data-es="Ven a desayunar">Come on in</h2>
-    <p class="addr">2912 Medical Arts Street<br>Austin, TX 78705</p>
-    <p class="tel"><a href="tel:+15124720385">(512) 472-0385</a></p>
-    <p class="go"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Red+River+Cafe+2912+Medical+Arts+St+Austin+TX+78705" target="_blank" rel="noopener" data-es="Cómo llegar">Directions</a></p>
-  </div>
-  <div>
-    <h3 data-es="Horario">Hours</h3>
-    <dl id="hours"></dl>
-  </div>
-  <div>
-    <h3 data-es="Bueno saber">Good to know</h3>
-    <ul>
-      <li data-es="Mimosas 2 por 1 los fines de semana, con tu desayuno">2-for-1 mimosas on weekends with breakfast</li>
-      <li data-es="Barra, gabinetes y patio">Counter, booths and a patio</li>
-      <li data-es="Para llevar y a domicilio">Takeout and delivery</li>
-    </ul>
-    <p class="fine" data-es="Por confirmar con el café, según directorios: perros en el patio, Wi-Fi y estacionamiento propio.">For the cafe to confirm, from public listings: dogs on the patio, Wi-Fi and a small parking lot.</p>
-  </div>
-</section>
+
 </main>
 
 <footer>
@@ -171,6 +176,7 @@
 </footer>
 
 <button class="bag" id="bag" type="button" hidden></button>
+<nav class="mobile-quick" aria-label="Quick actions"><a href="#menu" data-es="Menú">Menu</a><button type="button" id="mobile-order">Order demo</button><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Red+River+Cafe+2912+Medical+Arts+St+Austin+TX+78705" target="_blank" rel="noopener" data-es="Cómo llegar">Directions</a></nav>
 <dialog id="cart" aria-labelledby="carth"></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 
@@ -178,6 +184,6 @@
 <script src="art.js"></script>
 <script src="menu.js"></script>
 <script src="social.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=menu1"></script>
 </body>
 </html>
