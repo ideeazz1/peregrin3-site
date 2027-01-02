@@ -5,7 +5,7 @@ description: Build or extend Peregrin3 bilingual industry, service and client ex
 
 # Peregrin3 visual pages
 
-Work in `ideeazz1/peregrin3-site`. Check the current branch and compare the live page to its source. The approved reference is the T-17 dispatch instrument in `home/instrument/`. If the current checkout predates integration, inspect `feat/visual-pages` before using the earlier `prototype/dispatch-instrument` study. Keep the separate review toolbar out of the website.
+Work in `ideeazz1/peregrin3-site`. For each site build or revision, open the current [canonical website standard and SiteLift resources](https://github.com/ideeazz1/ivan-cos/blob/main/skills/peregrin3-landing-funnel/SKILL.md#sitelift-motion-for-client-sites-and-landing-pages), then check the current branch and compare the live page to its source. The approved reference is the T-17 dispatch instrument in `home/instrument/`. If the current checkout predates integration, inspect `feat/visual-pages` before using the earlier `prototype/dispatch-instrument` study. Keep the separate review toolbar out of the website.
 
 ## Start with a moment the customer recognizes
 
