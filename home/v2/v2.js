@@ -154,3 +154,12 @@
     location.href = `${f.action}&body=${encodeURIComponent(body)}`;
   });
 })();
+
+/* Connected inquiry trace: accessible, local, and user-controlled; no backend calls. */
+(() => {
+ const panel=document.querySelector('.proof-panel');if(!panel)return;
+ const steps=[...panel.querySelectorAll('.proof-step')],next=panel.querySelector('.proof-next'),status=panel.querySelector('.proof-status');
+ const es=document.documentElement.lang==='es';let index=0;
+ const select=i=>{index=(i+steps.length)%steps.length;steps.forEach((s,j)=>s.setAttribute('aria-pressed',String(j===index)));status.textContent=steps[index].querySelector('.proof-content small').textContent;next.firstChild.nodeValue=index===steps.length-1?(es?'Repetir ':'Replay '):(es?'Siguiente paso ':'Next step ');};
+ steps.forEach((s,i)=>s.addEventListener('click',()=>select(i)));next.addEventListener('click',()=>select(index+1));
+})();
